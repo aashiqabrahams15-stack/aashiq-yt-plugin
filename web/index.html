@@ -1,1 +1,82 @@
-<!doctype html><title>JARVIS</title>placeholder
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>J.A.R.V.I.S.</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="logo">J.A.R.V.I.S.<span>personal assistant</span></div>
+  <div class="chips">
+    <button class="chip" id="chip-brain" title="Click to switch brain"><i></i><b>Brain</b><span>…</span></button>
+    <button class="chip" id="chip-voice" title="Voice settings"><i></i><b>Voice</b><span>…</span></button>
+    <div class="chip" id="chip-mic"><i></i><b>Mic</b><span>…</span></div>
+  </div>
+  <div class="top-right"><span id="clock">--:--</span><button class="icon" id="open-settings" aria-label="Settings">⚙</button></div>
+</header>
+
+<main>
+  <aside class="panel left">
+    <h2>Systems</h2>
+    <ul id="systems"></ul>
+    <h2>Memory</h2>
+    <ul id="memory" class="small"><li class="muted">Type /memory to view.</li></ul>
+  </aside>
+
+  <section class="stage">
+    <canvas id="galaxy" aria-label="3D view of your allowed folders"></canvas>
+    <div id="galaxy-label"></div>
+    <div class="core-wrap"><canvas id="core" width="320" height="320"></canvas><div id="state">ONLINE</div></div>
+    <div id="transcript" aria-live="polite"></div>
+    <form id="input" autocomplete="off">
+      <button type="button" id="ptt" title="Hold to talk">🎙</button>
+      <div class="field">
+        <input id="text" placeholder="Speak with “Hey Jarvis”, or type… (/ for commands)">
+        <ul id="slash" hidden></ul>
+      </div>
+      <button type="submit" id="send">Send</button>
+      <button type="button" id="stop" title="Stop speaking">■</button>
+    </form>
+  </section>
+
+  <aside class="panel right">
+    <h2>Activity</h2>
+    <ol id="events"></ol>
+  </aside>
+</main>
+
+<dialog id="approval">
+  <h3>Confirmation required</h3>
+  <p id="approval-text"></p>
+  <p class="muted">You can also say “yes” or “no”.</p>
+  <div class="row"><button id="approve-yes" class="primary">Approve</button><button id="approve-no">Decline</button></div>
+</dialog>
+
+<dialog id="settings">
+  <form method="dialog" id="settings-form">
+    <h3>Settings</h3>
+    <label>Gemini API key <small id="key-state"></small>
+      <span class="row"><input type="password" id="gemini-key" placeholder="Paste a new key to replace (free from aistudio.google.com/apikey)"><button type="button" id="save-key">Save key</button></span></label>
+    <label>Voice (British only)</label>
+    <div id="voices"></div>
+    <label>Speaking speed <output id="speed-out"></output><input type="range" id="tts_speed" min="0.7" max="1.2" step="0.05"></label>
+    <label>Humour <output id="humor-out"></output> <small>(0 = serious)</small><input type="range" id="humor" min="0" max="10" step="1"></label>
+    <label>Interrupt JARVIS by <select id="barge_in"><option value="wake">saying “Hey Jarvis” (best with speakers)</option><option value="voice">just talking (needs headphones)</option><option value="off">button only</option></select></label>
+    <label>Home location <input id="location"></label>
+    <label>Morning brief time <small>(blank = only when you say “good morning”)</small><input id="brief_time" placeholder="07:00"></label>
+    <label>Allowed folders <small>(one per line, read-only)</small><textarea id="folders" rows="3"></textarea></label>
+    <label>News feeds <small>(RSS, one per line)</small><textarea id="feeds" rows="3"></textarea></label>
+    <div class="row2">
+      <label>Local model <input id="local_model"></label>
+      <label>Gemma model <input id="gemma_model"></label>
+      <label>Gemini model <input id="gemini_model" placeholder="auto"></label>
+    </div>
+    <div class="row"><button type="button" id="save-settings" class="primary">Save</button><button value="close">Close</button><span id="saved" class="muted"></span></div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

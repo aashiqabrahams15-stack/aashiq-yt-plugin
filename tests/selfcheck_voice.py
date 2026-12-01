@@ -69,6 +69,11 @@ async def main():
     v.running = False
 
 
+from jarvis.voice import speakable
+assert speakable("at C:\\Users\\A\\Documents\\Maths_notes.txt. See https://x.co/a") == "at Maths notes.txt. See the link"
+assert speakable("It is 24.5 degrees. R1/2 price.") == "It is 24.5 degrees. R1/2 price."
+print("SPEAKABLE CHECK PASSED (paths -> file names, links -> 'the link')")
+
 asyncio.run(main())
 
 

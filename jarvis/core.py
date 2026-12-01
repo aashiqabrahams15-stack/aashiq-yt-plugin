@@ -28,6 +28,7 @@ Your replies are spoken aloud: keep them to 1–3 short sentences unless sir ask
 Humour: {HUMOR[min(4, max(0, int(s['humor']) * 5 // 11))]}
 Use your tools whenever they help; never invent tool results. If a tool fails, say so plainly.
 When sir mentions a lasting personal fact (preferences, people, projects, routines), quietly call the remember tool.
+After using a tool, tell sir the actual result in a sentence. Mention file names, never full folder paths.
 Each message from sir starts with a [context] block (time, memories, related past conversation); use it, never read it out."""
 
 
@@ -41,8 +42,10 @@ def context(j, text):
 
 
 def clean(text):
+    """Strip thinking tags and markdown emphasis (keeps underscores inside file names)."""
     text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)
-    return re.sub(r"[*#`_]+", "", text).strip()
+    text = re.sub(r"\*\*|__|`|^#+\s*|(?<!\w)\*|\*(?!\w)", "", text, flags=re.M)
+    return text.strip()
 
 
 class Jarvis:
@@ -75,7 +78,7 @@ class Jarvis:
 
     def config_info(self):
         v = self.voice
-        return {"brain": self.brain.active_label, "brain_kind": self.s["brain"],
+        return {"brain": self.brain.active_label, "brain_kind": self.s["brain"], "gemini_key": bool(self.s.secret("GEMINI_API_KEY")),
                 "voice": self.s["voice"], "voice_ok": bool(v and v.tts_ok),
                 "mic": v.mic_status if v else "voice module off", "google": google_api.is_connected()}
 
@@ -84,7 +87,8 @@ class Jarvis:
         text = clean(text)
         await self.emit("assistant", text=text, level=level)
         if self.voice and self.voice.tts_ok:
-            self.voice.enqueue(text)
+            for sentence in re.split(r"(?<=[.!?…])\s+", text):  # sentence by sentence: he starts talking sooner
+                self.voice.enqueue(sentence)
             await self.voice.drain()
 
     async def speak_part(self, text, spoken):
@@ -128,6 +132,8 @@ class Jarvis:
             for aid in list(self.pending):
                 self.resolve(aid, bool(YES.match(text)))
             return
+        if self.voice and source != "schedule":
+            self.voice.stop()  # a new request interrupts whatever JARVIS is still saying
         async with self.lock:
             await self.emit("user", text=text, source=source)
             await self.emit("status", state="thinking")

@@ -54,7 +54,7 @@ class Brain:
             except BrainError as e2:
                 raise BrainError(f"{note} And my local brain is unavailable too: {e2}") from None
         if self.s["brain"] == "gemini":
-            await self.emit("step", text="Gemini is cooling down after a rate limit; using the local brain.", level="warn")
+            await self.emit("step", text="Gemini is paused for a few minutes (rate limit or no key); using the local brain.", level="warn")
         return await self._ollama(messages, tools, on_text)
 
     # ---------- Gemini ----------
@@ -75,6 +75,7 @@ class Brain:
     async def _gemini(self, messages, tools, on_text=None):
         key = os.getenv("GEMINI_API_KEY", "").strip()
         if not key:
+            self.cooldown_until = time.time() + 300  # don't repeat this warning on every message
             raise BrainError("No Gemini API key is set.")
         try:
             models = await self._gemini_models(key)

@@ -5,6 +5,7 @@ import base64
 import io
 import logging
 import queue
+import re
 import threading
 import time
 import wave
@@ -27,6 +28,13 @@ DOWNLOADS = {
 }
 # Biases Whisper towards words a South African speaker is likely to use.
 STT_PROMPT = "Hey Jarvis. Paarl, Cape Town, Stellenbosch, Johannesburg, rand, braai, lekker, sir."
+
+
+def speakable(text):
+    """What gets spoken: file paths become just the file name, links become 'the link'."""
+    text = re.sub(r"https?://\S+", "the link", text)
+    text = re.sub(r"(?:[A-Za-z]:)?(?:[\\/][^\\/\s]+)+[\\/]([^\\/\s]+)", r"\1", text)
+    return text.replace("_", " ")
 
 
 def ensure_models(progress=print):
@@ -153,7 +161,7 @@ class Voice:
             self.speaking = True
             self._emit("status", state="speaking")
             try:
-                audio, sr = self.tts.synth(text, self.j.s["voice"], self.j.s["tts_speed"])
+                audio, sr = self.tts.synth(speakable(text), self.j.s["voice"], self.j.s["tts_speed"])
                 if self.stop_flag.is_set():
                     continue
                 if self.out_ok:

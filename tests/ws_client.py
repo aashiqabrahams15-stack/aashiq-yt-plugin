@@ -4,7 +4,7 @@ import websockets
 
 
 async def main(msgs, timeout=240):
-    async with websockets.connect("ws://127.0.0.1:4719/ws") as ws:
+    async with websockets.connect("ws://127.0.0.1:4719/ws", max_size=None) as ws:
         await ws.recv()  # hello
         for m in msgs:
             await ws.send(json.dumps({"type": "text", "text": m}))
