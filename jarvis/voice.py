@@ -196,7 +196,25 @@ class Voice:
         if down:
             self.stop()
 
+    @staticmethod
+    def _gpu_dlls():
+        """Windows: make the free NVIDIA libraries setup.py installed findable, so Whisper can use the GPU."""
+        import os
+        import sys
+        if sys.platform != "win32":
+            return
+        try:
+            import nvidia.cublas, nvidia.cudnn
+            for pkg in (nvidia.cublas, nvidia.cudnn):
+                d = os.path.join(list(pkg.__path__)[0], "bin")
+                if os.path.isdir(d):
+                    os.add_dll_directory(d)
+                    os.environ["PATH"] = d + os.pathsep + os.environ["PATH"]
+        except Exception:
+            pass  # no NVIDIA libraries: Whisper runs on the CPU instead
+
     def _load_stt(self):
+        self._gpu_dlls()
         from faster_whisper import WhisperModel
         name = self.j.s["whisper_model"]
         for device, ctype in (("cuda", "int8_float16"), ("cpu", "int8")):
