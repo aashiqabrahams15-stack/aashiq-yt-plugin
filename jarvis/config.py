@@ -34,7 +34,7 @@ DEFAULTS = {
     "local_model": os.getenv("OLLAMA_MODEL", "qwen3.5:4b"),
     "ollama_model": os.getenv("OLLAMA_MODEL", "qwen3.5:4b"),  # the active local model (local or Gemma)
     "gemma_model": os.getenv("GEMMA_MODEL", "gemma4:e2b"),
-    "voice": os.getenv("JARVIS_VOICE", "bm_george"),
+    "voice": os.getenv("JARVIS_VOICE", "bm_lewis"),
     "tts_speed": float(os.getenv("TTS_SPEED", "0.9")),     # <1.0 = calmer than default
     "humor": int(os.getenv("HUMOR_LEVEL", "5")),           # 0 = serious, 10 = cheeky
     "folders": _list("ALLOWED_FOLDERS", [_home("Documents"), _home("Desktop")]),
