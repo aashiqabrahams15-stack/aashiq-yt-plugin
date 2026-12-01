@@ -60,17 +60,18 @@ class Memory:
     def context_for(self, text):
         """Facts worth injecting into the prompt: relevant matches plus a few recent ones."""
         seen, out = set(), []
-        for rid, f in self.search(text, 6) + self.recent_facts(4):
+        for rid, f in self.search(text, 5) + self.recent_facts(2):
             if rid not in seen:
                 seen.add(rid)
                 out.append(f)
         return out
 
     # ----- conversation history -----
-    def add_message(self, role, content):
+    def add_message(self, role, content, plain=None):
+        """content = exactly what the model saw (keeps the local model's cache valid); plain = clean text for search/display."""
         now = time.time()
         self.db.execute("INSERT INTO messages(role, content, ts) VALUES (?, ?, ?)", (role, content, now))
-        self.db.execute("INSERT INTO messages_fts(content, role, ts) VALUES (?, ?, ?)", (content, role, now))
+        self.db.execute("INSERT INTO messages_fts(content, role, ts) VALUES (?, ?, ?)", (plain or content, role, now))
         self.db.commit()
 
     def search_messages(self, query, limit=5, skip_recent=20):
@@ -95,6 +96,10 @@ class Memory:
                                (last,)).fetchall()[::-1]
         rows = rows[(max(0, len(rows) - limit) // limit) * limit:]
         return [{"role": r, "content": c} for r, c in rows]
+
+    def display_history(self, limit=30):
+        return [{"role": m["role"], "content": re.sub(r"^\[context\].*?\n\n", "", m["content"], flags=re.S)}
+                for m in self.history(limit)][-limit:]
 
     # ----- reminders -----
     def add_reminder(self, due, text):

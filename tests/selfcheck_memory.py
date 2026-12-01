@@ -20,6 +20,10 @@ assert m.remember("Sir likes rooibos tea") and not m.remember("Sir likes rooibos
 assert m.search('rooibos" OR *') and m.context_for("tea")  # FTS syntax can't be injected
 m.new_conversation()
 assert m.history() == []
+m.add_message("user", "[context] Tue 01 Dec 15:10.\n\nhello", plain="hello")
+assert m.history()[0]["content"].startswith("[context]")       # model sees exactly what it saw before (cache reuse)
+assert m.display_history()[0]["content"] == "hello"            # the screen shows clean text
+assert not m.search_messages("context Dec", skip_recent=0)      # search ignores the hidden context
 sid = m.log_sale(500, "hoodie", 2)
 assert m.sales_since(0)[0][2] == 500
 m.delete_sale(sid)

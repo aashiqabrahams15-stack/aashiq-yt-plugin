@@ -29,7 +29,7 @@ Humour: {HUMOR[min(4, max(0, int(s['humor']) * 5 // 11))]}
 Use your tools whenever they help; never invent tool results. If a tool fails, say so plainly.
 When sir mentions a lasting personal fact (preferences, people, projects, routines), quietly call the remember tool.
 After using a tool, tell sir the actual result in a sentence. Mention file names, never full folder paths.
-Each message from sir starts with a [context] block (time, memories, related past conversation); use it, never read it out."""
+Sir's home is {s['location']}. Each message from sir starts with a [context] block (time, memories, related past conversation); use it, never read it out."""
 
 
 def context(j, text):
@@ -37,7 +37,7 @@ def context(j, text):
     now = dt.datetime.now().astimezone()
     mem = "; ".join(f for f in j.memory.context_for(text)[:5])
     past = "; ".join(f"{d}: {c[:120]}" for d, c in j.memory.search_messages(text, 2))
-    return (f"[context] {now:%a %d %b %Y %H:%M}. Home: {j.s['location']}."
+    return (f"[context] {now:%a %d %b %H:%M}."
             + (f" Memories: {mem}." if mem else "") + (f" Earlier: {past}." if past else "") + "\n\n")
 
 
@@ -151,15 +151,17 @@ class Jarvis:
                 await self.emit("status", state="idle")
 
     async def converse(self, text):
-        msgs = [{"role": "system", "content": persona(self.s)},
-                *self.memory.history(20), {"role": "user", "content": context(self, text) + text}]
-        self.memory.add_message("user", text)
+        sent = context(self, text) + text
+        msgs = [{"role": "system", "content": persona(self.s)}, *self.memory.history(20), {"role": "user", "content": sent}]
+        self.memory.add_message("user", sent, plain=text)  # stored exactly as sent, so the next turn reuses the cache
         notice, reply, buf, spoken = None, "", "", []
 
         async def on_text(chunk):  # speak each sentence as soon as it's complete
             nonlocal buf
             buf += chunk
-            while (m := re.search(r"^(.+?[.!?…])\s+(?=\S)", buf, re.S)):
+            # speak at a sentence end, or at a comma once the clause is long enough to sound natural
+            while (m := re.search(r"^(.+?[.!?…])\s+(?=\S)", buf, re.S)) or \
+                    ((m := re.search(r"^(.+?[,;:—])\s+(?=\S)", buf, re.S)) and len(m.group(1).split()) >= 8):
                 await self.speak_part(m.group(1), spoken)
                 buf = buf[m.end():]
 

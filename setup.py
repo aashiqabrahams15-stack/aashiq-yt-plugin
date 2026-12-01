@@ -140,11 +140,19 @@ def main():
         ollama_ok = True
 
     step("6/6 Self-test")
-    test = ("from jarvis.voice import TTS; t=TTS(); a,sr=t.synth('Good evening, sir. All systems are online.','bm_lewis');"
-            "assert len(a)>sr; print('   British voice (' + t.engine + ') ✓');"
-            "import sounddevice as sd\n"
-            "try:\n sd.query_devices(kind='input'); print('   microphone found ✓')\n"
-            "except Exception: print('   \\033[93mno microphone found: plug one in for voice (text still works)\\033[0m')")
+    test = """
+from jarvis.voice import TTS
+t = TTS()
+a, sr = t.synth('Good evening, sir. All systems are online.', 'bm_lewis')
+assert len(a) > sr
+print('   British voice (' + t.engine + ') ✓')
+try:
+    import sounddevice as sd
+    sd.query_devices(kind='input')
+    print('   microphone found ✓')
+except Exception:
+    print('   \\033[93mno microphone found: plug one in for voice (text still works)\\033[0m')
+"""
     try:
         run(PY, "-c", test, cwd=ROOT)
     except subprocess.CalledProcessError:

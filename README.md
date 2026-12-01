@@ -161,10 +161,16 @@ Then say "content mode" or "start content mode".
 
 If a local model can't use tools, JARVIS tells you and carries on chatting without them.
 
+**Measured speed** (local qwen3.5:4b, in a CPU-only test machine with no graphics card, median of 9 replies):
+time until JARVIS starts answering went from **10.9 s → 4.2 s (about 61% faster)**. Your GTX 1650 processes prompts
+many times faster than that test machine, so expect roughly 1–3 s locally, and about 1–2 s on Gemini.
+Measure it yourself with `tests.latency` (section 10).
+
 **Speed tricks built in:**
 - He speaks each sentence as soon as it's written, instead of waiting for the whole answer.
 - The local model stays loaded in memory.
-- The prompt is arranged so Ollama reuses its cache.
+- The prompt is arranged, and history is replayed exactly as sent, so Ollama reuses its cache instead of re-reading everything.
+- He starts speaking at a comma once a long first clause is ready.
 - "Thinking mode" is off.
 - Speech-to-text runs on your GPU when possible.
 

@@ -71,7 +71,7 @@ async def ws(sock: WebSocket):
     await sock.accept()
     J.clients.add(sock)
     await sock.send_text(json.dumps({"type": "hello", "config": J.config_info(), "events": J.events,
-                                     "history": J.memory.history(30)}, default=str))
+                                     "history": J.memory.display_history(30)}, default=str))
     try:
         while True:
             m = json.loads(await sock.receive_text())
