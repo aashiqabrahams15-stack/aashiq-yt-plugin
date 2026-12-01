@@ -178,31 +178,28 @@ Measure it yourself with `tests.latency` (section 10).
 
 ## 7. Google Calendar + Gmail (optional, free, no billing)
 
-This takes about 15 minutes, once. Google doesn't charge for these APIs for personal use, and **you never need to enable billing**.
+This takes about 10 minutes, once. Google doesn't charge for these APIs for personal use, and **you never need to enable billing**. Run:
+```bash
+python main.py --google-login
+```
+JARVIS opens each Google page for you, one at a time, and tells you exactly what to click. You press Enter after each step.
 
-1. Go to https://console.cloud.google.com/ and sign in. Accept the terms. If it asks for a card or a "free trial", **close that box**: you don't need it.
-2. At the top, click the project picker, then **New project**. Name it `JARVIS` and click **Create**, then select it.
-3. Open the menu (☰), then **APIs & Services → Library**. Search **Google Calendar API** and click **Enable**. Go back, search **Gmail API**, and click **Enable**.
-4. Open **APIs & Services → OAuth consent screen** (it may be called *Google Auth Platform → Branding*):
-   - Click **Get started**. App name `JARVIS`, your email as the support email, then **Next**.
-   - Audience: **External**, then **Next**. Your email as the contact, then **Next**, **Agree**, **Create**.
-5. Open **Audience** and, under **Test users**, click **Add users**. Add **your own Gmail address** and save.
-6. Open **Clients** (or **Credentials**), then **Create client**:
-   - Application type: **Desktop app**, name `JARVIS`, then **Create**.
-   - Click **Download JSON**.
-7. Rename the downloaded file to **`google_credentials.json`** and put it in the JARVIS folder (next to `main.py`).
-8. In the terminal, run:
-   ```bash
-   python main.py --google-login
-   ```
-   A browser opens. Pick your account. You'll see "Google hasn't verified this app": click **Continue**, since it's your own app. Allow the permissions.
-9. Restart JARVIS. The **Google** row on the left turns green, and the morning brief now includes your calendar and important emails.
+1. **Create a project** called `JARVIS`. If Google offers a card or "free trial", close that box.
+2. **Turn on** the Calendar and Gmail APIs (one click).
+3. **Set up the app screen.** Name it `JARVIS`. Under Audience choose **Personal** if it's offered: it only allows your own account and never logs you out. If Personal isn't offered, choose External.
+4. **External only:** add your Gmail address as a test user, then click **Publish app**. Apps left in "Testing" log you out every 7 days.
+5. **Create a Desktop app client** and click **Download JSON**. JARVIS finds the file in your Downloads folder himself; there's nothing to rename.
+
+Then a Google sign-in page opens. If it says "Google hasn't verified this app", click **Advanced → Go to JARVIS**, since it's your own app, and allow access. JARVIS picks it up straight away; there's no restart. The morning brief then includes your calendar and important emails.
 
 JARVIS asks for exactly these permissions: create and read calendar events, read email, and create drafts. He cannot send email.
 
----
-
 ## 8. Troubleshooting
+
+**First, run the hardware check.** It tests your speakers, microphone, "Hey Jarvis", speech-to-text, your graphics card, the local brain's speed, and the Windows controls. It then tells you how to fix anything that failed:
+```bash
+python main.py --check
+```
 
 | Problem | Fix |
 |---|---|
@@ -219,6 +216,8 @@ JARVIS asks for exactly these permissions: create and read calendar events, read
 | Speech-to-text gets words wrong | Change `WHISPER_MODEL=medium.en` in `.env` (more accurate, slower), then restart. |
 | He's slow on the local brain | Use `qwen3.5:4b` (not 9B), close games or other GPU-heavy apps, or switch to Gemini. |
 | No sound | Check the Windows default output device. If JARVIS has no usable speaker, the browser plays his voice instead: click the page once to allow audio. |
+| "My Google sign-in has expired" | Run `python main.py --google-login` again. |
+| Speech-to-text is on the CPU, not the GPU | Update your NVIDIA driver from nvidia.com, then run `python setup.py` and `python main.py --check`. The CPU works, just a little slower. |
 | Port 4719 in use | JARVIS is probably already running. Close the other window. |
 | Something else | Copy the red text from the terminal. JARVIS also explains errors out loud in plain English. |
 
@@ -253,6 +252,7 @@ jarvis/core.py       personality, commands, memory injection, tool loop, approva
 jarvis/memory.py     SQLite: facts, all conversations (full-text search), reminders, sales, tasks
 jarvis/tools.py      every tool (approval + logging)            jarvis/google_api.py  Calendar + Gmail
 jarvis/voice.py      openWakeWord, faster-whisper, Kokoro (en-gb), Piper fallback, conversation mode
+jarvis/check.py      hardware check (python main.py --check)
 jarvis/server.py     FastAPI + WebSocket, scheduler (reminders, brief), settings, status, galaxy
 web/                 HUD (plain HTML/CSS/JS, no build step), Three.js vendored for offline use
 data/                your memory database, settings and tool log (git-ignored)
@@ -273,6 +273,15 @@ models/              downloaded voice and speech models (git-ignored)
 ```
 ```bash
 .venv\Scripts\python -m tests.selfcheck_voice
+```
+```bash
+.venv\Scripts\python -m tests.selfcheck_google
+```
+```bash
+.venv\Scripts\python -m tests.selfcheck_windows_sim
+```
+```bash
+.venv\Scripts\python -m tests.selfcheck_hardware
 ```
 With JARVIS running, measure speed:
 ```bash
