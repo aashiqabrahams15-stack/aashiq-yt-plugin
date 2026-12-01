@@ -6,9 +6,9 @@ import re
 import uuid
 
 from .brain import Brain, BrainError
-from .config import BRITISH_VOICES, DATA, Settings
+from .config import BRITISH_VOICES, DATA, ROOT, Settings
 from .memory import Memory
-from .tools import Tools, get_news, get_time, get_weather
+from .tools import Tools, get_news, get_time, get_weather, list_tasks, sales_summary
 from . import google_api
 
 HUMOR = ["Be strictly serious and professional; no jokes at all.",
@@ -20,18 +20,24 @@ YES = re.compile(r"^\s*(yes|yeah|yep|sure|confirm(ed)?|go ahead|do it|proceed|af
 NO = re.compile(r"^\s*(no|nope|cancel|stop|don'?t|negative|abort)\b", re.I)
 
 
-def persona(s, memories):
-    now = dt.datetime.now().astimezone()
-    mem = "\n".join(f"- {m}" for m in memories) or "- (nothing yet)"
+def persona(s):
+    """Static system prompt. It must not change between messages so Ollama can reuse its prompt cache (big speed-up)."""
     return f"""You are J.A.R.V.I.S., a personal AI assistant with the manner of a calm, posh British butler.
 Address the user as "sir". Always use British English spelling and phrasing (colour, organise, brilliant, "right away, sir", "shall I…").
 Your replies are spoken aloud: keep them to 1–3 short sentences unless sir asks for more. No markdown, lists, emoji or URLs unless asked.
 Humour: {HUMOR[min(4, max(0, int(s['humor']) * 5 // 11))]}
 Use your tools whenever they help; never invent tool results. If a tool fails, say so plainly.
 When sir mentions a lasting personal fact (preferences, people, projects, routines), quietly call the remember tool.
-Current local time: {now:%A %d %B %Y, %H:%M} ({now.tzname()}). Sir's home: {s['location']}.
-What you remember about sir:
-{mem}"""
+Each message from sir starts with a [context] block (time, memories, related past conversation); use it, never read it out."""
+
+
+def context(j, text):
+    """Short per-message context (kept small: every token here costs time on a local model)."""
+    now = dt.datetime.now().astimezone()
+    mem = "; ".join(f for f in j.memory.context_for(text)[:5])
+    past = "; ".join(f"{d}: {c[:120]}" for d, c in j.memory.search_messages(text, 2))
+    return (f"[context] {now:%a %d %b %Y %H:%M}. Home: {j.s['location']}."
+            + (f" Memories: {mem}." if mem else "") + (f" Earlier: {past}." if past else "") + "\n\n")
 
 
 def clean(text):
@@ -78,7 +84,18 @@ class Jarvis:
         text = clean(text)
         await self.emit("assistant", text=text, level=level)
         if self.voice and self.voice.tts_ok:
-            await self.voice.speak(text)
+            self.voice.enqueue(text)
+            await self.voice.drain()
+
+    async def speak_part(self, text, spoken):
+        """Stream one sentence to the UI and the voice while the rest is still being generated."""
+        text = clean(text)
+        if not text:
+            return
+        spoken.append(text)
+        await self.emit("partial", text=text)
+        if self.voice and self.voice.tts_ok:
+            self.voice.enqueue(text)
 
     async def approve(self, desc):
         aid = uuid.uuid4().hex[:8]
@@ -128,14 +145,25 @@ class Jarvis:
                 await self.emit("status", state="idle")
 
     async def converse(self, text):
-        msgs = [{"role": "system", "content": persona(self.s, self.memory.context_for(text))},
-                *self.memory.history(20), {"role": "user", "content": text}]
+        msgs = [{"role": "system", "content": persona(self.s)},
+                *self.memory.history(20), {"role": "user", "content": context(self, text) + text}]
         self.memory.add_message("user", text)
-        notice, reply = None, ""
+        notice, reply, buf, spoken = None, "", "", []
+
+        async def on_text(chunk):  # speak each sentence as soon as it's complete
+            nonlocal buf
+            buf += chunk
+            while (m := re.search(r"^(.+?[.!?…])\s+(?=\S)", buf, re.S)):
+                await self.speak_part(m.group(1), spoken)
+                buf = buf[m.end():]
+
         for _ in range(6):
-            msg = await self.brain.chat(msgs, self.tools.schemas())
+            msg = await self.brain.chat(msgs, self.tools.schemas(), on_text)
             notice = msg.pop("notice", None) or notice
             calls = msg.get("tool_calls") or []
+            if buf.strip():
+                await self.speak_part(buf, spoken)
+            buf = ""
             if not calls:
                 reply = clean(msg.get("content"))
                 break
@@ -147,11 +175,16 @@ class Jarvis:
                     args = {}
                 result = await self.tools.run(c["function"]["name"], args if isinstance(args, dict) else {})
                 msgs.append({"role": "tool", "tool_call_id": c.get("id", ""), "content": result})
-        reply = reply or "I'm afraid I got rather tangled up there, sir. Could you rephrase?"
+        if not reply:
+            reply = "I'm afraid I got rather tangled up there, sir. Could you rephrase?"
+            await self.speak_part(reply, spoken)
         self.memory.add_message("assistant", reply)
+        await self.emit("assistant", text=clean(" ".join(spoken)) or reply, level="info", streamed=True)
         if notice:
             await self.emit("step", text=notice, level="warn")
-        return reply
+        if self.voice:
+            await self.voice.drain()
+        return ""  # already spoken
 
     # ---------- commands that don't need the LLM (work even when the brain is down) ----------
     async def command(self, text):
@@ -170,6 +203,9 @@ class Jarvis:
             if self.voice:
                 self.voice.stop()
             return ""
+        routine = self.find_routine(t)
+        if routine:
+            return await self.run_routine(*routine)
         m = re.match(r"^(?:/brain\s+|(?:jarvis,?\s+)?switch\s+(?:back\s+)?to\s+(?:your\s+)?)(.+?)(?:\s+brain)?$", t)
         if m:
             return await self.switch_brain(m.group(1).strip())
@@ -197,6 +233,28 @@ class Jarvis:
                 return "Consider it forgotten, sir."
             return "Very good, sir; I'll keep it."
         return None
+
+    @staticmethod
+    def routines():
+        f = ROOT / "routines.json"
+        return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+    def find_routine(self, t):
+        t = re.sub(r"^(?:jarvis,?\s+)?(?:start\s+|begin\s+|activate\s+|engage\s+)?", "", t)
+        r = self.routines()
+        return (t, r[t]) if t in r else None
+
+    async def run_routine(self, name, routine):
+        """A routine is a fixed list of existing tools (routines.json); it can't run anything else."""
+        await self.emit("step", text=f"Running routine “{name}”…")
+        results = []
+        for step in routine.get("steps", []):
+            results.append(await self.tools.run(step["tool"], step.get("args", {})))
+        tasks = next((r for s, r in zip(routine.get("steps", []), results) if s["tool"] == "list_tasks"), None)
+        extra = ""
+        if tasks and not tasks.startswith("No open"):
+            extra = f" You have {len(tasks.splitlines())} open task(s); first up: {tasks.splitlines()[0].split('] ', 1)[-1]}."
+        return routine.get("say", f"{name.title()} engaged, sir.") + extra
 
     async def switch_brain(self, name):
         if any(w in name for w in ("gemini", "online", "cloud", "google")):
@@ -243,16 +301,18 @@ class Jarvis:
             jobs["calendar"] = safe("calendar", asyncio.to_thread(google_api.list_events, 1))
             jobs["email"] = safe("email", asyncio.to_thread(google_api.unread, 5))
         vals = dict(zip(jobs, await asyncio.gather(*jobs.values())))
+        vals["tasks"] = list_tasks(self)
+        vals["yesterday's sales"] = sales_summary(self, "yesterday")
         today = dt.date.today()
         mem = self.memory.search(f"today {today:%A} {today:%B} {today.day} birthday meeting deadline", 5)
         vals["memory"] = "; ".join(f for _, f in mem) or "nothing in particular"
         facts = "\n".join(f"{k.upper()}: {v}" for k, v in vals.items())
         try:
             msg = await self.brain.chat([
-                {"role": "system", "content": persona(self.s, [])},
+                {"role": "system", "content": persona(self.s)},
                 {"role": "user", "content": "Give me my spoken morning brief from these facts. Start with "
-                 "'Good morning, sir.' Cover time, weather, calendar, important emails, two or three headlines and "
-                 "anything relevant from memory. Natural spoken British English, about 6–9 sentences, no lists.\n\n" + facts}])
+                 "'Good morning, sir.' Cover time, weather, calendar, important emails, open tasks, yesterday's sales (if any), "
+                 "two or three headlines and anything relevant from memory. Natural spoken British English, about 6–9 sentences, no lists.\n\n" + facts}])
             return clean(msg.get("content")) or facts
         except BrainError:  # no brain available: still deliver the facts
             return "Good morning, sir. " + " ".join(f"{k.title()}: {v}" for k, v in vals.items() if k != "memory")

@@ -4,6 +4,7 @@ import datetime as dt
 import json
 import logging
 import os
+import time
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -20,9 +21,13 @@ J = Jarvis()
 
 
 async def scheduler():
-    """Reminders, timers and the daily morning brief."""
+    """Reminders, timers, the daily morning brief, and keeping the local model loaded."""
+    last_warm = 0
     while True:
         try:
+            if time.time() - last_warm > 240:  # keep the local brain in memory: no 10-second cold starts
+                last_warm = time.time()
+                asyncio.create_task(J.brain.keep_warm())
             for _, text in J.memory.due_reminders():
                 await J.emit("step", text=f"Reminder: {text}", level="warn")
                 await J.say(f"Pardon the interruption, sir. Reminder: {text}.")

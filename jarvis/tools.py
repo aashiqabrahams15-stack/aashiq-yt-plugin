@@ -210,6 +210,76 @@ def forget(j, query):
     return f"Forgot {len(rows)} fact(s)." if rows else "Nothing matched."
 
 
+@tool("Search ALL past conversations with sir (weeks or months back).", query="string: what to look for")
+def search_conversations(j, query):
+    rows = j.memory.search_messages(query, 8, skip_recent=0)
+    return "\n".join(f"- {d}: {c[:300]}" for d, c in rows) or "Nothing like that in past conversations."
+
+
+# ---------------- sales log ----------------
+@tool("Log a sale sir made.", amount="number: total amount in rand", item="string: what was sold", _qty="integer: quantity, default 1")
+def log_sale(j, amount, item, qty=1):
+    sid = j.memory.log_sale(float(amount), item, int(qty))
+    today = sum(r[2] for r in j.memory.sales_since(_day_start(0)))
+    return f"Sale #{sid} logged: {qty} × {item}, R{float(amount):,.2f}. Today's total: R{today:,.2f}."
+
+
+def _day_start(days_ago):
+    d = dt.datetime.now().replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=days_ago)
+    return d.timestamp()
+
+
+@tool("Sales totals and best sellers.", _period="string: today, yesterday, week, month or all (default today)")
+def sales_summary(j, period="today"):
+    start, end = {"today": (_day_start(0), None), "yesterday": (_day_start(1), _day_start(0)), "week": (_day_start(6), None),
+                  "month": (_day_start(29), None), "all": (0, None)}.get(period, (_day_start(0), None))
+    rows = [r for r in j.memory.sales_since(start) if end is None or r[1] < end]
+    if not rows:
+        return f"No sales logged for {period}."
+    items = {}
+    for _, _, amt, item, qty in rows:
+        items[item] = items.get(item, 0) + amt
+    best = sorted(items.items(), key=lambda x: -x[1])[:3]
+    return (f"{period.title()}: {len(rows)} sale(s), R{sum(r[2] for r in rows):,.2f} total. "
+            f"Best sellers: " + ", ".join(f"{i} (R{a:,.2f})" for i, a in best) +
+            "\nRecent: " + "; ".join(f"#{r[0]} {r[4]}× {r[3]} R{r[2]:,.2f}" for r in rows[-5:]))
+
+
+@tool("Delete a logged sale by number.", danger=True, id="integer: sale number")
+def delete_sale(j, id):
+    j.memory.delete_sale(int(id))
+    return f"Sale #{id} deleted."
+
+
+# ---------------- projects ----------------
+@tool("Add a task to one of sir's projects.", project="string: project name", task="string: the task",
+      _due="string: due date YYYY-MM-DD")
+def add_task(j, project, task, due=None):
+    return f"Task #{j.memory.add_task(project, task, due)} added to {project}."
+
+
+@tool("List open project tasks (optionally for one project).", _project="string: project name")
+def list_tasks(j, project=None):
+    rows = j.memory.open_tasks(project)
+    return "\n".join(f"#{i} [{p}] {t}" + (f" (due {d})" if d else "") for i, p, t, d in rows) or "No open tasks."
+
+
+@tool("Mark a project task as done.", id="integer: task number")
+def complete_task(j, id):
+    return f"Task #{id} done. Splendid." if j.memory.complete_task(int(id)) else f"No open task #{id}."
+
+
+# ---------------- social media drafts ----------------
+@tool("Save a social media post draft (caption you wrote for sir) to Documents/JARVIS/post_drafts.md. Never posts.",
+      platform="string: e.g. TikTok, Instagram, YouTube", text="string: the full draft caption/script")
+def save_post_draft(j, platform, text):
+    f = Path.home() / "Documents" / "JARVIS" / "post_drafts.md"
+    f.parent.mkdir(parents=True, exist_ok=True)
+    with f.open("a", encoding="utf-8") as fh:
+        fh.write(f"\n## {platform} · {dt.datetime.now():%d %b %Y %H:%M}\n{text}\n")
+    return f"Draft saved to {f}."
+
+
 # ---------------- files (read-only, allowlist) ----------------
 @tool("Search file and folder names inside the user's allowed folders.", query="string: words in the file name")
 async def search_files(j, query):

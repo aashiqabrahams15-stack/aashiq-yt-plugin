@@ -13,6 +13,9 @@ class Memory:
             CREATE VIRTUAL TABLE IF NOT EXISTS facts USING fts5(text, created UNINDEXED);
             CREATE TABLE IF NOT EXISTS messages(id INTEGER PRIMARY KEY, role TEXT, content TEXT, ts REAL);
             CREATE TABLE IF NOT EXISTS reminders(id INTEGER PRIMARY KEY, due REAL, text TEXT, done INTEGER DEFAULT 0);
+            CREATE VIRTUAL TABLE IF NOT EXISTS messages_fts USING fts5(content, role UNINDEXED, ts UNINDEXED);
+            CREATE TABLE IF NOT EXISTS sales(id INTEGER PRIMARY KEY, ts REAL, amount REAL, item TEXT, qty INTEGER);
+            CREATE TABLE IF NOT EXISTS tasks(id INTEGER PRIMARY KEY, project TEXT, text TEXT, due TEXT, done INTEGER DEFAULT 0);
         """)
 
     # ----- facts -----
@@ -24,11 +27,15 @@ class Memory:
         self.db.commit()
         return True
 
+    @staticmethod
+    def _fts(query):
+        words = [w.replace('"', "") for w in re.findall(r"[\w']+", query.lower()) if w not in STOP and len(w) > 1]
+        return " OR ".join(f'"{w}"*' for w in words)  # quoted terms = no FTS syntax injection
+
     def search(self, query, limit=5):
-        words = [w for w in re.findall(r"[\w']+", query.lower()) if w not in STOP and len(w) > 1]
-        if not words:
+        q = self._fts(query)
+        if not q:
             return []
-        q = " OR ".join(f'"{w}"*' for w in words)  # quoted = no FTS syntax injection
         return self.db.execute("SELECT rowid, text FROM facts WHERE facts MATCH ? ORDER BY rank LIMIT ?",
                                (q, limit)).fetchall()
 
@@ -53,18 +60,33 @@ class Memory:
 
     # ----- conversation history -----
     def add_message(self, role, content):
-        self.db.execute("INSERT INTO messages(role, content, ts) VALUES (?, ?, ?)", (role, content, time.time()))
+        now = time.time()
+        self.db.execute("INSERT INTO messages(role, content, ts) VALUES (?, ?, ?)", (role, content, now))
+        self.db.execute("INSERT INTO messages_fts(content, role, ts) VALUES (?, ?, ?)", (content, role, now))
         self.db.commit()
+
+    def search_messages(self, query, limit=5, skip_recent=20):
+        """Every past conversation is searchable, so JARVIS can recall what was said weeks ago."""
+        q = self._fts(query)
+        if not q:
+            return []
+        cutoff = (self.db.execute("SELECT ts FROM messages ORDER BY id DESC LIMIT 1 OFFSET ?", (skip_recent,)).fetchone() or [0])[0]
+        rows = self.db.execute("SELECT ts, role, content FROM messages_fts WHERE messages_fts MATCH ? AND ts <= ? "
+                               "ORDER BY rank LIMIT ?", (q, cutoff, limit)).fetchall()
+        return [(time.strftime("%d %b %Y", time.localtime(t)), f"{'sir' if r == 'user' else 'you'} said: {c}") for t, r, c in rows]
 
     def new_conversation(self):
         self.db.execute("INSERT INTO messages(role, content, ts) VALUES ('divider', '', ?)", (time.time(),))
         self.db.commit()
 
     def history(self, limit=20):
+        """Recent messages since the last /new. The window moves in steps of `limit` (not every turn),
+        so the prompt prefix stays identical and the local model can reuse its cache."""
         last = self.db.execute("SELECT COALESCE(MAX(id), 0) FROM messages WHERE role='divider'").fetchone()[0]
-        rows = self.db.execute("SELECT role, content FROM messages WHERE id > ? ORDER BY id DESC LIMIT ?",
-                               (last, limit)).fetchall()
-        return [{"role": r, "content": c} for r, c in reversed(rows)]
+        rows = self.db.execute("SELECT role, content FROM messages WHERE id > ? ORDER BY id DESC LIMIT 2000",
+                               (last,)).fetchall()[::-1]
+        rows = rows[(max(0, len(rows) - limit) // limit) * limit:]
+        return [{"role": r, "content": c} for r, c in rows]
 
     # ----- reminders -----
     def add_reminder(self, due, text):
@@ -84,3 +106,33 @@ class Memory:
     def cancel_reminder(self, rid):
         self.db.execute("UPDATE reminders SET done = 1 WHERE id = ?", (rid,))
         self.db.commit()
+
+    # ----- sales log -----
+    def log_sale(self, amount, item, qty=1):
+        cur = self.db.execute("INSERT INTO sales(ts, amount, item, qty) VALUES (?, ?, ?, ?)", (time.time(), amount, item, qty))
+        self.db.commit()
+        return cur.lastrowid
+
+    def sales_since(self, since_ts):
+        return self.db.execute("SELECT id, ts, amount, item, qty FROM sales WHERE ts >= ? ORDER BY ts", (since_ts,)).fetchall()
+
+    def delete_sale(self, sid):
+        self.db.execute("DELETE FROM sales WHERE id = ?", (sid,))
+        self.db.commit()
+
+    # ----- projects & tasks -----
+    def add_task(self, project, text, due=None):
+        cur = self.db.execute("INSERT INTO tasks(project, text, due) VALUES (?, ?, ?)", (project, text, due))
+        self.db.commit()
+        return cur.lastrowid
+
+    def open_tasks(self, project=None):
+        if project:
+            return self.db.execute("SELECT id, project, text, due FROM tasks WHERE done = 0 AND project LIKE ? "
+                                   "ORDER BY due IS NULL, due", (f"%{project}%",)).fetchall()
+        return self.db.execute("SELECT id, project, text, due FROM tasks WHERE done = 0 ORDER BY due IS NULL, due").fetchall()
+
+    def complete_task(self, tid):
+        n = self.db.execute("UPDATE tasks SET done = 1 WHERE id = ? AND done = 0", (tid,)).rowcount
+        self.db.commit()
+        return n

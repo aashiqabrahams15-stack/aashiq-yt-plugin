@@ -1,0 +1,10 @@
+{
+  "work mode": {
+    "say": "Work mode engaged, sir. I've opened your things.",
+    "steps": [
+      {"tool": "open_folder", "args": {"name": "Documents"}},
+      {"tool": "open_website", "args": {"url": "https://www.youtube.com/results?search_query=lofi+focus+music"}},
+      {"tool": "list_tasks", "args": {}}
+    ]
+  }
+}
