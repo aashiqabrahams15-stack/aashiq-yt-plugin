@@ -120,6 +120,12 @@ def main():
     except subprocess.CalledProcessError:
         fail("Downloading the voice models failed.", "Check your internet connection, then run: python setup.py")
 
+    if shutil.which("nvidia-smi"):
+        print("   testing speech-to-text on your NVIDIA GPU (safe, separate process)…")
+        subprocess.run([str(PY), "-c", "from jarvis.voice import gpu_works; from jarvis.config import Settings;"
+                        "ok = gpu_works(); Settings().save(whisper_gpu=ok);"
+                        "print('   speech-to-text on GPU ✓' if ok else '   speech-to-text will use the CPU (fine, a bit slower)')"], cwd=ROOT)
+
     step("5/6 Local brain (Ollama)")
     models = ollama_models()
     local = env_value(env, "OLLAMA_MODEL") or "qwen3.5:4b"
@@ -164,6 +170,12 @@ except Exception:
              "Either add a free Gemini key (run setup again) or install Ollama from https://ollama.com/download/windows and run setup again.")
     print(f"\n{G}{B}██ READY ██{X}{G}  Start JARVIS with:  python main.py   (or double-click start_jarvis.bat){X}")
     print(f"   Then open http://localhost:4719 and say “Hey Jarvis”.{' (Gemini brain)' if has_key else ' (local brain)'}\n")
+    try:
+        want = input("   Test your microphone, speakers and graphics card now? (2 minutes) [y/n]: ")
+    except EOFError:
+        want = "n"
+    if want.strip().lower().startswith("y"):
+        subprocess.run([str(PY), "main.py", "--check"], cwd=ROOT)
 
 
 if __name__ == "__main__":

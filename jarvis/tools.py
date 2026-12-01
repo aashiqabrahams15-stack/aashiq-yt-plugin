@@ -364,7 +364,7 @@ def take_screenshot(j):
     out = Path.home() / "Pictures" / "JARVIS"
     out.mkdir(parents=True, exist_ok=True)
     f = out / f"screenshot_{dt.datetime.now():%Y%m%d_%H%M%S}.png"
-    ImageGrab.grab().save(f)
+    ImageGrab.grab(all_screens=True).save(f)  # every monitor
     return f"Saved {f}"
 
 

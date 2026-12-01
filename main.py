@@ -1,5 +1,5 @@
 """Start JARVIS:  python main.py   (then open http://localhost:4719)
-Other options:  python main.py --google-login   |   python main.py --samples   |   python main.py --no-browser"""
+Other options:  python main.py --check (test mic/speakers/GPU)  |  --google-login  |  --samples  |  --no-browser"""
 import os
 import subprocess
 import sys
@@ -20,6 +20,9 @@ def main():
     if "--google-login" in sys.argv:
         from jarvis.google_api import login
         return login()
+    if "--check" in sys.argv:
+        from jarvis.check import run_check
+        return run_check()
     if "--samples" in sys.argv:
         from jarvis.voice import make_samples
         return make_samples()

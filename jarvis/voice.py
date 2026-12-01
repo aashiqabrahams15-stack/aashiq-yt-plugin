@@ -52,6 +52,58 @@ def ensure_models(progress=print):
         tmp.replace(path)
 
 
+def _gpu_dlls():
+    """Windows: make the free NVIDIA libraries setup.py installed findable, so Whisper can use the GPU."""
+    import os
+    import sys
+    if sys.platform != "win32":
+        return
+    try:
+        import nvidia.cublas
+        import nvidia.cudnn
+        for pkg in (nvidia.cublas, nvidia.cudnn):
+            d = os.path.join(list(pkg.__path__)[0], "bin")
+            if os.path.isdir(d):
+                os.add_dll_directory(d)
+                os.environ["PATH"] = d + os.pathsep + os.environ["PATH"]
+    except Exception:
+        pass  # no NVIDIA libraries: Whisper runs on the CPU instead
+
+
+def load_whisper(name, use_gpu=False):
+    """use_gpu only after gpu_works() proved it in a separate process: broken NVIDIA DLLs can hard-crash Python."""
+    _gpu_dlls()
+    from faster_whisper import WhisperModel
+    for device, ctype in ((("cuda", "int8_float16"),) if use_gpu else ()) + (("cpu", "int8"),):
+        try:
+            m = WhisperModel(name, device=device, compute_type=ctype, download_root=str(MODELS / "whisper"))
+            return m, f"{name} on {'GPU' if device == 'cuda' else 'CPU'}"
+        except Exception as e:
+            log.info("Whisper on %s failed: %s", device, e)
+    return None, "failed to load"
+
+
+def gpu_probe():
+    """Run in a throwaway process: load Whisper on the GPU and transcribe one second of silence."""
+    _gpu_dlls()
+    from faster_whisper import WhisperModel
+    m = WhisperModel(Settings()["whisper_model"], device="cuda", compute_type="int8_float16", download_root=str(MODELS / "whisper"))
+    list(m.transcribe(np.zeros(RATE, np.float32), language="en")[0])
+    print("GPU_OK")
+
+
+def gpu_works(python=None):
+    """True if Whisper runs on the NVIDIA GPU. Tested in a subprocess so a crash can't take JARVIS down."""
+    import subprocess
+    import sys
+    try:
+        r = subprocess.run([python or sys.executable, "-c", "from jarvis.voice import gpu_probe; gpu_probe()"],
+                           cwd=ROOT, capture_output=True, text=True, timeout=600)
+        return "GPU_OK" in r.stdout
+    except Exception:
+        return False
+
+
 def to_wav(samples, sr):
     buf = io.BytesIO()
     with wave.open(buf, "wb") as w:
@@ -196,35 +248,8 @@ class Voice:
         if down:
             self.stop()
 
-    @staticmethod
-    def _gpu_dlls():
-        """Windows: make the free NVIDIA libraries setup.py installed findable, so Whisper can use the GPU."""
-        import os
-        import sys
-        if sys.platform != "win32":
-            return
-        try:
-            import nvidia.cublas, nvidia.cudnn
-            for pkg in (nvidia.cublas, nvidia.cudnn):
-                d = os.path.join(list(pkg.__path__)[0], "bin")
-                if os.path.isdir(d):
-                    os.add_dll_directory(d)
-                    os.environ["PATH"] = d + os.pathsep + os.environ["PATH"]
-        except Exception:
-            pass  # no NVIDIA libraries: Whisper runs on the CPU instead
-
     def _load_stt(self):
-        self._gpu_dlls()
-        from faster_whisper import WhisperModel
-        name = self.j.s["whisper_model"]
-        for device, ctype in (("cuda", "int8_float16"), ("cpu", "int8")):
-            try:
-                self.stt = WhisperModel(name, device=device, compute_type=ctype, download_root=str(MODELS / "whisper"))
-                self.stt_status = f"{name} on {'GPU' if device == 'cuda' else 'CPU'}"
-                return
-            except Exception as e:
-                log.info("Whisper on %s failed: %s", device, e)
-        self.stt_status = "failed to load"
+        self.stt, self.stt_status = load_whisper(self.j.s["whisper_model"], self.j.s.get("whisper_gpu", False))
 
     def transcribe(self, pcm16):
         segs, _ = self.stt.transcribe(pcm16.astype(np.float32) / 32768, language="en", beam_size=5,
