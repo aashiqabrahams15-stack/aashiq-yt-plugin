@@ -19,8 +19,16 @@ class Memory:
         """)
 
     # ----- facts -----
+    @staticmethod
+    def third_person(text):
+        """'my sister is Amina' -> "sir's sister is Amina", so facts stay unambiguous when injected later."""
+        for pat, rep in ((r"\bI am\b|\bI'm\b", "sir is"), (r"\bmy\b", "sir's"), (r"\bmine\b", "sir's"),
+                         (r"\bI\b", "sir"), (r"\bme\b", "sir")):
+            text = re.sub(pat, rep, text, flags=re.I)
+        return text[:1].upper() + text[1:]
+
     def remember(self, text):
-        text = text.strip().rstrip(".")
+        text = self.third_person(text.strip().rstrip("."))
         if any(text.lower() == f.lower() for _, f in self.search(text, 3)):
             return False  # already known
         self.db.execute("INSERT INTO facts(text, created) VALUES (?, ?)", (text, time.time()))

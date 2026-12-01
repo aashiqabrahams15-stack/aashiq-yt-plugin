@@ -12,9 +12,9 @@ async def main(msgs, timeout=240):
             while True:
                 e = json.loads(await asyncio.wait_for(ws.recv(), timeout))
                 if e["type"] == "approval":
-                    print("   [approval asked]", e["text"], "-> clicking YES")
-                    await ws.send(json.dumps({"type": "approve", "id": e["id"], "ok": True}))
-                elif e["type"] in ("step", "tool", "assistant", "galaxy"):
+                    print("   [approval asked]", e["text"], "-> answering 'yes' like a spoken reply")
+                    await ws.send(json.dumps({"type": "text", "text": "yes"}))
+                elif e["type"] in ("step", "tool", "assistant", "galaxy", "memory"):
                     print(f"   [{e['type']}]", {k: v for k, v in e.items() if k not in ("type", "time")})
                 if e["type"] == "status" and e["state"] == "idle":
                     break

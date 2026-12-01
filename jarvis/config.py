@@ -38,7 +38,7 @@ DEFAULTS = {
     "tts_speed": float(os.getenv("TTS_SPEED", "0.9")),     # <1.0 = calmer than default
     "humor": int(os.getenv("HUMOR_LEVEL", "5")),           # 0 = serious, 10 = cheeky
     "folders": _list("ALLOWED_FOLDERS", [_home("Documents"), _home("Desktop")]),
-    "feeds": _list("NEWS_FEEDS", ["https://feeds.24.com/articles/news24/TopStories/rss",
+    "feeds": _list("NEWS_FEEDS", ["https://feeds.capi24.com/v1/Search/articles/news24/SouthAfrica/rss",
                                   "https://feeds.bbci.co.uk/news/world/rss.xml"]),
     "location": os.getenv("DEFAULT_LOCATION", "Paarl, South Africa"),
     "brief_time": os.getenv("BRIEF_TIME", "07:00"),        # blank = no scheduled brief
