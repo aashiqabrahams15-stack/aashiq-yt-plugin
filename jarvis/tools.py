@@ -94,17 +94,35 @@ def _allowed(j, path):
 
 
 # ---------------- information ----------------
+def spoken_time(now=None):
+    now = now or dt.datetime.now().astimezone()
+    return f"{now.strftime('%I:%M').lstrip('0')} {'a.m.' if now.hour < 12 else 'p.m.'}"
+
+
 @tool("Current local date and time.")
 def get_time(j):
-    return dt.datetime.now().astimezone().strftime("%A %d %B %Y, %H:%M (%Z)")
+    now = dt.datetime.now().astimezone()
+    return f"{now:%A %d %B %Y}, {spoken_time(now)} ({now:%H:%M} {now.tzname()})"
+
+
+async def _get_json(url, params):
+    """GET with one retry: free weather APIs occasionally time out."""
+    for attempt in (1, 2):
+        try:
+            async with httpx.AsyncClient(timeout=10) as c:
+                r = await c.get(url, params=params)
+                r.raise_for_status()
+                return r.json()
+        except (httpx.TransportError, httpx.HTTPStatusError):
+            if attempt == 2:
+                raise
+            await asyncio.sleep(1)
 
 
 async def geocode(place):
     name, _, country = place.partition(",")
-    async with httpx.AsyncClient(timeout=10) as c:
-        r = await c.get("https://geocoding-api.open-meteo.com/v1/search",
-                        params={"name": name.strip(), "count": 10, "language": "en"})
-        res = r.json().get("results") or []
+    res = (await _get_json("https://geocoding-api.open-meteo.com/v1/search",
+                           {"name": name.strip(), "count": 10, "language": "en"})).get("results") or []
     if country.strip():
         res = [x for x in res if country.strip().lower() in (x.get("country") or "").lower()] or res
     if not res:
@@ -118,11 +136,10 @@ async def get_weather(j, location=None):
     loc = location or j.s["location"]
     await _step(j, f"Checking the weather for {loc}…")
     g = await geocode(loc)
-    async with httpx.AsyncClient(timeout=10) as c:
-        w = (await c.get("https://api.open-meteo.com/v1/forecast", params={
-            "latitude": g["latitude"], "longitude": g["longitude"], "timezone": "auto", "forecast_days": 2,
-            "current": "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
-            "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code"})).json()
+    w = await _get_json("https://api.open-meteo.com/v1/forecast", {
+        "latitude": g["latitude"], "longitude": g["longitude"], "timezone": "auto", "forecast_days": 2,
+        "current": "temperature_2m,apparent_temperature,weather_code,wind_speed_10m",
+        "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max,weather_code"})
     cur, d = w["current"], w["daily"]
     days = [f"{lbl}: {WMO.get(d['weather_code'][i], 'mixed')}, {d['temperature_2m_min'][i]:.0f}–{d['temperature_2m_max'][i]:.0f}°C, "
             f"{d['precipitation_probability_max'][i]}% chance of rain" for i, lbl in enumerate(["Today", "Tomorrow"])]
@@ -134,7 +151,14 @@ async def get_weather(j, location=None):
 async def web_search(j, query):
     await _step(j, f"Searching the web for “{query}”…")
     from ddgs import DDGS
-    res = await asyncio.to_thread(lambda: list(DDGS().text(query, max_results=5)))
+    res = []
+    for backend in ("auto", "duckduckgo"):  # DDGS "auto" mixes free engines incl. DuckDuckGo: fastest in tests
+        try:
+            res = await asyncio.to_thread(lambda: list(DDGS().text(query, max_results=5, backend=backend)))
+            if res:
+                break
+        except Exception:
+            await asyncio.sleep(1)
     return "\n".join(f"- {r['title']}: {r['body']} ({r['href']})" for r in res) or "No results."
 
 

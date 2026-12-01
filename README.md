@@ -161,16 +161,24 @@ Then say "content mode" or "start content mode".
 
 If a local model can't use tools, JARVIS tells you and carries on chatting without them.
 
-**Measured speed** (local qwen3.5:4b, in a CPU-only test machine with no graphics card, median of 9 replies):
-time until JARVIS starts answering went from **10.9 s → 4.2 s (about 61% faster)**. Your GTX 1650 processes prompts
-many times faster than that test machine, so expect roughly 1–3 s locally, and about 1–2 s on Gemini.
-Measure it yourself with `tests.latency` (section 10).
+**Measured speed** (local qwen3.5:4b on a CPU-only test machine with no graphics card, median of 9 replies):
+
+| What you ask | Before | Now |
+|---|---|---|
+| Common commands (timers, volume, music, open apps/sites/folders, screenshot, lock, time/date) | about 4–11 s | **instant (1–5 ms)**: handled in code, no AI needed, works offline |
+| Anything else (conversation, questions, tools) | 10.9 s to first words | **3.8 s to first words (about 65% faster)** |
+
+Your GTX 1650 is many times faster than that test machine, so expect roughly 1–3 s on the local brain, and about 1–2 s on Gemini.
+I also tested the smaller **qwen3.5:2b**. It was about 40% faster, but it picked the wrong tool in 4 of 8 tests (it once said "timer set" without setting one), so **4b stays the default**. Measure on your own PC with `tests.latency` (section 10).
 
 **Speed tricks built in:**
 - He speaks each sentence as soon as it's written, instead of waiting for the whole answer.
 - The local model stays loaded in memory.
 - The prompt is arranged, and history is replayed exactly as sent, so Ollama reuses its cache instead of re-reading everything.
 - He starts speaking at a comma once a long first clause is ready.
+- Live information (weather, news, sales, tasks, reminders, calendar, email) is fetched before the AI answers, all at once. This is faster, and the AI can't make it up.
+- Speech-to-text uses `small.en`, which got all of my accent-style test phrases right. `WHISPER_MODEL=base.en` in `.env` is 2.4× faster but less accurate (it misheard "Amina").
+- Ollama gets an 8,192-token memory window per request (its default of 4,096 cut long chats off).
 - "Thinking mode" is off.
 - Speech-to-text runs on your GPU when possible.
 

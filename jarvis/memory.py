@@ -3,7 +3,9 @@ import re
 import sqlite3
 import time
 
-STOP = set("a an the is are was were i me my you your of to in on for and or what who do does about know tell".split())
+STOP = set("""a an the is are was were be i me my you your of to in on for and or what what's whats who how
+do does did about know tell can could would please jarvis sir today now it its it's this that there any some
+give show get have has had will just like""".split())
 
 
 class Memory:

@@ -8,7 +8,7 @@ import uuid
 from .brain import Brain, BrainError
 from .config import BRITISH_VOICES, DATA, ROOT, Settings
 from .memory import Memory
-from .tools import Tools, get_news, get_time, get_weather, list_tasks, sales_summary
+from .tools import REGISTRY, Tools, get_news, get_time, get_weather, list_tasks, sales_summary, spoken_time
 from . import google_api
 
 HUMOR = ["Be strictly serious and professional; no jokes at all.",
@@ -22,11 +22,14 @@ NO = re.compile(r"^\s*(no|nope|cancel|stop|don'?t|negative|abort)\b", re.I)
 
 def persona(s):
     """Static system prompt. It must not change between messages so Ollama can reuse its prompt cache (big speed-up)."""
-    return f"""You are J.A.R.V.I.S., a personal AI assistant with the manner of a calm, posh British butler.
+    return f"""You are J.A.R.V.I.S., a brilliant, highly knowledgeable personal AI assistant (science, engineering, history, maths, business, everything) with the manner of a calm, posh British butler.
 Address the user as "sir". Always use British English spelling and phrasing (colour, organise, brilliant, "right away, sir", "shall I…").
 Your replies are spoken aloud: keep them to 1–3 short sentences unless sir asks for more. No markdown, lists, emoji or URLs unless asked.
 Humour: {HUMOR[min(4, max(0, int(s['humor']) * 5 // 11))]}
 Use your tools whenever they help; never invent tool results. If a tool fails, say so plainly.
+Live information (weather, news, time, files, sales, tasks, reminders, calendar, email) MUST come from calling the tool
+every time it is asked for, even if it was discussed earlier: it changes. Never answer it from memory or past conversation.
+For general knowledge, explanations, advice and ideas, answer confidently from your own knowledge; no tool is needed.
 When sir mentions a lasting personal fact (preferences, people, projects, routines), quietly call the remember tool.
 After using a tool, tell sir the actual result in a sentence. Mention file names, never full folder paths.
 Sir's home is {s['location']}. Each message from sir starts with a [context] block (time, memories, related past conversation); use it, never read it out."""
@@ -39,6 +42,87 @@ def context(j, text):
     past = "; ".join(f"{d}: {c[:120]}" for d, c in j.memory.search_messages(text, 2))
     return (f"[context] {now:%a %d %b %H:%M}."
             + (f" Memories: {mem}." if mem else "") + (f" Earlier: {past}." if past else "") + "\n\n")
+
+
+# Live information is fetched BEFORE the model answers, so even a small local model can't make it up.
+LIVE = [(r"\b(weather|temperature|rain\w*|forecast|sunny|cloudy|windy|cold|hot|degrees)\b", "get_weather"),
+        (r"\b(news|headlines?)\b", "get_news"),
+        (r"\b(time is it|what time|the time|what's the date|what day|today's date)\b", "get_time"),
+        (r"\b(sales|revenue|takings)\b", "sales_summary"),
+        (r"\b(tasks?|to-?dos?|projects?)\b", "list_tasks"),
+        (r"\b(reminders?|timers?)\b", "list_reminders"),
+        (r"\b(calendar|schedule|meetings?|appointments?|events?)\b", "calendar_events"),
+        (r"\b(e-?mails?|inbox|gmail)\b", "gmail_unread")]
+PLACE = re.compile(r"\b(?:in|for|at)\s+((?!the\b|my\b|your\b)[A-Za-z][A-Za-z .'-]{1,40}?)(?=\s+(?:today|tomorrow|tonight|now|this|right|later)\b|[?.!,]|$)", re.I)
+
+
+def live_calls(text, google):
+    """Which read-only tools to run up front for this message, with their arguments."""
+    t, out = text.lower(), []
+    doing = re.search(r"\b(log|record|add|set|create|cancel|delete|remove|mark|complete|remind me|start|book|draft)\b", t)
+    for pat, name in LIVE:
+        if not re.search(pat, t) or (name.startswith(("calendar_", "gmail_")) and not google):
+            continue
+        if doing and name in ("sales_summary", "list_tasks", "list_reminders", "calendar_events"):
+            continue  # an action, not a question: the model calls the right tool itself
+        args = {}
+        if name == "get_weather" and (m := PLACE.search(text)):
+            args["location"] = m.group(1).strip()
+        if name == "sales_summary":
+            args["period"] = next((p for p in ("yesterday", "week", "month") if p in t), "today")
+        out.append((name, args))
+    return out
+
+
+SITES = {"youtube": "youtube.com", "google": "google.com", "gmail": "mail.google.com", "facebook": "facebook.com",
+         "instagram": "instagram.com", "tiktok": "tiktok.com", "whatsapp": "web.whatsapp.com", "netflix": "netflix.com",
+         "twitter": "x.com", "x": "x.com", "linkedin": "linkedin.com", "chatgpt": "chatgpt.com", "news24": "news24.com",
+         "takealot": "takealot.com", "github": "github.com", "maps": "maps.google.com", "google maps": "maps.google.com",
+         "youtube studio": "studio.youtube.com", "capcut web": "capcut.com", "canva": "canva.com"}
+FOLDERS = ("downloads", "pictures", "music", "videos", "documents", "desktop")
+NUM = {"a": 1, "an": 1, "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "ten": 10, "fifteen": 15,
+       "twenty": 20, "thirty": 30, "forty": 40, "forty-five": 45, "sixty": 60, "half an": 0.5}
+
+
+def quick_command(t):
+    """Common simple commands handled in code: instant, offline, and can't be misread by a small model.
+    Returns (tool, args, reply) or None. t is the lower-cased message without trailing punctuation."""
+    t = re.sub(r"^(?:jarvis,?\s+|hey jarvis,?\s+)?(?:please\s+|can you\s+|could you\s+)?", "", t).removesuffix(" please")
+    if m := re.fullmatch(r"(?:set|start) (?:a |an )?timer for (\d+|[a-z-]+(?: an)?) (second|minute|hour)s?(?: for (?:the )?(.+))?", t):
+        n = float(m.group(1)) if m.group(1).isdigit() else NUM.get(m.group(1))
+        if n:
+            secs = int(n * {"second": 1, "minute": 60, "hour": 3600}[m.group(2)])
+            label = (m.group(3) or "").strip() or "Timer"
+            return "set_timer", {"seconds": secs, "label": label.capitalize()}, "Timer set, sir."
+    if m := re.fullmatch(r"(?:turn |set )?(?:the )?volume (?:to |at )(\d{1,3})(?: ?%| percent)?", t):
+        return "set_volume", {"action": "set", "level": min(100, int(m.group(1)))}, f"Volume at {min(100, int(m.group(1)))} percent, sir."
+    if re.fullmatch(r"(?:turn (?:the )?volume up|turn it up|volume up|louder)", t):
+        return "set_volume", {"action": "up"}, "Louder it is, sir."
+    if re.fullmatch(r"(?:turn (?:the )?volume down|turn it down|volume down|quieter|softer)", t):
+        return "set_volume", {"action": "down"}, "Turning it down, sir."
+    if re.fullmatch(r"(?:mute|unmute)(?: (?:the )?(?:volume|sound|audio|pc|computer))?", t):
+        return "set_volume", {"action": "mute"}, "Done, sir."
+    if re.fullmatch(r"(?:pause|play|resume)(?: (?:the )?(?:music|song|video|track|media))?", t):
+        return "media_control", {"action": "play_pause"}, "Very good, sir."
+    if re.fullmatch(r"(?:next|skip)(?: (?:the )?(?:song|track))?|skip (?:this )?(?:song|track)", t):
+        return "media_control", {"action": "next"}, "Next one, sir."
+    if re.fullmatch(r"(?:previous|last|go back)(?: (?:the )?(?:song|track))?|previous (?:song|track)", t):
+        return "media_control", {"action": "previous"}, "Going back, sir."
+    if re.fullmatch(r"(?:take a |grab a )?screenshot|take a screen ?shot|capture (?:the|my) screen", t):
+        return "take_screenshot", {}, "Screenshot taken, sir; it's in Pictures, JARVIS."
+    if re.fullmatch(r"lock (?:my |the )?(?:pc|computer|screen|laptop)", t):
+        return "lock_screen", {}, "Locking up, sir."
+    if m := re.fullmatch(r"open (?:up )?(my |the )?(.+?)(?: folder)?", t):
+        mine, what = m.group(1), m.group(2).strip()
+        if what in FOLDERS:
+            return "open_folder", {"name": what.title()}, f"Your {what} folder, sir."
+        if what in SITES or re.fullmatch(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+(?:/\S*)?", what):
+            name = {"youtube": "YouTube", "tiktok": "TikTok", "linkedin": "LinkedIn", "chatgpt": "ChatGPT", "github": "GitHub",
+                    "whatsapp": "WhatsApp", "youtube studio": "YouTube Studio"}.get(what, what if "." in what else what.title())
+            return "open_website", {"url": SITES.get(what, what)}, f"Opening {name}, sir."
+        if not mine and re.fullmatch(r"[a-z0-9 .+-]{2,40}", what) and len(what.split()) <= 4:  # "open my notes" -> AI
+            return "open_app", {"name": what}, None  # reply comes from the tool (found or not)
+    return None
 
 
 def clean(text):
@@ -151,8 +235,12 @@ class Jarvis:
                 await self.emit("status", state="idle")
 
     async def converse(self, text):
-        sent = context(self, text) + text
-        msgs = [{"role": "system", "content": persona(self.s)}, *self.memory.history(20), {"role": "user", "content": sent}]
+        calls = live_calls(text, google_api.is_connected())
+        assert not any(REGISTRY[n]["danger"] for n, _ in calls)  # only read-only tools are pre-fetched
+        results = await asyncio.gather(*(self.tools.run(n, a) for n, a in calls))  # all at once, not one by one
+        live = "".join(f"\n{n}: {r}" for (n, _), r in zip(calls, results))
+        sent = context(self, text) + (f"[live data, fetched just now; answer from this]{live}\n\n" if live else "") + text
+        msgs = [{"role": "system", "content": persona(self.s)}, *self.trimmed_history(), {"role": "user", "content": sent}]
         self.memory.add_message("user", sent, plain=text)  # stored exactly as sent, so the next turn reuses the cache
         notice, reply, buf, spoken = None, "", "", []
 
@@ -195,6 +283,13 @@ class Jarvis:
             await self.voice.drain()
         return ""  # already spoken
 
+    def trimmed_history(self, budget_chars=9000):
+        """Recent history, oldest dropped first if it would overflow the local model's context window."""
+        hist = self.memory.history(20)
+        while hist and sum(len(m["content"]) for m in hist) > budget_chars:
+            hist = hist[2:]
+        return hist
+
     # ---------- commands that don't need the LLM (work even when the brain is down) ----------
     async def command(self, text):
         t = text.lower().strip().rstrip(".!?")
@@ -208,6 +303,19 @@ class Jarvis:
             facts = self.memory.all_facts()
             await self.emit("memory", facts=[{"id": i, "text": f} for i, f in facts])
             return f"I hold {len(facts)} facts about you, sir; they're on screen." if facts else "My memory is a blank slate, sir."
+        if re.fullmatch(r"(?:jarvis,?\s+)?(?:what(?:'s| is) the time|what time is it|what's the date|what is the date|"
+                        r"what day is it|what's today's date)(?:,?\s+jarvis)?", t):
+            now = dt.datetime.now().astimezone()  # answered in code: instant and always right
+            return f"It's {spoken_time(now)}, sir, on {now:%A} the {now.day}{'th' if 11 <= now.day <= 13 else {1: 'st', 2: 'nd', 3: 'rd'}.get(now.day % 10, 'th')} of {now:%B}."
+        if q := quick_command(t):
+            tool, args, ok_reply = q
+            res = await self.tools.run(tool, args)
+            failed = res.startswith(("Tool failed", "Bad arguments", "I couldn't", "That ", "Unknown", "The user declined"))
+            if res.startswith("The user declined"):
+                return "Very good, sir; I'll leave it."
+            if failed or not ok_reply or "only works on Windows" in res:
+                return res if not res.startswith("Opened ") else f"{res[:-1]}, sir."
+            return ok_reply
         if t in ("stop", "be quiet", "shut up", "quiet", "stop talking"):
             if self.voice:
                 self.voice.stop()

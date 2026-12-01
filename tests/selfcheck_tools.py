@@ -87,3 +87,52 @@ async def main():
     print("TOOLS SELF-CHECK PASSED")
 
 asyncio.run(main())
+
+
+# ---- live-data routing: questions about live info are answered from freshly fetched data ----
+from jarvis.core import live_calls
+cases = {
+    "What's the weather in Cape Town tomorrow?": [("get_weather", {"location": "Cape Town"})],
+    "Is it going to rain in the morning?": [("get_weather", {})],
+    "What's the news?": [("get_news", {})],
+    "What time is it?": [("get_time", {})],
+    "How were my sales this week?": [("sales_summary", {"period": "week"})],
+    "I sold 3 hoodies for R750, log it": [],
+    "Add a task to my robot project": [],
+    "Set a reminder for 5pm": [],
+    "What are my tasks?": [("list_tasks", {})],
+    "Any emails?": [],  # Google not connected
+    "Tell me a joke": [],
+}
+for q, want in cases.items():
+    assert live_calls(q, google=False) == want, (q, live_calls(q, google=False))
+assert live_calls("Any emails?", google=True) == [("gmail_unread", {})]
+print("LIVE-DATA ROUTING CHECK PASSED")
+
+# ---- time is answered in code (instant, can't be garbled by a small model) ----
+import datetime as _dt
+from jarvis.core import Jarvis
+from jarvis.tools import spoken_time
+_z = _dt.timezone(_dt.timedelta(hours=2))
+assert spoken_time(_dt.datetime(2026, 12, 1, 15, 15, tzinfo=_z)) == "3:15 p.m."
+assert spoken_time(_dt.datetime(2026, 12, 1, 0, 5, tzinfo=_z)) == "12:05 a.m."
+_j = Jarvis.__new__(Jarvis)
+assert asyncio.run(Jarvis.command(_j, "What time is it?")).startswith("It's ")
+assert asyncio.run(Jarvis.command(_j, "what time is the match")) is None
+print("TIME CHECK PASSED")
+
+# ---- instant code-handled commands ----
+from jarvis.core import quick_command
+QC = {"set a timer for 3 minutes": ("set_timer", {"seconds": 180, "label": "Timer"}),
+      "jarvis, set a timer for ten minutes for the kettle": ("set_timer", {"seconds": 600, "label": "Kettle"}),
+      "set volume to 30": ("set_volume", {"action": "set", "level": 30}), "volume up": ("set_volume", {"action": "up"}),
+      "pause the music": ("media_control", {"action": "play_pause"}), "next song": ("media_control", {"action": "next"}),
+      "take a screenshot": ("take_screenshot", {}), "lock my pc": ("lock_screen", {}),
+      "open youtube": ("open_website", {"url": "youtube.com"}), "open my downloads folder": ("open_folder", {"name": "Downloads"}),
+      "open spotify": ("open_app", {"name": "spotify"})}
+for q, want in QC.items():
+    assert quick_command(q)[:2] == want, (q, quick_command(q))
+for q in ["open my maths notes", "set a timer", "what's the weather", "play some jazz", "open the pod bay doors and tell me a long story about it"]:
+    assert quick_command(q) is None, q
+assert not any(__import__("jarvis.tools").tools.REGISTRY[v[0]]["danger"] for k, v in QC.items() if k != "lock my pc")
+print("INSTANT COMMANDS CHECK PASSED")

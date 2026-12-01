@@ -13,6 +13,27 @@ OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434").rstrip("/")
 SKIP = ("image", "tts", "audio", "live", "embedding", "robotics", "computer", "learnlm", "nano")
 
 
+NUM_CTX = int(os.getenv("OLLAMA_NUM_CTX", "8192"))  # Ollama's default 4096 is too small for tools + history
+
+
+def to_native(messages):
+    """OpenAI-style messages -> Ollama native /api/chat format (tool arguments as objects, tool results named)."""
+    out, names = [], {}
+    for m in messages:
+        n = {"role": m["role"], "content": m.get("content") or ""}
+        if m.get("tool_calls"):
+            n["tool_calls"] = []
+            for c in m["tool_calls"]:
+                names[c.get("id")] = c["function"]["name"]
+                args = c["function"].get("arguments") or "{}"
+                n["tool_calls"].append({"function": {"name": c["function"]["name"],
+                                                     "arguments": json.loads(args) if isinstance(args, str) else args}})
+        if m["role"] == "tool":
+            n["tool_name"] = names.get(m.get("tool_call_id"), "")
+        out.append(n)
+    return out
+
+
 class BrainError(Exception):
     """Carries a plain-English message JARVIS can say out loud."""
 
@@ -111,32 +132,62 @@ class Brain:
         except httpx.TransportError:
             raise BrainError("I can't reach Gemini; the internet appears to be down.") from None
 
-    # ---------- Ollama ----------
-    async def _ollama(self, messages, tools, on_text=None):
+    # ---------- Ollama (native API: lets us set the context window, turn thinking off, keep the model loaded) ----------
+    async def _ollama(self, messages, tools, on_text=None, think=False):
         model = self.s["ollama_model"]
-        body = {"model": model, "messages": messages, "reasoning_effort": "none"}  # no slow "thinking" on a GTX 1650
+        body = {"model": model, "messages": to_native(messages), "stream": True, "keep_alive": "1h",
+                "options": {"num_ctx": NUM_CTX}}
+        if think is not None:
+            body["think"] = think  # no slow "thinking" on a GTX 1650
         if tools and model not in self.no_tools:
             body["tools"] = tools
+        content, calls = "", []
         try:
-            code, res = await self._request(f"{OLLAMA_URL}/v1/chat/completions", body, {}, on_text)
+            async with self.http.stream("POST", f"{OLLAMA_URL}/api/chat", json=body) as r:
+                if r.status_code != 200:
+                    code, err = r.status_code, (await r.aread()).decode(errors="replace")[:500]
+                else:
+                    code, err = 200, ""
+                    async for line in r.aiter_lines():
+                        if not line.strip():
+                            continue
+                        d = json.loads(line)
+                        if d.get("error"):
+                            raise BrainError(f"Ollama error: {d['error'][:200]}")
+                        m = d.get("message") or {}
+                        if m.get("content"):
+                            content += m["content"]
+                            if on_text:
+                                await on_text(m["content"])
+                        calls += m.get("tool_calls") or []
+                        if d.get("done") and d.get("done_reason") == "length":
+                            await self.emit("step", text="The local brain hit its length limit.", level="warn")
         except httpx.TransportError:
             raise BrainError("Ollama isn't running. Start the Ollama app, then try again.") from None
-        if code == 400 and "tools" in res and "tools" in body:
+        if code == 400 and "think" in err and think is not None:
+            return await self._ollama(messages, tools, on_text, think=None)  # model without a thinking switch
+        if code == 400 and "tools" in err and "tools" in body:
             self.no_tools.add(model)
             await self.emit("step", text=f"{model} can't use tools; chatting without them.", level="warn")
-            msg = await self._ollama(messages, None, on_text)
+            msg = await self._ollama(messages, None, on_text, think)
             msg["notice"] = f"Note, sir: {model} can't operate my tools, so I can only chat on this brain."
             return msg
         if code == 404:
             raise BrainError(f"The local model {model} isn't downloaded. Run: ollama pull {model}")
         if code != 200:
-            raise BrainError(f"Ollama returned an error ({code}): {res[:200]}")
-        return res
+            raise BrainError(f"Ollama returned an error ({code}): {err[:200]}")
+        msg = {"role": "assistant", "content": content}
+        if calls:
+            msg["tool_calls"] = [{"id": f"call_{i}", "type": "function", "function": {
+                "name": c["function"]["name"], "arguments": json.dumps(c["function"].get("arguments") or {})}}
+                for i, c in enumerate(calls)]
+        return msg
 
     async def keep_warm(self):
-        """Load the local model and keep it in memory for an hour, so replies never wait for a cold start."""
+        """Load the local model (same context size as chats, so it isn't reloaded) and keep it for an hour."""
         try:
-            await self.http.post(f"{OLLAMA_URL}/api/generate", json={"model": self.s["ollama_model"], "keep_alive": "1h"}, timeout=120)
+            await self.http.post(f"{OLLAMA_URL}/api/generate", timeout=120, json={
+                "model": self.s["ollama_model"], "keep_alive": "1h", "options": {"num_ctx": NUM_CTX}})
         except Exception:
             pass
 

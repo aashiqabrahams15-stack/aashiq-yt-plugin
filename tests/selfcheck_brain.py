@@ -8,6 +8,15 @@ import httpx
 import jarvis.brain as b
 
 OK = {"choices": [{"message": {"role": "assistant", "content": "Right away, sir."}}]}
+OLLAMA_OK = '{"message": {"role": "assistant", "content": "Right away, sir."}, "done": true}\n'
+
+
+def ollama(req):
+    """Fake Ollama native /api/chat (NDJSON stream)."""
+    assert req.url.path == "/api/chat", req.url
+    body = json.loads(req.content)
+    assert body["options"]["num_ctx"] >= 8192 and body["keep_alive"] == "1h" and body.get("think") is False
+    return httpx.Response(200, text=OLLAMA_OK)
 MODELS = {"data": [{"id": f"models/{m}"} for m in
                    ["gemini-3-flash", "gemini-3-flash-lite", "gemini-2.5-flash", "gemini-3-pro", "gemini-3-flash-image", "gemini-3.5-flash-preview"]]}
 
@@ -47,7 +56,7 @@ async def main():
 
     def h2(req):  # Gemini rate-limited -> retries -> local fallback
         if "11434" in str(req.url):
-            return httpx.Response(200, json=OK)
+            return ollama(req)
         if req.url.path.endswith("/models"):
             return httpx.Response(200, json=MODELS)
         return httpx.Response(429, text="Resource exhausted, PerMinute")
@@ -63,7 +72,7 @@ async def main():
 
     def h3(req):
         if "11434" in str(req.url):
-            return httpx.Response(200, json=OK)
+            return ollama(req)
         raise httpx.ConnectError("offline")
     brain, _ = run(h3)
     assert "internet" in (await brain.chat([{"role": "user", "content": "hi"}]))["notice"]
@@ -83,14 +92,34 @@ async def main():
         body = json.loads(req.content)
         if "tools" in body:
             return httpx.Response(400, text='{"error":"registry.ollama.ai/library/gemma3:4b does not support tools"}')
-        return httpx.Response(200, json=OK)
+        if "think" in body:
+            return httpx.Response(400, text='{"error":"\\"gemma3:4b\\" does not support thinking"}')
+        return httpx.Response(200, text=OLLAMA_OK)
     brain, _ = run(h5, {"brain": "ollama", "ollama_model": "gemma3:4b"})
     msg = await brain.chat([{"role": "user", "content": "hi"}], tools=[{"type": "function"}])
     assert "can't operate my tools" in msg["notice"] and "gemma3:4b" in brain.no_tools
-    print("ok  local model without tool support -> chats without tools and says so")
+    print("ok  local model without tool or thinking support -> chats without them and says so")
+
+    from jarvis.brain import to_native
+    native = to_native([{"role": "assistant", "content": "", "tool_calls": [{"id": "c1", "type": "function",
+                         "function": {"name": "get_weather", "arguments": '{"location": "Paarl"}'}}]},
+                        {"role": "tool", "tool_call_id": "c1", "content": "24C"}])
+    assert native[0]["tool_calls"][0]["function"]["arguments"] == {"location": "Paarl"} and native[1]["tool_name"] == "get_weather"
+
+    def h7(req):  # native streaming with a tool call
+        lines = ['{"message":{"role":"assistant","content":"","tool_calls":[{"function":{"name":"get_time","arguments":{}}}]},"done":false}',
+                 '{"message":{"role":"assistant","content":""},"done":true,"done_reason":"stop"}']
+        return httpx.Response(200, text="\n".join(lines) + "\n")
+    brain, _ = run(h7, {"brain": "ollama"})
+    got = []
+    async def on_text(t):
+        got.append(t)
+    msg = await brain.chat([{"role": "user", "content": "time?"}], tools=[{"type": "function"}], on_text=on_text)
+    assert msg["tool_calls"][0]["function"]["name"] == "get_time" and json.loads(msg["tool_calls"][0]["function"]["arguments"]) == {}
+    print("ok  Ollama native format: tool calls in, tool results out")
 
     def h6b(req):
-        return httpx.Response(200, json=OK) if "11434" in str(req.url) else httpx.Response(400, text="API key not valid. Please pass a valid API key.")
+        return ollama(req) if "11434" in str(req.url) else httpx.Response(400, text="API key not valid. Please pass a valid API key.")
     brain, _ = run(h6b, {"gemini_model": "gemini-3-flash"})
     assert "rejected my API key" in (await brain.chat([{"role": "user", "content": "hi"}]))["notice"]
     print("ok  bad key -> clear message")

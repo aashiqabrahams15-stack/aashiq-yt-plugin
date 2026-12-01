@@ -1,6 +1,7 @@
 """Hardware check for your real PC:  python main.py --check
 Tests speakers, microphone, "Hey Jarvis", speech-to-text, the GPU, the local brain's speed and the Windows controls,
 then prints a pass/fail list with the fix for anything that failed."""
+import json
 import shutil
 import sys
 import time
@@ -104,12 +105,13 @@ def run_check(ask=input, sd=None):
         import httpx
         m = s["local_model"]
         t = time.time()
-        with httpx.stream("POST", "http://localhost:11434/v1/chat/completions", timeout=300, json={
-                "model": m, "stream": True, "reasoning_effort": "none",
+        from .brain import NUM_CTX
+        with httpx.stream("POST", "http://localhost:11434/api/chat", timeout=300, json={
+                "model": m, "stream": True, "think": False, "keep_alive": "1h", "options": {"num_ctx": NUM_CTX},
                 "messages": [{"role": "user", "content": "Say: Good evening, sir."}]}) as r:
             first = None
             for line in r.iter_lines():
-                if first is None and '"content":"' in line and '"content":""' not in line:
+                if first is None and line.strip() and (json.loads(line).get("message") or {}).get("content"):
                     first = time.time() - t
         ps = httpx.get("http://localhost:11434/api/ps", timeout=5).json().get("models", [])
         gpu = next((p.get("size_vram", 0) / max(1, p.get("size", 1)) for p in ps if p["name"].startswith(m.split(":")[0])), 0)
