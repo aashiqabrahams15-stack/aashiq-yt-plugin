@@ -184,8 +184,9 @@ class Jarvis:
         if not reply:
             reply = "I'm afraid I got rather tangled up there, sir. Could you rephrase?"
             await self.speak_part(reply, spoken)
-        self.memory.add_message("assistant", reply)
-        await self.emit("assistant", text=clean(" ".join(spoken)) or reply, level="info", streamed=True)
+        full = clean(" ".join(spoken)) or reply
+        self.memory.add_message("assistant", full)
+        await self.emit("assistant", text=full, level="info", streamed=True)
         if notice:
             await self.emit("step", text=notice, level="warn")
         if self.voice:
@@ -199,7 +200,7 @@ class Jarvis:
             self.memory.new_conversation()
             await self.emit("clear")
             return "A fresh page, sir."
-        if t in ("/brief", "good morning", "morning jarvis", "good morning jarvis", "brief me"):
+        if t in ("/brief", "brief me", "morning brief") or re.fullmatch(r"(?:jarvis,?\s+)?(?:good\s+)?morning(?:,?\s+jarvis)?", t):
             return await self.morning_brief()
         if t == "/memory":
             facts = self.memory.all_facts()
