@@ -31,7 +31,8 @@ def _list(name, default):
 DEFAULTS = {
     "brain": os.getenv("JARVIS_BRAIN", "gemini"),          # gemini | ollama
     "gemini_model": os.getenv("GEMINI_MODEL", "auto"),
-    "ollama_model": os.getenv("OLLAMA_MODEL", "qwen3.5:4b"),
+    "local_model": os.getenv("OLLAMA_MODEL", "qwen3.5:4b"),
+    "ollama_model": os.getenv("OLLAMA_MODEL", "qwen3.5:4b"),  # the active local model (local or Gemma)
     "gemma_model": os.getenv("GEMMA_MODEL", "gemma4:e2b"),
     "voice": os.getenv("JARVIS_VOICE", "bm_george"),
     "tts_speed": float(os.getenv("TTS_SPEED", "0.9")),     # <1.0 = calmer than default

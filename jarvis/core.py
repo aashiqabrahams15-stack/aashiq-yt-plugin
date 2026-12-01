@@ -1,0 +1,258 @@
+"""The assistant: personality, command parsing, memory injection, the tool loop, approvals and the morning brief."""
+import asyncio
+import datetime as dt
+import json
+import re
+import uuid
+
+from .brain import Brain, BrainError
+from .config import BRITISH_VOICES, DATA, Settings
+from .memory import Memory
+from .tools import Tools, get_news, get_time, get_weather
+from . import google_api
+
+HUMOR = ["Be strictly serious and professional; no jokes at all.",
+         "Be almost entirely serious, with the faintest dry understatement.",
+         "Use occasional dry, understated British wit.",
+         "Be dryly witty and gently sardonic, like a seasoned butler.",
+         "Be openly witty and cheeky, with frequent deadpan quips, but still helpful."]
+YES = re.compile(r"^\s*(yes|yeah|yep|sure|confirm(ed)?|go ahead|do it|proceed|affirmative|ok(ay)?)\b", re.I)
+NO = re.compile(r"^\s*(no|nope|cancel|stop|don'?t|negative|abort)\b", re.I)
+
+
+def persona(s, memories):
+    now = dt.datetime.now().astimezone()
+    mem = "\n".join(f"- {m}" for m in memories) or "- (nothing yet)"
+    return f"""You are J.A.R.V.I.S., a personal AI assistant with the manner of a calm, posh British butler.
+Address the user as "sir". Always use British English spelling and phrasing (colour, organise, brilliant, "right away, sir", "shall I…").
+Your replies are spoken aloud: keep them to 1–3 short sentences unless sir asks for more. No markdown, lists, emoji or URLs unless asked.
+Humour: {HUMOR[min(4, max(0, int(s['humor']) * 5 // 11))]}
+Use your tools whenever they help; never invent tool results. If a tool fails, say so plainly.
+When sir mentions a lasting personal fact (preferences, people, projects, routines), quietly call the remember tool.
+Current local time: {now:%A %d %B %Y, %H:%M} ({now.tzname()}). Sir's home: {s['location']}.
+What you remember about sir:
+{mem}"""
+
+
+def clean(text):
+    text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)
+    return re.sub(r"[*#`_]+", "", text).strip()
+
+
+class Jarvis:
+    def __init__(self):
+        self.s = Settings()
+        self.clients = set()
+        self.brain = Brain(self.s, self.emit)
+        self.memory = Memory(DATA / "jarvis.db")
+        self.tools = Tools(self)
+        self.voice = None
+        self.lock = asyncio.Lock()
+        self.pending = {}
+        self.events = []  # recent events for newly opened browser tabs
+
+    # ---------- events to the UI ----------
+    async def emit(self, type, **data):
+        if type == "config":
+            data = self.config_info()
+        msg = {"type": type, "time": dt.datetime.now().strftime("%H:%M:%S"), **data}
+        if type in ("step", "tool", "user", "assistant", "error"):
+            self.events = (self.events + [msg])[-100:]
+        dead = []
+        for ws in list(self.clients):
+            try:
+                await ws.send_text(json.dumps(msg, default=str))
+            except Exception:
+                dead.append(ws)
+        for ws in dead:
+            self.clients.discard(ws)
+
+    def config_info(self):
+        v = self.voice
+        return {"brain": self.brain.active_label, "brain_kind": self.s["brain"],
+                "voice": self.s["voice"], "voice_ok": bool(v and v.tts_ok),
+                "mic": v.mic_status if v else "voice module off", "google": google_api.is_connected()}
+
+    # ---------- speaking ----------
+    async def say(self, text, level="info"):
+        text = clean(text)
+        await self.emit("assistant", text=text, level=level)
+        if self.voice and self.voice.tts_ok:
+            await self.voice.speak(text)
+
+    async def approve(self, desc):
+        aid = uuid.uuid4().hex[:8]
+        fut = asyncio.get_running_loop().create_future()
+        self.pending[aid] = fut
+        await self.emit("approval", id=aid, text=desc)
+        await self.say(f"I need your confirmation, sir: {desc}. Shall I proceed?")
+        if self.voice:
+            self.voice.expect_reply()
+        try:
+            return await asyncio.wait_for(fut, 60)
+        except asyncio.TimeoutError:
+            return False
+        finally:
+            self.pending.pop(aid, None)
+            await self.emit("approval_done", id=aid)
+
+    def resolve(self, aid, ok):
+        fut = self.pending.get(aid)
+        if fut and not fut.done():
+            fut.set_result(bool(ok))
+
+    # ---------- main entry ----------
+    async def handle(self, text, source="text"):
+        text = (text or "").strip()
+        if not text:
+            return
+        if self.pending and (YES.match(text) or NO.match(text)):  # answering a confirmation prompt
+            await self.emit("user", text=text, source=source)
+            for aid in list(self.pending):
+                self.resolve(aid, bool(YES.match(text)))
+            return
+        async with self.lock:
+            await self.emit("user", text=text, source=source)
+            await self.emit("status", state="thinking")
+            try:
+                reply = await self.command(text)
+                if reply is None:
+                    reply = await self.converse(text)
+                if reply:
+                    await self.say(reply)
+            except BrainError as e:
+                await self.say(f"Apologies, sir. {e}", level="error")
+            except Exception as e:
+                await self.say(f"Apologies, sir, something went wrong: {type(e).__name__}: {e}", level="error")
+            finally:
+                await self.emit("status", state="idle")
+
+    async def converse(self, text):
+        msgs = [{"role": "system", "content": persona(self.s, self.memory.context_for(text))},
+                *self.memory.history(20), {"role": "user", "content": text}]
+        self.memory.add_message("user", text)
+        notice, reply = None, ""
+        for _ in range(6):
+            msg = await self.brain.chat(msgs, self.tools.schemas())
+            notice = msg.pop("notice", None) or notice
+            calls = msg.get("tool_calls") or []
+            if not calls:
+                reply = clean(msg.get("content"))
+                break
+            msgs.append(msg)
+            for c in calls:
+                try:
+                    args = json.loads(c["function"].get("arguments") or "{}")
+                except json.JSONDecodeError:
+                    args = {}
+                result = await self.tools.run(c["function"]["name"], args if isinstance(args, dict) else {})
+                msgs.append({"role": "tool", "tool_call_id": c.get("id", ""), "content": result})
+        reply = reply or "I'm afraid I got rather tangled up there, sir. Could you rephrase?"
+        self.memory.add_message("assistant", reply)
+        if notice:
+            await self.emit("step", text=notice, level="warn")
+        return reply
+
+    # ---------- commands that don't need the LLM (work even when the brain is down) ----------
+    async def command(self, text):
+        t = text.lower().strip().rstrip(".!?")
+        if t in ("/new", "new conversation"):
+            self.memory.new_conversation()
+            await self.emit("clear")
+            return "A fresh page, sir."
+        if t in ("/brief", "good morning", "morning jarvis", "good morning jarvis", "brief me"):
+            return await self.morning_brief()
+        if t == "/memory":
+            facts = self.memory.all_facts()
+            await self.emit("memory", facts=[{"id": i, "text": f} for i, f in facts])
+            return f"I hold {len(facts)} facts about you, sir; they're on screen." if facts else "My memory is a blank slate, sir."
+        if t in ("stop", "be quiet", "shut up", "quiet", "stop talking"):
+            if self.voice:
+                self.voice.stop()
+            return ""
+        m = re.match(r"^(?:/brain\s+|(?:jarvis,?\s+)?switch\s+(?:back\s+)?to\s+(?:your\s+)?)(.+?)(?:\s+brain)?$", t)
+        if m:
+            return await self.switch_brain(m.group(1).strip())
+        m = re.match(r"^(?:/voice\s*|(?:switch|change)\s+(?:your\s+)?voice\s+to\s+)(.*)$", t)
+        if m:
+            return self.switch_voice(m.group(1).strip())
+        m = re.match(r"^remember(?: that)?\s+(.+)$", text.strip(), re.I)
+        if m:
+            fact = m.group(1).strip().rstrip(".")
+            return "Noted, sir. I shan't forget." if self.memory.remember(fact) else "I already knew that, sir."
+        m = re.match(r"^what do you (?:know|remember) about\s+(.+)$", t)
+        if m:
+            rows = self.memory.search(m.group(1), 8)
+            if not rows:
+                return f"I know nothing about {m.group(1)} yet, sir."
+            await self.emit("memory", facts=[{"id": i, "text": f} for i, f in rows])
+            return "Here's what I have, sir: " + "; ".join(f for _, f in rows) + "."
+        m = re.match(r"^forget(?: about| that)?\s+(.+)$", t)
+        if m:
+            rows = self.memory.search(m.group(1), 10)
+            if not rows:
+                return "There's nothing like that in my memory, sir."
+            if await self.approve(f"forget {len(rows)} fact(s): " + "; ".join(f for _, f in rows)):
+                self.memory.forget([i for i, _ in rows])
+                return "Consider it forgotten, sir."
+            return "Very good, sir; I'll keep it."
+        return None
+
+    async def switch_brain(self, name):
+        if any(w in name for w in ("gemini", "online", "cloud", "google")):
+            self.s.save(brain="gemini")
+            self.brain.cooldown_until = 0
+            msg = "Switched to Gemini, sir." + ("" if self.s.secret("GEMINI_API_KEY") else
+                                                " Though I've no API key yet; add one in settings.")
+        elif any(w in name for w in ("local", "offline", "qwen", "gemma")):
+            model = self.s["gemma_model"] if "gemma" in name else self.s["local_model"]
+            installed = await self.brain.ollama_status()
+            if installed is None:
+                return "Ollama isn't running, sir. Start the Ollama app and ask me again."
+            if not any(n == model or n == model + ":latest" for n in installed):
+                return f"I don't have {model} downloaded, sir. Run: ollama pull {model}"
+            self.s.save(brain="ollama", ollama_model=model)
+            msg = f"Switched to my local brain, {model}, sir. Entirely offline." + (
+                " Fair warning: it may be slow on your graphics card." if re.search(r":(9|1\d|2\d|3\d)b", model) else "")
+        else:
+            return "I can switch to Gemini, my local brain, or Gemma, sir."
+        await self.emit("config")
+        return msg
+
+    def switch_voice(self, name):
+        name = name.lower().replace("bm_", "")
+        if name not in BRITISH_VOICES:
+            return "I only do British voices, sir: George, Daniel, Lewis or Fable."
+        self.s.save(voice=BRITISH_VOICES[name])
+        asyncio.create_task(self.emit("config"))
+        return f"Very good, sir. This is {name.title()} speaking."
+
+    # ---------- morning brief ----------
+    async def morning_brief(self):
+        await self.emit("step", text="Preparing your morning brief…")
+
+        async def safe(label, coro):
+            try:
+                return await coro
+            except Exception as e:
+                return f"({label} unavailable: {e})"
+
+        jobs = {"time": asyncio.to_thread(get_time, self), "weather": safe("weather", get_weather(self)),
+                "news": safe("news", get_news(self, 4))}
+        if google_api.is_connected():
+            jobs["calendar"] = safe("calendar", asyncio.to_thread(google_api.list_events, 1))
+            jobs["email"] = safe("email", asyncio.to_thread(google_api.unread, 5))
+        vals = dict(zip(jobs, await asyncio.gather(*jobs.values())))
+        today = dt.date.today()
+        mem = self.memory.search(f"today {today:%A} {today:%B} {today.day} birthday meeting deadline", 5)
+        vals["memory"] = "; ".join(f for _, f in mem) or "nothing in particular"
+        facts = "\n".join(f"{k.upper()}: {v}" for k, v in vals.items())
+        try:
+            msg = await self.brain.chat([
+                {"role": "system", "content": persona(self.s, [])},
+                {"role": "user", "content": "Give me my spoken morning brief from these facts. Start with "
+                 "'Good morning, sir.' Cover time, weather, calendar, important emails, two or three headlines and "
+                 "anything relevant from memory. Natural spoken British English, about 6–9 sentences, no lists.\n\n" + facts}])
+            return clean(msg.get("content")) or facts
+        except BrainError:  # no brain available: still deliver the facts
+            return "Good morning, sir. " + " ".join(f"{k.title()}: {v}" for k, v in vals.items() if k != "memory")
