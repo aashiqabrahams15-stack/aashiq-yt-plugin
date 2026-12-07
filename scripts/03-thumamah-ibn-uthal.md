@@ -1,7 +1,7 @@
 # Thumamah ibn Uthal — the enemy chief tied in the masjid
 
 - Source: Sahih al-Bukhari 4372 (narrated by Abu Hurayrah)
-- Format: vertical 9:16, ~70 seconds, one video
+- Format: vertical 9:16, ~94 seconds, one video
 - Voice: Kokoro am_michael, speed 1.0 (names use custom pronunciation)
 - Status: APPROVED (no Arabic on screen; ambiguous first clause of Thumamah's reply removed)
 
@@ -33,11 +33,10 @@ The story of Thumamah ibn Uthal, chief of Banu Hanifah, who was captured and tie
 
 Source: Sahih al-Bukhari 4372.
 
-## Points for Aashiq to check
-1. Line 6: "a man whose blood will be avenged". The Arabic is "تَقْتُلْ ذَا دَمٍ" and translations differ (one English translation says "a person who has already killed somebody"). Choose the meaning you are confident in, or ask a scholar.
-2. Line 15 shortens Thumamah's reply in Makkah. The hadith also has him being asked "Have you become a Sabian?" first. Keep or add?
-3. Line 16 is our reflection, not part of the hadith. Keep or remove?
-4. The hadith is also in Sahih Muslim (Book of Jihad). Hadith number to confirm.
+## Decisions
+- Line 6 abridged (first clause left out; translations differ).
+- Line 15 kept short. Line 16 kept as a reflection.
+- Sahih Muslim number still to confirm.
 
 ## Voiceover timing (v2: speed 1.0, fixed pronunciation, 94s)
 
