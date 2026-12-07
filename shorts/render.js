@@ -11,7 +11,7 @@ const fs = require('fs'), path = require('path');
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.goto('file://' + path.resolve(__dirname, 'renderer.html'));
   await page.evaluate(tl => window.setup(tl), tl);
-  await page.evaluate(() => document.fonts.load('800 100px Inter'));
+  await page.evaluate(() => document.fonts.load('100px Anton'));
   const frame = async t => Buffer.from((await page.evaluate(t => { window.draw(t); return document.getElementById('c').toDataURL('image/jpeg', 0.92); }, t)).split(',')[1], 'base64');
 
   if (still !== undefined) { // preview stills: comma-separated seconds -> out_<t>.jpg

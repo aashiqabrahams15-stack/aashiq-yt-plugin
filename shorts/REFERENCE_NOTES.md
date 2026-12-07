@@ -31,7 +31,9 @@ Story: 19 Nov 2005, Real Madrid 0-3 Barcelona at the Bernabéu; Madrid fans gave
 - Glow scenes (gold/brown radial + sparkles) for awards; sepia/dark tint for history (1983) scenes.
 
 ## Status
-- Anton font installed to ~/.fonts (from fonts.gstatic.com) – reinstall in a new container.
-- Next: rework shorts/renderer.html to this style (auto camera move per caption chunk, scoreboard, clock badge,
-  pills, year overlays, stadium depth, fan close-ups, back-view players), then rewrite stories/remontada.json
-  in the 8-step structure above with hook "Barcelona lost 4-0 in Paris…", render, check frames, send.
+- DONE: renderer rebuilt to reference style (auto camera move + whip blur per caption chunk, scoreboard, clock badge,
+  pills, big year/name text, deep stadium, fan close-ups with banner, back-view players, Anton captions w/ last word yellow).
+- DONE: stories/remontada.json rewritten in the 8-step structure, voice speed 1.15.
+- Render: python3 shorts/make_short.py shorts/stories/remontada.json out/v3/remontada.mp4  (add --stills 1,5,9 for preview)
+- Anton font must be in ~/.fonts (https://fonts.gstatic.com/s/anton/v25/1Ptgg87LROyAm0K08i4gS7lu.ttf) then fc-cache -f.
+- Voice is still placeholder Brian (free ElevenLabs plan cannot use library voices via API).

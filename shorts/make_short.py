@@ -10,11 +10,11 @@ import base64, json, os, subprocess, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def tts(text, voice_id):
+def tts(text, voice_id, speed):
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
         data=json.dumps({"text": text, "model_id": "eleven_multilingual_v2",
-                         "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.4}}).encode(),
+                         "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.4, "speed": speed}}).encode(),
         headers={"Content-Type": "application/json", "xi-api-key": os.environ.get("ELEVEN_API_KEY", "proxy")})
     r = json.load(urllib.request.urlopen(req, timeout=180))
     return base64.b64decode(r["audio_base64"]), r["alignment"]
@@ -54,12 +54,13 @@ def main(story_path, out_path, stills=None):
 
     work = os.path.splitext(out_path)[0]
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    speed = story.get("speed", 1.15)  # reference narrates ~3 words/s
     cache = work + ".tts.json"  # reuse paid TTS when only visuals change
-    if os.path.exists(cache) and json.load(open(cache))["key"] == [text, story["voice_id"]]:
+    if os.path.exists(cache) and json.load(open(cache))["key"] == [text, story["voice_id"], speed]:
         c = json.load(open(cache)); audio, al = base64.b64decode(c["audio"]), c["al"]
     else:
-        audio, al = tts(text, story["voice_id"])
-        json.dump({"key": [text, story["voice_id"]], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
+        audio, al = tts(text, story["voice_id"], speed)
+        json.dump({"key": [text, story["voice_id"], speed], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
     open(work + ".mp3", "wb").write(audio)
 
     words = words_with_times(text, al)
@@ -68,8 +69,8 @@ def main(story_path, out_path, stills=None):
     for s in scenes:
         wds = [w for w in words if pos <= w[3] < pos + len(s["text"])]
         starts.append(0 if not starts else wds[0][1])
-        if "card_on" in s:  # card pops when this word is spoken
-            s["card_at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == s["card_on"].lower())
+        for k in [k for k in s if k.endswith("_on")]:  # e.g. card_on: the card pops when that word is spoken
+            s[k[:-3] + "_at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == s[k].lower())
         pos += len(s["text"]) + 1
     for i, s in enumerate(scenes):
         s["start"], s["end"] = starts[i], starts[i + 1] if i + 1 < len(scenes) else total
