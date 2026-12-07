@@ -1,11 +1,13 @@
-"""Make a vertical sports-story Short: ElevenLabs voiceover + word-synced captions + score cards.
+"""Make a cartoon sports-story Short: ElevenLabs voiceover + animated cartoon scenes + word-synced captions.
 
-Usage: python3 shorts/make_short.py shorts/stories/remontada.json out/remontada.mp4
-Story JSON: {"voice_id": "...", "colors": ["#hex", "#hex"], "lines": [{"text": "...", "card": "optional big text"}]}
+Usage:
+  python3 shorts/make_short.py shorts/stories/remontada.json out/remontada.mp4
+  python3 shorts/make_short.py shorts/stories/remontada.json out/remontada.mp4 --stills 1,10,30   # preview frames only
+Story JSON: voice_id, kits, roster, scenes[] (each scene = one narration line; see stories/remontada.json).
 """
 import base64, json, os, subprocess, sys, urllib.request
 
-W, H = 1080, 1920
+HERE = os.path.dirname(os.path.abspath(__file__))
 
 
 def tts(text, voice_id):
@@ -19,7 +21,7 @@ def tts(text, voice_id):
 
 
 def words_with_times(text, al):
-    """Split the narration into words with start/end seconds from character alignment."""
+    """(word, start, end, char_offset) for each word, from ElevenLabs character alignment."""
     starts, ends = al["character_start_times_seconds"], al["character_end_times_seconds"]
     assert "".join(al["characters"]) == text, "alignment does not match text"
     out, i = [], 0
@@ -31,34 +33,7 @@ def words_with_times(text, al):
     return out
 
 
-def ts(t):
-    h, rem = divmod(max(t, 0), 3600)
-    m, s = divmod(rem, 60)
-    return f"{int(h)}:{int(m):02d}:{s:05.2f}"
-
-
-def ass_color(hexc):  # #RRGGBB -> &H00BBGGRR
-    h = hexc.lstrip("#")
-    return f"&H00{h[4:6]}{h[2:4]}{h[0:2]}".upper()
-
-
-def build_ass(words, cards, total):
-    head = f"""[Script Info]
-ScriptType: v4.00+
-PlayResX: {W}
-PlayResY: {H}
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter ExtraBold,104,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,8,4,5,60,60,0,1
-Style: Card,Inter ExtraBold,150,&H00FFFFFF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,2,0,1,10,0,8,40,40,330,1
-Style: Tag,Inter ExtraBold,46,&H0000D7FF,&H00FFFFFF,&H00000000,&H00000000,1,0,0,0,100,100,6,0,1,4,0,2,40,40,170,1
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-    ev = []
-    # captions: 3 words per chunk, current word highlighted yellow
+def caption_chunks(words, total):
     chunks, cur = [], []
     for wd in words:  # max 3 words per chunk, never across a sentence end
         cur.append(wd)
@@ -66,25 +41,17 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             chunks.append(cur)
             cur = []
     chunks += [cur] if cur else []
-    for k, chunk in enumerate(chunks):
-        end_chunk = chunks[k + 1][0][1] if k + 1 < len(chunks) else total
-        for n, (w, s, e, _) in enumerate(chunk):
-            e2 = chunk[n + 1][1] if n + 1 < len(chunk) else end_chunk
-            txt = " ".join(("{\\c&H0000D7FF&}" + x.upper() + "{\\c&H00FFFFFF&}") if m == n else x.upper()
-                           for m, (x, *_r) in enumerate(chunk))
-            pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}" if n == 0 else ""
-            ev.append(f"Dialogue: 1,{ts(s)},{ts(e2)},Cap,,0,0,0,,{pop}{txt}")
-    for start, end, text in cards:
-        ev.append(f"Dialogue: 0,{ts(start)},{ts(end)},Card,,0,0,0,,"
-                  "{\\fad(120,120)\\fscx130\\fscy130\\t(0,200,\\fscx100\\fscy100)}" + text)
-    ev.append(f"Dialogue: 0,{ts(0)},{ts(total)},Tag,,0,0,0,,FOLLOW FOR MORE")
-    return head + "\n".join(ev) + "\n"
+    return [{"text": " ".join(w[0] for w in c).lower().replace("...", ""),
+             "start": c[0][1],
+             "end": min(chunks[k + 1][0][1] if k + 1 < len(chunks) else total, c[-1][2] + 0.5)}
+            for k, c in enumerate(chunks)]
 
 
-def main(story_path, out_path):
+def main(story_path, out_path, stills=None):
     story = json.load(open(story_path))
-    lines = story["lines"]
-    text = " ".join(l["text"] for l in lines)
+    scenes = story["scenes"]
+    text = " ".join(s["text"] for s in scenes)
+
     work = os.path.splitext(out_path)[0]
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     cache = work + ".tts.json"  # reuse paid TTS when only visuals change
@@ -93,31 +60,28 @@ def main(story_path, out_path):
     else:
         audio, al = tts(text, story["voice_id"])
         json.dump({"key": [text, story["voice_id"]], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
-    words = words_with_times(text, al)
-    total = al["character_end_times_seconds"][-1] + 0.6
-
-    # each card shows from its line's first word until the next card starts
-    offs, pos = [], 0
-    for l in lines:
-        offs.append(pos)
-        pos += len(l["text"]) + 1
-    first_word_time = lambda off: next(s for _, s, _, j in words if j >= off)
-    card_starts = [(first_word_time(o), l["card"]) for o, l in zip(offs, lines) if l.get("card")]
-    cards = [(s, card_starts[i + 1][0] if i + 1 < len(card_starts) else total, c)
-             for i, (s, c) in enumerate(card_starts)]
-
     open(work + ".mp3", "wb").write(audio)
-    open(work + ".ass", "w").write(build_ass(words, cards, total))
 
-    c1, c2 = story["colors"]
-    bg = f"gradients=s={W}x{H}:c0={c1}:c1={c2}:x0=0:y0=0:x1={W}:y1={H}:speed=0.02:d={total:.2f}:r=30"
-    fx = f"vignette=PI/4,ass={work}.ass"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", bg,
-                    "-i", work + ".mp3", "-filter_complex", f"[0:v]{fx}[v]", "-map", "[v]", "-map", "1:a",
-                    "-c:v", "libx264", "-pix_fmt", "yuv420p", "-crf", "23", "-preset", "veryfast", "-c:a", "aac", "-b:a", "192k",
-                    "-shortest", out_path], check=True)
-    print(f"{out_path}  ({total:.1f}s)")
+    words = words_with_times(text, al)
+    total = al["character_end_times_seconds"][-1] + 0.8
+    pos, starts = 0, []
+    for s in scenes:
+        wds = [w for w in words if pos <= w[3] < pos + len(s["text"])]
+        starts.append(0 if not starts else wds[0][1])
+        if "card_on" in s:  # card pops when this word is spoken
+            s["card_at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == s["card_on"].lower())
+        pos += len(s["text"]) + 1
+    for i, s in enumerate(scenes):
+        s["start"], s["end"] = starts[i], starts[i + 1] if i + 1 < len(scenes) else total
+
+    tl = {"total": total, "kits": story["kits"], "roster": story["roster"], "scenes": scenes,
+          "chunks": caption_chunks(words, total)}
+    json.dump(tl, open(work + ".timeline.json", "w"), indent=1)
+    cmd = ["node", os.path.join(HERE, "render.js"), work + ".timeline.json", work + ".mp3", out_path]
+    subprocess.run(cmd + ([stills] if stills else []), check=True)
+    print(f"{out_path}  ({total:.1f}s)" if not stills else f"stills written next to {out_path}")
 
 
 if __name__ == "__main__":
-    main(*sys.argv[1:3])
+    a = sys.argv[1:]
+    main(a[0], a[1], a[3] if len(a) > 3 and a[2] == "--stills" else None)
