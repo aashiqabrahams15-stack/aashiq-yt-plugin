@@ -3,7 +3,9 @@
 - Source: Sahih al-Bukhari 4372 (narrated by Abu Hurayrah)
 - Format: vertical 9:16, ~70 seconds, one video
 - Voice: Kokoro am_michael, speed 0.9
-- Status: DRAFT, waiting for Aashiq's review
+- Status: APPROVED (no Arabic on screen; ambiguous first clause of Thumamah's reply removed)
+
+No Arabic text in videos.
 
 Rules for visuals: the Prophet ﷺ is never shown. Thumamah's face is covered in every scene (he became a Sahabi). Quraysh are shown normally.
 
@@ -14,7 +16,7 @@ Rules for visuals: the Prophet ﷺ is never shown. Thumamah's face is covered in
 | 3 | His name was Thumamah ibn Uthal, a chief of the tribe of Banu Hanifah. | Thumamah from behind, tied to the pillar, fine clothes of a chief. |
 | 4 | Muslim horsemen had brought him back as a prisoner. | Riders crossing the desert at dusk, a captive among them. |
 | 5 | The Prophet, peace be upon him, came to him and asked: "What do you have, O Thumamah?" | Shadows moving across the masjid floor. Footsteps. No figure of the Prophet ﷺ. |
-| 6 | He replied: "If you kill me, you kill a man whose blood will be avenged. If you free me, you free a man who is grateful. And if you want wealth, ask, and you will be given." | Thumamah's covered face, firm and proud. |
+| 6 | He replied: "If you show me kindness, you show kindness to a man who is grateful. And if you want wealth, ask for whatever you wish." *(abridged: the first part of his reply is left out because translations of it differ)* | Thumamah's covered face, firm and proud. |
 | 7 | The next day, the same question. The same answer. | Sunrise through the roof; same pillar. |
 | 8 | On the third day, the same question again. | Third sunrise. Slow push in. |
 | 9 | Then the Prophet, peace be upon him, said: "Release Thumamah." | Rope falling to the ground. |
