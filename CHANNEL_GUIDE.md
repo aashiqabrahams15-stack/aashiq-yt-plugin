@@ -28,10 +28,25 @@ Reference style: TikTok @ilmneststudios (study the formula, never copy their loo
 
 New shot every ~2 seconds. Short captions, 2–4 words, bottom centre.
 
-## Accuracy
-Every story needs a named source (Bukhari, Muslim, a trusted seerah book). Facts are separated from weak narrations. Anything uncertain goes to a scholar.
+## Accuracy (strict)
+- Only stories from Sahih al-Bukhari and/or Sahih Muslim for now. Other narrations only after checking they are graded sahih.
+- Every script lists its source (collection + hadith number) in the video description.
+- No invented dialogue or details. If the hadith doesn't say it, we don't say it. Scenery and mood are fine.
+- Aashiq reviews every script before production. Anything uncertain goes to a scholar.
+
+## Approved story list (Bukhari / Muslim)
+1. Ka'b ibn Malik (3 parts, Quran 9:118)
+2. Anas ibn al-Nadr at Uhud (Quran 33:23)
+3. Thumamah ibn Uthal
+4. Mus'ab ibn Umayr
+5. Abu Dharr at the Kaaba
+6. Abu Bakr in the cave of Thawr (Quran 9:40)
+7. Umm Sulaym's patience
+8. Abu Talha's garden (Quran 3:92)
+9. The Ansari who fed his guest in the dark (Quran 59:9)
+10. Julaybib (Muslim)
 
 ## Open items
-- First story: not chosen yet (recommended: Ka'b ibn Malik, 3 parts).
+- First story: Aashiq chooses from the approved list.
 - Format: reference is 16:9 and ~1:45. Decide a vertical version for Shorts.
 - Check current TikTok / YouTube length and monetisation rules before the first upload.
