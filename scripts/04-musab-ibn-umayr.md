@@ -5,7 +5,7 @@
   - **1276 / 4047 / 4082** (narrated by Khabbab): martyred at Uhud, left only one sheet; head or feet uncovered; the Prophet ﷺ said to cover his head and put idhkhir grass over his feet.
   - **1275 / 4045** (Abdur-Rahman ibn Awf, fasting): "Mus'ab was better than I…"; feared his reward was given early; wept and left his food.
 - Format: vertical 9:16, ~56 s, voice am_michael at speed 1.15.
-- Status: DRAFT. Aashiq to review.
+- Status: APPROVED by Aashiq (keep "grass" and the last line).
 - Not used: the "richest youth of Makkah / fine clothes and perfume" story. It is in Tirmidhi and the seerah books, not Bukhari or Muslim.
 
 Visual rules: the Prophet ﷺ is never shown. Mus'ab and Abdur-Rahman are always seen from behind or with faces covered. No body, blood or wounds in the Uhud scenes.
