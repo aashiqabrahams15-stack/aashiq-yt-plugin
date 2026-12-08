@@ -1,6 +1,6 @@
 {
- "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
- "speed": 1.12,
+ "voice_id": "edge:en-US-GuyNeural",
+ "speed": 1.25,
  "stability": 0.3,
  "style": 0.75,
  "kits": {

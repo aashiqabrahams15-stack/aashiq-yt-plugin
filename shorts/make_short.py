@@ -22,9 +22,34 @@ def fake_tts(text, wps=3.2):
                    "character_end_times_seconds": starts[1:] + [t]}
 
 
+def edge_tts(text, voice, speed):
+    """Free Microsoft neural voice (voice_id "edge:<name>"); word boundaries -> per-character alignment."""
+    import asyncio, ssl, edge_tts as E, edge_tts.communicate as C
+    if os.path.exists("/root/.ccr/ca-bundle.crt"):  # cloud sandbox proxy re-signs TLS
+        C.SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
+    audio, bounds = bytearray(), []
+    async def go():
+        async for m in E.Communicate(text, voice, rate=f"{round((speed - 1) * 100):+d}%", boundary="WordBoundary").stream():
+            if m["type"] == "audio": audio.extend(m["data"])
+            elif m["type"] == "WordBoundary": bounds.append((m["text"], m["offset"] / 1e7, (m["offset"] + m["duration"]) / 1e7))
+    asyncio.run(go())
+    starts, ends, i, last = [None] * len(text), [None] * len(text), 0, 0.0
+    for w, a, b in bounds:  # place each spoken word in the text, spread its time over its letters
+        j = text.find(w, i)
+        if j < 0: continue
+        for k in range(len(w)): starts[j + k], ends[j + k] = a + (b - a) * k / len(w), a + (b - a) * (k + 1) / len(w)
+        i = j + len(w)
+    for k in range(len(text)):  # spaces/punctuation inherit the previous letter's time
+        if starts[k] is None: starts[k] = ends[k] = last
+        last = ends[k]
+    return bytes(audio), {"characters": list(text), "character_start_times_seconds": starts, "character_end_times_seconds": ends}
+
+
 def tts(text, voice_id, speed, stab=0.4, style=0.4):
     if os.environ.get("FAKE_TTS"):
         return fake_tts(text)
+    if voice_id.startswith("edge:"):
+        return edge_tts(text, voice_id[5:], speed)
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
         data=json.dumps({"text": text, "model_id": "eleven_multilingual_v2",
@@ -66,9 +91,7 @@ def sfx_events(tl):
     ev = []
     for i, s in enumerate(tl["scenes"]):
         st = s["start"]
-        if i: ev.append((st, "whoosh", 0.8))
-        shots = [c["start"] for c in tl["chunks"] if st + 0.05 < c["start"] < s["end"]]
-        ev += [(t, "whoosh", 0.3) for t in shots[1::2]]
+        if i and i % 2 == 0: ev.append((st, "whoosh", 0.5))  # every other scene change only; more gets annoying
         if s.get("stamp"): ev.append((s.get("stamp_at", st + 0.4), "stamp", 0.9))
         if s.get("big"): ev.append((s.get("big_at", st), "boom", 0.55))
         if s.get("bubble"): ev.append((s.get("bubble_at", st + 0.3), "pop", 0.9))
@@ -76,7 +99,7 @@ def sfx_events(tl):
         if s.get("tub"): ev.append((st, "splash", 0.35))
         if s.get("bg") == "stadium": ev.append((st, "crowd_bed", 0.12))
         if s.get("score") and (i == 0 or s["score"] != tl["scenes"][i - 1].get("score")): ev.append((st + 0.3, "ding", 0.6))
-        if "card_at" in s: ev += [(s["card_at"], "boom", 0.8), (s["card_at"], "crowd", 0.45 if s.get("bg") == "stadium" else 0.3)]
+        if "card_at" in s: ev += [(s["card_at"], "boom", 0.8), (s["card_at"], "crowd", 0.35 if s.get("bg") == "stadium" else 0.3)]
         elif s.get("confetti"): ev.append((st + 0.1, "airhorn", 0.45))
         if "flash_at" in s and s.get("flash_at") != s.get("card_at"): ev.append((s["flash_at"], "shutter" if s.get("bg") == "room" else "boom", 1.0))
         at = s.get("ball", {}).get("at")
@@ -96,7 +119,8 @@ def mix_sfx(tl, voice, sfx_dir, work):
         ins += ["-i", files[n]]
         trim = {"shutter": "atrim=0:0.6,", "crowd": "atrim=0:4,afade=t=out:st=2.5:d=1.5,", "crowd_bed": "atrim=8:20,afade=t=in:d=0.5,afade=t=out:st=10:d=2,"}.get(n, "")
         fx.append(f"[{k+1}]{trim}volume={v},adelay={int(t*1000)}:all=1[e{k}]")
-    fx.append("[0]" + "".join(f"[e{k}]" for k in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=longest,alimiter=limit=0.95[out]")
+    fx.insert(0, "[0]loudnorm=I=-14:TP=-1.5:LRA=11[v]")  # voice on top; sfx sit under it
+    fx.append("[v]" + "".join(f"[e{k}]" for k in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=longest,alimiter=limit=0.95[out]")
     out = work + ".mix.m4a"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fx), "-map", "[out]", "-c:a", "aac", "-b:a", "192k", out], check=True)
     return out
