@@ -14,7 +14,9 @@ Reference style: TikTok @ilmneststudios (study the formula, never copy their loo
 
 ## Narrator voice (fixed)
 - Engine: Kokoro (Apache-2.0, commercial use OK), via Voicebox on Aashiq's PC or kokoro-onnx here.
-- Voice: `am_michael`, speed 0.9.
+- Voice: `am_michael`, speed 1.0 (0.9 sounded too slow). Names need IPA fixes (see the Thumamah build).
+- Pictures: made in the free Gemini app from the prompt file, Claude checks each one. Sahabi always from behind or faces covered.
+- Build: `python3 -I scripts/render.py <scenes folder> out.mp4` (8 Mbps, YouTube's 1080p upload rate).
 - Feel: deep, soft, calm, peaceful.
 - Never use OmniVoice (non-commercial). Never clone another creator's voice.
 

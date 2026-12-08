@@ -62,7 +62,7 @@ subs = (f",subtitles={HERE}/thumamah_captions.srt:fontsdir={mont}:force_style="
 graph = ";".join(chains + [concat, title + source + look + subs + f",fade=t=out:st={total-0.8:.2f}:d=0.8[v]"])
 
 cmd = ["ffmpeg", "-v", "error", "-y", *inputs, "-i", voice, "-filter_complex", graph,
-       "-map", "[v]", "-map", f"{len(rows)}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19",
+       "-map", "[v]", "-map", f"{len(rows)}:a", "-c:v", "libx264", "-preset", "medium", "-crf", "19", "-maxrate", "8M", "-bufsize", "16M",  # YouTube-recommended 1080p30 upload rate
        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "192k", "-af", "apad", "-t", f"{total:.2f}",
        "-movflags", "+faststart", out]
 subprocess.run(cmd, check=True)
