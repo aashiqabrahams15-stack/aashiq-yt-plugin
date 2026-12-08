@@ -1,6 +1,6 @@
 {
  "voice_id": "edge:en-US-GuyNeural",
- "speed": 1.25,
+ "speed": 1.2,
  "stability": 0.3,
  "style": 0.75,
  "kits": {
@@ -187,10 +187,11 @@
      "y": 0.84,
      "s": 0.75
     }
-   ]
+   ],
+   "mood": "mystery"
   },
   {
-   "text": "and seventeen years later, that baby did THIS!",
+   "text": "and seventeen years later... that baby did THIS!",
    "bg": "stadium",
    "crowd": [
     "#c60b1e",
@@ -234,7 +235,8 @@
       "#c60b1e"
      ]
     }
-   ]
+   ],
+   "mood": "hype"
   },
   {
    "text": "2007, near Barcelona. A charity raffle... and the prize? A photoshoot with a Barça player!",
@@ -269,10 +271,11 @@
      "rot": 0.2,
      "on": "raffle"
     }
-   ]
+   ],
+   "mood": "story"
   },
   {
-   "text": "One mum wins it. She brings her baby boy.",
+   "text": "One lucky mum wins it! She brings her baby boy.",
    "bg": "room",
    "color": "#ab47bc",
    "confetti": true,
@@ -309,7 +312,8 @@
      "s": 0.9,
      "on": "wins"
     }
-   ]
+   ],
+   "mood": "story"
   },
   {
    "text": "And the player who walks in? A shy twenty-year-old... Lionel Messi.",
@@ -334,7 +338,8 @@
      "sweat": true,
      "look": -1
     }
-   ]
+   ],
+   "mood": "build"
   },
   {
    "text": "The photographer goes: put the baby in the tub!",
@@ -377,7 +382,8 @@
      "rot": 0.15,
      "on": "photographer"
     }
-   ]
+   ],
+   "mood": "story"
   },
   {
    "text": "So Messi holds him. Splashes him. Click!",
@@ -429,7 +435,8 @@
      "rot": -0.2,
      "on": "click"
     }
-   ]
+   ],
+   "mood": "hype"
   },
   {
    "text": "Then those photos vanish. For seventeen years.",
@@ -468,10 +475,11 @@
      "expr": "happy",
      "z": 9
     }
-   ]
+   ],
+   "mood": "mystery"
   },
   {
-   "text": "Euro 2024. Spain versus France.",
+   "text": "Fast forward! Euro 2024. Spain versus France!",
    "bg": "stadium",
    "crowd": [
     "#c60b1e",
@@ -523,7 +531,8 @@
      ],
      "on": "france"
     }
-   ]
+   ],
+   "mood": "build"
   },
   {
    "text": "A sixteen-year-old Spanish kid gets the ball... cuts inside... and curls it top corner!",
@@ -625,7 +634,8 @@
     "dur": 0.75,
     "at": "c-0.8"
    },
-   "cardCam": "p0"
+   "cardCam": "p0",
+   "mood": "hype"
   },
   {
    "text": "Youngest scorer in Euros history!",
@@ -679,10 +689,11 @@
      "s": 0.8,
      "on": "history"
     }
-   ]
+   ],
+   "mood": "hype"
   },
   {
-   "text": "Then his dad posts two old photos online.",
+   "text": "Then his dad posts two old photos online...",
    "bg": "room",
    "color": "#9fc3e6",
    "floor": "#e9eef5",
@@ -722,7 +733,8 @@
      "rot": 0.12,
      "on": "posts"
     }
-   ]
+   ],
+   "mood": "mystery"
   },
   {
    "text": "The baby in that bath... was Lamine Yamal!",
@@ -749,10 +761,11 @@
      "expr": "happy"
     }
    ],
-   "color": "#ffb400"
+   "color": "#ffb400",
+   "mood": "shock"
   },
   {
-   "text": "Five days later, Lamine wins the Euros...",
+   "text": "And five days later, Lamine wins the Euros!",
    "bg": "stadium",
    "crowd": [
     "#c60b1e",
@@ -795,10 +808,11 @@
      "s": 0.9,
      "on": "euros"
     }
-   ]
+   ],
+   "mood": "hype"
   },
   {
-   "text": "and that same night... Messi wins the Copa América!",
+   "text": "And that SAME night... Messi wins the Copa América!",
    "bg": "glow",
    "color": "#75aadb",
    "confetti": true,
@@ -836,10 +850,11 @@
       "#75aadb"
      ]
     }
-   ]
+   ],
+   "mood": "hype"
   },
   {
-   "text": "Same night. Both champions.",
+   "text": "Same night. Both champions!",
    "bg": "glow",
    "confetti": true,
    "big": {
@@ -881,7 +896,8 @@
      "s": 0.7,
      "on": "champions"
     }
-   ]
+   ],
+   "mood": "hype"
   },
   {
    "text": "And it all started when...",
@@ -922,7 +938,8 @@
      "y": 0.84,
      "s": 0.75
     }
-   ]
+   ],
+   "mood": "mystery"
   }
  ],
  "say": {
@@ -931,5 +948,27 @@
   "Lamine": "Lah-meen",
   "Yamal": "Yah-mahl",
   "América": "America"
- }
+ },
+ "music": [
+  {
+   "f": "story",
+   "from": "s0",
+   "to": "c9-4",
+   "vol": 0.55,
+   "loop": true
+  },
+  {
+   "f": "tension",
+   "from": "c9-4",
+   "to": "c9+0.8",
+   "vol": 0.7
+  },
+  {
+   "f": "hype",
+   "from": "c9",
+   "to": "end",
+   "vol": 0.5,
+   "loop": true
+  }
+ ]
 }

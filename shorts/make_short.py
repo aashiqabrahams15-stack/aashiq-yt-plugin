@@ -22,14 +22,14 @@ def fake_tts(text, wps=3.2):
                    "character_end_times_seconds": starts[1:] + [t]}
 
 
-def edge_tts(text, voice, speed, say=None):
+def edge_tts(text, voice, speed, say=None, pitch="+0Hz", volume="+0%"):
     """Free Microsoft neural voice (voice_id "edge:<name>"); word boundaries -> per-character alignment.
     say: {"Barça": "Barsa"} phonetic respellings spoken instead (one word for one word), captions keep the real spelling."""
     if say:
         import re
         spoken = re.sub("|".join(r"(?<!\w)" + re.escape(k) + r"(?!\w)" for k in say), lambda m: say[m.group(0)], text)
         assert len(spoken.split(" ")) == len(text.split(" ")), "respellings must not add spaces"
-        audio, al = edge_tts(spoken, voice, speed)
+        audio, al = edge_tts(spoken, voice, speed, None, pitch, volume)
         st, en, out_s, out_e = al["character_start_times_seconds"], al["character_end_times_seconds"], [], []
         for dw, sw, j in zip(text.split(" "), spoken.split(" "), [m.start() for m in re.finditer(r"[^ ]+", spoken)]):
             a, b = st[j], en[j + len(sw) - 1]  # spoken word's span, spread over the displayed word
@@ -41,7 +41,7 @@ def edge_tts(text, voice, speed, say=None):
         C.SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
     audio, bounds = bytearray(), []
     async def go():
-        async for m in E.Communicate(text, voice, rate=f"{round((speed - 1) * 100):+d}%", boundary="WordBoundary").stream():
+        async for m in E.Communicate(text, voice, rate=f"{round((speed - 1) * 100):+d}%", pitch=pitch, volume=volume, boundary="WordBoundary").stream():
             if m["type"] == "audio": audio.extend(m["data"])
             elif m["type"] == "WordBoundary": bounds.append((m["text"], m["offset"] / 1e7, (m["offset"] + m["duration"]) / 1e7))
     asyncio.run(go())
@@ -55,6 +55,27 @@ def edge_tts(text, voice, speed, say=None):
         if starts[k] is None: starts[k] = ends[k] = last
         last = ends[k]
     return bytes(audio), {"characters": list(text), "character_start_times_seconds": starts, "character_end_times_seconds": ends}
+
+
+# mood -> (speed multiplier, pitch, volume): free voices can't act, so vary delivery line by line
+MOODS = {"hype": (1.12, "+10Hz", "+15%"), "shock": (1.0, "+14Hz", "+20%"), "story": (1.0, "+3Hz", "+0%"),
+         "build": (0.94, "-2Hz", "+0%"), "mystery": (0.88, "-7Hz", "-5%")}
+
+
+def edge_scenes(scenes, voice, speed, say, gap=0.18):
+    """One edge clip per scene in its mood, dead air trimmed to `gap`, stitched into one track + one alignment."""
+    pcm, chars, st, en = b"", [], [], []
+    for i, sc in enumerate(scenes):
+        m, pitch, vol = MOODS[sc.get("mood", "story")]
+        a, al = edge_tts(sc["text"], voice, speed * m, say, pitch, vol)
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", "-", "-f", "s16le", "-ac", "1", "-ar", "24000", "-"], input=a, capture_output=True, check=True).stdout
+        a0 = max(al["character_start_times_seconds"][0] - 0.03, 0); a1 = min(al["character_end_times_seconds"][-1] + gap, len(raw) / 48000)
+        off = len(pcm) / 48000 - a0
+        if i: chars.append(" "); st.append(len(pcm) / 48000); en.append(len(pcm) / 48000)
+        chars += al["characters"]; st += [x + off for x in al["character_start_times_seconds"]]; en += [x + off for x in al["character_end_times_seconds"]]
+        pcm += raw[int(a0 * 24000) * 2:int(a1 * 24000) * 2]
+    audio = subprocess.run(["ffmpeg", "-v", "error", "-f", "s16le", "-ac", "1", "-ar", "24000", "-i", "-", "-f", "mp3", "-b:a", "128k", "-"], input=pcm, capture_output=True, check=True).stdout
+    return audio, {"characters": chars, "character_start_times_seconds": st, "character_end_times_seconds": en}
 
 
 def tts(text, voice_id, speed, stab=0.4, style=0.4, say=None):
@@ -131,6 +152,16 @@ def mix_sfx(tl, voice, sfx_dir, work):
         ins += ["-i", files[n]]
         trim = {"shutter": "atrim=0:0.6,", "crowd": "atrim=0:4,afade=t=out:st=2.5:d=1.5,", "crowd_bed": "atrim=8:20,afade=t=in:d=0.5,afade=t=out:st=10:d=2,"}.get(n, "")
         fx.append(f"[{k+1}]{trim}volume={v},adelay={int(t*1000)}:all=1[e{k}]")
+    def when(x):  # "s8" scene 8 start, "c9-4" 4s before scene 9's card, "end"
+        if x == "end": return tl["total"]
+        import re; k, i, o = re.match(r"([sc])(\d+)([+-][\d.]+)?", x).groups(); sc = tl["scenes"][int(i)]
+        return (sc["start"] if k == "s" else sc["card_at"]) + float(o or 0)
+    for m in tl.get("music", []):
+        a, b, f = when(m["from"]), when(m["to"]), os.path.join(sfx_dir, "..", "music", m["f"] + ".mp3")
+        if not os.path.exists(f): continue
+        ins += (["-stream_loop", "-1"] if m.get("loop") else []) + ["-i", f]
+        k = len(ev); ev.append(None)
+        fx.append(f"[{k+1}]atrim=0:{b - a:.2f},afade=t=in:d=0.3,afade=t=out:st={max(b - a - 0.6, 0):.2f}:d=0.6,volume={m.get('vol', 0.25)},adelay={int(a*1000)}:all=1[e{k}]")
     fx.insert(0, "[0]loudnorm=I=-14:TP=-1.5:LRA=11[v]")  # voice on top; sfx sit under it
     fx.append("[v]" + "".join(f"[e{k}]" for k in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=longest,alimiter=limit=0.95[out]")
     out = work + ".mix.m4a"
@@ -147,12 +178,15 @@ def main(story_path, out_path, stills=None):
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     speed = story.get("speed", 1.15)  # reference narrates ~3 words/s
     cache = work + ".tts.json"  # reuse paid TTS when only visuals change
-    if os.path.exists(cache) and json.load(open(cache))["key"] == [text, story["voice_id"], speed, story.get("style", 0.4), story.get("say")]:
+    if os.path.exists(cache) and json.load(open(cache))["key"] == [text, story["voice_id"], speed, story.get("style", 0.4), story.get("say"), [sc.get("mood") for sc in scenes]]:
         c = json.load(open(cache)); audio, al = base64.b64decode(c["audio"]), c["al"]
     else:
-        audio, al = tts(text, story["voice_id"], speed, story.get("stability", 0.4), story.get("style", 0.4), story.get("say"))
+        if story["voice_id"].startswith("edge:") and not os.environ.get("FAKE_TTS"):
+            audio, al = edge_scenes(scenes, story["voice_id"][5:], speed, story.get("say"))
+        else:
+            audio, al = tts(text, story["voice_id"], speed, story.get("stability", 0.4), story.get("style", 0.4), story.get("say"))
         if not os.environ.get("FAKE_TTS"):
-            json.dump({"key": [text, story["voice_id"], speed, story.get("style", 0.4), story.get("say")], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
+            json.dump({"key": [text, story["voice_id"], speed, story.get("style", 0.4), story.get("say"), [sc.get("mood") for sc in scenes]], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
     open(work + ".mp3", "wb").write(audio)
 
     words = words_with_times(text, al)
@@ -169,7 +203,7 @@ def main(story_path, out_path, stills=None):
     for i, s in enumerate(scenes):
         s["start"], s["end"] = starts[i], starts[i + 1] if i + 1 < len(scenes) else total
 
-    tl = {"total": total, "kits": story["kits"], "roster": story["roster"], "scenes": scenes,
+    tl = {"total": total, "kits": story["kits"], "roster": story["roster"], "scenes": scenes, "music": story.get("music", []),
           "chunks": caption_chunks(words, total)}
     json.dump(tl, open(work + ".timeline.json", "w"), indent=1)
     audio_path = mix_sfx(tl, work + ".mp3", os.path.join(os.path.dirname(out_path) or ".", "sfx"), work)
