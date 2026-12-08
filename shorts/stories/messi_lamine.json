@@ -166,7 +166,8 @@
      "y": 0.95,
      "s": 1.5,
      "pose": "stand",
-     "expr": "happy"
+     "expr": "happy",
+     "delay": -1
     },
     {
      "who": "baby",
@@ -174,7 +175,8 @@
      "y": 0.86,
      "s": 1.0,
      "expr": "happy",
-     "z": 9
+     "z": 9,
+     "delay": -1
     }
    ],
    "stamp": "WHO IS HE?",
@@ -185,7 +187,8 @@
      "type": "duck",
      "x": 0.22,
      "y": 0.84,
-     "s": 0.75
+     "s": 0.75,
+     "at": -1
     }
    ],
    "mood": "mystery"
@@ -910,8 +913,7 @@
     "s": 1.1
    },
    "cams": [
-    "p0",
-    "p1"
+    "p0"
    ],
    "players": [
     {

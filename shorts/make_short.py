@@ -139,7 +139,7 @@ def sfx_events(tl):
         at = s.get("ball", {}).get("at")
         if at is not None:  # "c-0.8" means 0.8s before the card, as in renderer.html
             ev.append((s.get("card_at", st) + float(at[1:] or 0) if isinstance(at, str) else st + at, "whoosh", 1.0))
-        ev += [(pr.get("at", st + 0.2), "pop", 0.6) for pr in s.get("props", [])]
+        ev += [(pr.get("at", st + 0.2), "pop", 0.6) for pr in s.get("props", []) if pr.get("at", st) >= st]  # props already up at frame 0 make no sound
     return ev
 
 
