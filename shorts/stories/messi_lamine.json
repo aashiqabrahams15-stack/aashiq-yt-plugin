@@ -924,5 +924,12 @@
     }
    ]
   }
- ]
+ ],
+ "say": {
+  "Barça": "Barsa",
+  "Mataró": "Mata-roh",
+  "Lamine": "Lah-meen",
+  "Yamal": "Yah-mahl",
+  "América": "America"
+ }
 }

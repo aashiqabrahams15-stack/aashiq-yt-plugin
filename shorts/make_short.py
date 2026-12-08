@@ -22,8 +22,20 @@ def fake_tts(text, wps=3.2):
                    "character_end_times_seconds": starts[1:] + [t]}
 
 
-def edge_tts(text, voice, speed):
-    """Free Microsoft neural voice (voice_id "edge:<name>"); word boundaries -> per-character alignment."""
+def edge_tts(text, voice, speed, say=None):
+    """Free Microsoft neural voice (voice_id "edge:<name>"); word boundaries -> per-character alignment.
+    say: {"Barça": "Barsa"} phonetic respellings spoken instead (one word for one word), captions keep the real spelling."""
+    if say:
+        import re
+        spoken = re.sub("|".join(r"(?<!\w)" + re.escape(k) + r"(?!\w)" for k in say), lambda m: say[m.group(0)], text)
+        assert len(spoken.split(" ")) == len(text.split(" ")), "respellings must not add spaces"
+        audio, al = edge_tts(spoken, voice, speed)
+        st, en, out_s, out_e = al["character_start_times_seconds"], al["character_end_times_seconds"], [], []
+        for dw, sw, j in zip(text.split(" "), spoken.split(" "), [m.start() for m in re.finditer(r"[^ ]+", spoken)]):
+            a, b = st[j], en[j + len(sw) - 1]  # spoken word's span, spread over the displayed word
+            out_s += [a + (b - a) * k / len(dw) for k in range(len(dw))] + [b]
+            out_e += [a + (b - a) * (k + 1) / len(dw) for k in range(len(dw))] + [b]
+        return audio, {"characters": list(text), "character_start_times_seconds": out_s[:len(text)], "character_end_times_seconds": out_e[:len(text)]}
     import asyncio, ssl, edge_tts as E, edge_tts.communicate as C
     if os.path.exists("/root/.ccr/ca-bundle.crt"):  # cloud sandbox proxy re-signs TLS
         C.SSL_CTX = ssl.create_default_context(cafile="/root/.ccr/ca-bundle.crt")
@@ -45,11 +57,11 @@ def edge_tts(text, voice, speed):
     return bytes(audio), {"characters": list(text), "character_start_times_seconds": starts, "character_end_times_seconds": ends}
 
 
-def tts(text, voice_id, speed, stab=0.4, style=0.4):
+def tts(text, voice_id, speed, stab=0.4, style=0.4, say=None):
     if os.environ.get("FAKE_TTS"):
         return fake_tts(text)
     if voice_id.startswith("edge:"):
-        return edge_tts(text, voice_id[5:], speed)
+        return edge_tts(text, voice_id[5:], speed, say)
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
         data=json.dumps({"text": text, "model_id": "eleven_multilingual_v2",
@@ -135,12 +147,12 @@ def main(story_path, out_path, stills=None):
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     speed = story.get("speed", 1.15)  # reference narrates ~3 words/s
     cache = work + ".tts.json"  # reuse paid TTS when only visuals change
-    if os.path.exists(cache) and json.load(open(cache))["key"] == [text, story["voice_id"], speed, story.get("style", 0.4)]:
+    if os.path.exists(cache) and json.load(open(cache))["key"] == [text, story["voice_id"], speed, story.get("style", 0.4), story.get("say")]:
         c = json.load(open(cache)); audio, al = base64.b64decode(c["audio"]), c["al"]
     else:
-        audio, al = tts(text, story["voice_id"], speed, story.get("stability", 0.4), story.get("style", 0.4))
+        audio, al = tts(text, story["voice_id"], speed, story.get("stability", 0.4), story.get("style", 0.4), story.get("say"))
         if not os.environ.get("FAKE_TTS"):
-            json.dump({"key": [text, story["voice_id"], speed, story.get("style", 0.4)], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
+            json.dump({"key": [text, story["voice_id"], speed, story.get("style", 0.4), story.get("say")], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
     open(work + ".mp3", "wb").write(audio)
 
     words = words_with_times(text, al)
