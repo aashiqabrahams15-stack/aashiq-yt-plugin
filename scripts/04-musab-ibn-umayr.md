@@ -25,3 +25,6 @@ Visual rules: the Prophet ﷺ is never shown. Mus'ab and Abdur-Rahman are always
 | 11 | "Now the wealth of this world has been given to us. I fear our reward was given to us early." | 1275 | Bags of coins and fine cloth in a storeroom. |
 | 12 | Then he wept... and left his food. | 1275 | The food untouched, the man walking away from behind. |
 | 13 | Mus'ab left this world with nothing. His reward was kept for him with Allah. *(close to Khabbab's words in 1276)* | 1276 | Calm Uhud sky at night, stars, fade out. |
+
+## Pronunciation (Kokoro IPA, chosen by Aashiq)
+Mus'ab `mˈʊsæb` · Umayr `ʊmˈɛɹ` ("oo-MAIR") · Uhud `ˈʊhʊd` · Abdur-Rahman `ˈʌbdʊɹ ɹɑːχmˈɑːn` · Awf `ˈɑːwf` · Madinah `mədˈiːnə`
