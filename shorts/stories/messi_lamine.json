@@ -1,0 +1,749 @@
+{
+ "voice_id": "TX3LPaxmHKxFdv7VOQHJ",
+ "speed": 1.12,
+ "stability": 0.3,
+ "style": 0.75,
+ "kits": {
+  "barca": {
+   "base": "#a50044",
+   "stripe": "#004d98",
+   "pattern": "stripes",
+   "num": "#ffd21f",
+   "shorts": "#004d98",
+   "socks": "#a50044",
+   "crest": "#ffd21f"
+  },
+  "spain": {
+   "base": "#c60b1e",
+   "pattern": "none",
+   "num": "#ffd21f",
+   "shorts": "#1b2a5c",
+   "socks": "#1b2a5c",
+   "crest": "#ffd21f",
+   "collar": "#ffd21f"
+  },
+  "france": {
+   "base": "#1b2a5c",
+   "pattern": "none",
+   "num": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#c60b1e",
+   "crest": "#ffd21f"
+  },
+  "arg": {
+   "base": "#75aadb",
+   "stripe": "#ffffff",
+   "pattern": "stripes",
+   "num": "#1b2a5c",
+   "shorts": "#111111",
+   "socks": "#111111",
+   "crest": "#1b2a5c"
+  },
+  "mum": {
+   "base": "#f2b632",
+   "pattern": "none",
+   "num": "#fff",
+   "shorts": "#2b3a6b",
+   "socks": "#2b3a6b",
+   "crest": "#f2b632",
+   "collar": "#f7d27a"
+  },
+  "photo": {
+   "base": "#3a3f4a",
+   "pattern": "none",
+   "num": "#fff",
+   "shorts": "#222",
+   "socks": "#222",
+   "crest": "#3a3f4a",
+   "collar": "#555"
+  },
+  "england": {
+   "base": "#f4f4f4",
+   "pattern": "none",
+   "num": "#1b2a5c",
+   "shorts": "#1b2a5c",
+   "socks": "#f4f4f4",
+   "crest": "#c8102e",
+   "collar": "#1b2a5c",
+   "text": "#1b2a5c"
+  }
+ },
+ "roster": {
+  "messi07": {
+   "kit": "barca",
+   "num": 19,
+   "skin": "#f1c7a1",
+   "hair": "fringe",
+   "hairColor": "#5b3a22"
+  },
+  "messi": {
+   "kit": "arg",
+   "num": 10,
+   "skin": "#f1c7a1",
+   "hair": "short",
+   "hairColor": "#4a2f1c",
+   "beard": "full"
+  },
+  "baby": {
+   "kit": "mum",
+   "num": "",
+   "skin": "#8a5a3c",
+   "baby": true
+  },
+  "mum": {
+   "kit": "mum",
+   "num": "",
+   "skin": "#7a4a2c",
+   "hair": "long",
+   "hairColor": "#1c1410"
+  },
+  "snapper": {
+   "kit": "photo",
+   "num": "",
+   "skin": "#e8b48a",
+   "hair": "short",
+   "hairColor": "#6a6a6a",
+   "glasses": true,
+   "beard": "stubble"
+  },
+  "lamine": {
+   "kit": "spain",
+   "num": 19,
+   "skin": "#8a5a3c",
+   "hair": "curlytop",
+   "hairColor": "#140e0a"
+  },
+  "french": {
+   "kit": "france",
+   "num": 4,
+   "skin": "#e8b48a",
+   "hair": "buzz",
+   "hairColor": "#2a1c12"
+  },
+  "fan1": {
+   "kit": "spain",
+   "num": "",
+   "skin": "#f1c7a1",
+   "hair": "bald",
+   "hairColor": "#9a8a7a",
+   "glasses": true
+  },
+  "fan2": {
+   "kit": "spain",
+   "num": "",
+   "skin": "#e8b48a",
+   "hair": "short",
+   "hairColor": "#2a1c12",
+   "beard": "stubble"
+  },
+  "fan3": {
+   "kit": "spain",
+   "num": "",
+   "skin": "#b97a50",
+   "hair": "curly",
+   "hairColor": "#1c1410"
+  }
+ },
+ "scenes": [
+  {
+   "text": "Messi gave this baby a bath... and seventeen years later, that baby did THIS!",
+   "bg": "room",
+   "color": "#9fc3e6",
+   "floor": "#e9eef5",
+   "tub": {
+    "x": 0.5,
+    "y": 0.93,
+    "s": 1.1
+   },
+   "cams": [
+    "push",
+    "p1",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "messi07",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "pose": "stand",
+     "expr": "happy"
+    },
+    {
+     "who": "baby",
+     "x": 0.5,
+     "y": 0.83,
+     "s": 1.0,
+     "expr": "happy",
+     "z": 9
+    }
+   ]
+  },
+  {
+   "text": "2007. Mataró, just outside Barcelona.",
+   "bg": "room",
+   "color": "#c9a36b",
+   "cams": [
+    "wide",
+    "push"
+   ],
+   "big": {
+    "big": "MATARÓ",
+    "under": "SPAIN · 2007",
+    "y": 760
+   },
+   "big_on": "2007"
+  },
+  {
+   "text": "A charity raffle. And the prize? A photoshoot... with a Barça player!",
+   "bg": "room",
+   "color": "#c9a36b",
+   "sign": "CHARITY RAFFLE",
+   "signSub": "MATARÓ · 2007",
+   "table": true,
+   "stamp": "PRIZE: A BARÇA PLAYER",
+   "stamp_on": "photoshoot",
+   "stampColor": "#c8102e",
+   "stampY": 620,
+   "cams": [
+    "push",
+    "p0",
+    "wide"
+   ],
+   "players": [
+    {
+     "who": "mum",
+     "x": 0.5,
+     "y": 0.86,
+     "s": 1.4,
+     "expr": "shock"
+    }
+   ]
+  },
+  {
+   "text": "One mum wins it. She brings her baby boy.",
+   "bg": "room",
+   "color": "#c9a36b",
+   "confetti": true,
+   "pill": "WINNER!",
+   "cams": [
+    "p0",
+    "push",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "mum",
+     "x": 0.42,
+     "y": 0.9,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    },
+    {
+     "who": "baby",
+     "x": 0.42,
+     "y": 0.72,
+     "s": 0.55,
+     "expr": "happy",
+     "z": 9
+    }
+   ]
+  },
+  {
+   "text": "And the player who walks in? A shy twenty-year-old... Lionel Messi.",
+   "bg": "room",
+   "color": "#9fc3e6",
+   "floor": "#e9eef5",
+   "tag": "MESSI · 19 · AGE 20",
+   "stamp": "SHY",
+   "stamp_on": "shy",
+   "cams": [
+    "wide",
+    "p0",
+    "push"
+   ],
+   "players": [
+    {
+     "who": "messi07",
+     "x": 0.5,
+     "y": 0.9,
+     "s": 1.6,
+     "expr": "worried",
+     "sweat": true,
+     "look": -1
+    }
+   ]
+  },
+  {
+   "text": "The photographer goes: put the baby in the tub!",
+   "bg": "room",
+   "color": "#9fc3e6",
+   "floor": "#e9eef5",
+   "bubble": {
+    "text": "IN THE TUB?!",
+    "x": 0.68,
+    "y": 0.3
+   },
+   "bubble_on": "tub",
+   "cams": [
+    "p0",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "snapper",
+     "x": 0.3,
+     "y": 0.9,
+     "s": 1.4,
+     "pose": "point",
+     "expr": "happy"
+    },
+    {
+     "who": "messi07",
+     "x": 0.75,
+     "y": 0.88,
+     "s": 1.25,
+     "expr": "shock",
+     "sweat": true
+    }
+   ]
+  },
+  {
+   "text": "So Messi holds him. Splashes him. Click!",
+   "bg": "room",
+   "color": "#9fc3e6",
+   "floor": "#e9eef5",
+   "tub": {
+    "x": 0.5,
+    "y": 0.93,
+    "s": 1.1
+   },
+   "flash": true,
+   "flash_on": "click",
+   "cams": [
+    "p1",
+    "push",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "messi07",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "pose": "stand",
+     "expr": "happy"
+    },
+    {
+     "who": "baby",
+     "x": 0.5,
+     "y": 0.83,
+     "s": 1.0,
+     "expr": "happy",
+     "z": 9
+    }
+   ]
+  },
+  {
+   "text": "Then those photos just... disappear. For seventeen years.",
+   "bg": "room",
+   "color": "#9fc3e6",
+   "floor": "#e9eef5",
+   "tint": "sepia(1) brightness(0.8)",
+   "photo": "MESSI & BABY · 2007",
+   "tub": {
+    "x": 0.5,
+    "y": 0.93,
+    "s": 1.1
+   },
+   "cams": [
+    "wide",
+    "push"
+   ],
+   "big": {
+    "big": "17 YEARS",
+    "y": 420
+   },
+   "big_on": "seventeen",
+   "players": [
+    {
+     "who": "messi07",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "expr": "happy"
+    },
+    {
+     "who": "baby",
+     "x": 0.5,
+     "y": 0.83,
+     "s": 1.0,
+     "expr": "happy",
+     "z": 9
+    }
+   ]
+  },
+  {
+   "text": "July 2024. Euro 2024. Spain against France.",
+   "bg": "stadium",
+   "crowd": [
+    "#c60b1e",
+    "#ffd21f",
+    "#1b2a5c",
+    "#ffffff",
+    "#9aa0b8"
+   ],
+   "board": "EURO 2024  ·  SPAIN v FRANCE",
+   "boardColor": "#1b2a5c",
+   "goal": "right",
+   "pill": "EURO 2024 · SEMI-FINAL",
+   "cams": [
+    "wide",
+    "push",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "lamine",
+     "x": 0.5,
+     "y": 0.88,
+     "s": 1.3,
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "text": "A sixteen-year-old Spanish kid gets the ball... cuts inside... and curls it top corner!",
+   "bg": "stadium",
+   "crowd": [
+    "#c60b1e",
+    "#ffd21f",
+    "#1b2a5c",
+    "#ffffff",
+    "#9aa0b8"
+   ],
+   "board": "EURO 2024  ·  SPAIN v FRANCE",
+   "boardColor": "#1b2a5c",
+   "score": [
+    "SPAIN",
+    "1-1",
+    "FRANCE"
+   ],
+   "scoreKits": [
+    "spain",
+    "france"
+   ],
+   "score_on": "corner",
+   "tag": "AGE 16",
+   "minute": "21'",
+   "card": "1-1.",
+   "card_on": "corner",
+   "shake": true,
+   "flash": true,
+   "cams": [
+    "track0",
+    "p1",
+    "track0",
+    "low",
+    "track0",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "lamine",
+     "x": 0.72,
+     "y": 0.88,
+     "s": 1.3,
+     "back": true,
+     "pose": "dribble",
+     "when": "before",
+     "path": [
+      [
+       0,
+       0.78,
+       0.9
+      ],
+      [
+       "c-0.9",
+       0.45,
+       0.86
+      ]
+     ]
+    },
+    {
+     "who": "french",
+     "x": 1.15,
+     "y": 0.8,
+     "s": 1.1,
+     "pose": "run",
+     "expr": "angry",
+     "when": "before",
+     "path": [
+      [
+       0.4,
+       1.2,
+       0.8
+      ],
+      [
+       1.6,
+       0.62,
+       0.83
+      ]
+     ],
+     "fall": 1.9,
+     "fallDir": 1
+    },
+    {
+     "who": "lamine",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy",
+     "when": "after"
+    }
+   ],
+   "ball": {
+    "follow": 0,
+    "tx": 0.08,
+    "ty": 0.42,
+    "arc": 0.15,
+    "shrink": 0.5,
+    "dur": 0.75,
+    "at": "c-0.8"
+   },
+   "cardCam": "p0"
+  },
+  {
+   "text": "Youngest scorer in Euros history!",
+   "bg": "fans",
+   "crowd": [
+    "#c60b1e",
+    "#ffd21f",
+    "#1b2a5c",
+    "#14162a"
+   ],
+   "banner": "VAMOS ESPAÑA",
+   "bannerColor": "#c60b1e",
+   "stamp": "RECORD",
+   "stamp_on": "history",
+   "stampColor": "#ffd21f",
+   "cams": [
+    "push",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "fan2",
+     "x": 0.18,
+     "y": 0.9,
+     "s": 1.4,
+     "pose": "celebrate",
+     "expr": "happy"
+    },
+    {
+     "who": "fan1",
+     "x": 0.5,
+     "y": 1.0,
+     "s": 1.75,
+     "pose": "celebrate",
+     "expr": "shock"
+    },
+    {
+     "who": "fan3",
+     "x": 0.84,
+     "y": 0.9,
+     "s": 1.4,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "text": "Then his dad posts two old photos online.",
+   "bg": "room",
+   "color": "#9fc3e6",
+   "floor": "#e9eef5",
+   "tint": "sepia(1) brightness(0.8)",
+   "photo": "THE BEGINNING OF TWO LEGENDS",
+   "tub": {
+    "x": 0.5,
+    "y": 0.93,
+    "s": 1.1
+   },
+   "cams": [
+    "wide",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "messi07",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "expr": "happy"
+    },
+    {
+     "who": "baby",
+     "x": 0.5,
+     "y": 0.83,
+     "s": 1.0,
+     "expr": "happy",
+     "z": 9
+    }
+   ]
+  },
+  {
+   "text": "The baby in that bath... was Lamine Yamal!",
+   "bg": "glow",
+   "big": {
+    "big": "LAMINE YAMAL",
+    "small": "THE BABY WAS",
+    "y": 430
+   },
+   "big_on": "lamine",
+   "flash": true,
+   "flash_on": "lamine",
+   "cams": [
+    "wide",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "lamine",
+     "x": 0.5,
+     "y": 0.93,
+     "s": 1.6,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "text": "And it gets crazier. Five days later, Lamine wins the Euros...",
+   "bg": "stadium",
+   "crowd": [
+    "#c60b1e",
+    "#ffd21f",
+    "#1b2a5c",
+    "#ffffff",
+    "#9aa0b8"
+   ],
+   "board": "EURO 2024 FINAL  ·  BERLIN",
+   "boardColor": "#1b2a5c",
+   "score": [
+    "SPAIN",
+    "2-1",
+    "ENGLAND"
+   ],
+   "scoreKits": [
+    "spain",
+    "england"
+   ],
+   "confetti": true,
+   "cams": [
+    "p0",
+    "push"
+   ],
+   "players": [
+    {
+     "who": "lamine",
+     "x": 0.5,
+     "y": 0.9,
+     "s": 1.4,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "text": "and that same night... Messi wins the Copa América!",
+   "bg": "glow",
+   "color": "#75aadb",
+   "confetti": true,
+   "pill": "COPA AMÉRICA 2024",
+   "cams": [
+    "wide",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "messi",
+     "x": 0.5,
+     "y": 0.93,
+     "s": 1.55,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "text": "The man who gave the bath... and the baby. Champions on the same night.",
+   "bg": "glow",
+   "confetti": true,
+   "big": {
+    "big": "CHAMPIONS",
+    "small": "SAME NIGHT",
+    "y": 430
+   },
+   "big_on": "champions",
+   "cams": [
+    "wide",
+    "p0",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "messi",
+     "x": 0.3,
+     "y": 0.92,
+     "s": 1.3,
+     "pose": "celebrate",
+     "expr": "happy"
+    },
+    {
+     "who": "lamine",
+     "x": 0.7,
+     "y": 0.92,
+     "s": 1.3,
+     "pose": "celebrate",
+     "expr": "happy",
+     "delay": 0.15
+    }
+   ]
+  },
+  {
+   "text": "All from one bath... in 2007.",
+   "bg": "room",
+   "color": "#9fc3e6",
+   "floor": "#e9eef5",
+   "tub": {
+    "x": 0.5,
+    "y": 0.93,
+    "s": 1.1
+   },
+   "cams": [
+    "push",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "messi07",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "expr": "happy"
+    },
+    {
+     "who": "baby",
+     "x": 0.5,
+     "y": 0.83,
+     "s": 1.0,
+     "expr": "happy",
+     "z": 9
+    }
+   ]
+  }
+ ]
+}

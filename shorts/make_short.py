@@ -10,11 +10,25 @@ import base64, json, os, subprocess, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
-def tts(text, voice_id, speed):
+def fake_tts(text, wps=3.2):
+    """shortcut: silent audio + evenly spaced word timing, for previewing visuals without spending ElevenLabs quota."""
+    starts, t = [], 0.3
+    for i, ch in enumerate(text):
+        starts.append(t)
+        t += (1 / wps) / 6 + (0.25 if ch in ".!?" and text[i + 1:i + 2] == " " else 0)
+    audio = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=mono", "-t", f"{t + 1:.2f}",
+                            "-f", "mp3", "-"], check=True, capture_output=True).stdout
+    return audio, {"characters": list(text), "character_start_times_seconds": starts,
+                   "character_end_times_seconds": starts[1:] + [t]}
+
+
+def tts(text, voice_id, speed, stab=0.4, style=0.4):
+    if os.environ.get("FAKE_TTS"):
+        return fake_tts(text)
     req = urllib.request.Request(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
         data=json.dumps({"text": text, "model_id": "eleven_multilingual_v2",
-                         "voice_settings": {"stability": 0.4, "similarity_boost": 0.8, "style": 0.4, "speed": speed}}).encode(),
+                         "voice_settings": {"stability": stab, "similarity_boost": 0.8, "style": style, "speed": speed}}).encode(),
         headers={"Content-Type": "application/json", "xi-api-key": os.environ.get("ELEVEN_API_KEY", "proxy")})
     r = json.load(urllib.request.urlopen(req, timeout=180))
     return base64.b64decode(r["audio_base64"]), r["alignment"]
@@ -35,14 +49,14 @@ def words_with_times(text, al):
 
 def caption_chunks(words, total):
     chunks, cur = [], []
-    for wd in words:  # max 3 words per chunk, never across a sentence end
+    for wd in words:  # max 2 words per chunk (a camera cut each), never across a sentence end
         cur.append(wd)
-        if len(cur) == 3 or wd[0][-1] in ".!?":
+        if len(cur) == 2 or wd[0][-1] in ".!?":
             chunks.append(cur)
             cur = []
     chunks += [cur] if cur else []
     return [{"text": " ".join(w[0] for w in c).lower().replace("...", ""),
-             "start": c[0][1],
+             "start": c[0][1], "words": [w[1] for w in c],
              "end": min(chunks[k + 1][0][1] if k + 1 < len(chunks) else total, c[-1][2] + 0.5)}
             for k, c in enumerate(chunks)]
 
@@ -56,11 +70,12 @@ def main(story_path, out_path, stills=None):
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     speed = story.get("speed", 1.15)  # reference narrates ~3 words/s
     cache = work + ".tts.json"  # reuse paid TTS when only visuals change
-    if os.path.exists(cache) and json.load(open(cache))["key"] == [text, story["voice_id"], speed]:
+    if os.path.exists(cache) and json.load(open(cache))["key"] == [text, story["voice_id"], speed, story.get("style", 0.4)]:
         c = json.load(open(cache)); audio, al = base64.b64decode(c["audio"]), c["al"]
     else:
-        audio, al = tts(text, story["voice_id"], speed)
-        json.dump({"key": [text, story["voice_id"], speed], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
+        audio, al = tts(text, story["voice_id"], speed, story.get("stability", 0.4), story.get("style", 0.4))
+        if not os.environ.get("FAKE_TTS"):
+            json.dump({"key": [text, story["voice_id"], speed, story.get("style", 0.4)], "audio": base64.b64encode(audio).decode(), "al": al}, open(cache, "w"))
     open(work + ".mp3", "wb").write(audio)
 
     words = words_with_times(text, al)
