@@ -164,7 +164,7 @@ def mix_sfx(tl, voice, sfx_dir, work):
         ins += (["-stream_loop", "-1"] if m.get("loop") else []) + ["-i", f]
         k = len(ev); ev.append(None)
         fx.append(f"[{k+1}]atrim=0:{b - a:.2f},afade=t=in:d=0.3,afade=t=out:st={max(b - a - 0.6, 0):.2f}:d=0.6,volume={m.get('vol', 0.25)},adelay={int(a*1000)}:all=1[e{k}]")
-    fx.insert(0, "[0]loudnorm=I=-14:TP=-1.5:LRA=11[v]")  # voice on top; sfx sit under it
+    fx.insert(0, "[0]apad=pad_dur=3,loudnorm=I=-14:TP=-1.5:LRA=11[v]")  # pad: loudnorm holds back its last ~3s, amix dropped it  # voice on top; sfx sit under it
     fx.append("[v]" + "".join(f"[e{k}]" for k in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=longest,alimiter=limit=0.95[out]")
     out = work + ".mix.m4a"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fx), "-map", "[out]", "-c:a", "aac", "-b:a", "192k", out], check=True)
