@@ -198,9 +198,9 @@ def main(story_path, out_path, stills=None):
         wds = [w for w in words if pos <= w[3] < pos + len(s["text"])]
         starts.append(0 if not starts else wds[0][1])
         for k in [k for k in s if k.endswith("_on")]:  # e.g. card_on: the card pops when that word is spoken
-            s[k[:-3] + "_at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == s[k].lower())
+            s[k[:-3] + "_at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == s[k].strip(".,!?").lower())
         for pr in s.get("props", []):  # props pop in on a word too
-            if "on" in pr: pr["at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == pr["on"].lower())
+            if "on" in pr: pr["at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == pr["on"].strip(".,!?").lower())
         pos += len(s["text"]) + 1
     for i, s in enumerate(scenes):
         s["start"], s["end"] = starts[i], starts[i + 1] if i + 1 < len(scenes) else total

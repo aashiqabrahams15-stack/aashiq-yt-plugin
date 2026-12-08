@@ -1,0 +1,679 @@
+{
+ "voice_id": "edge:en-US-GuyNeural",
+ "speed": 1.4,
+ "stability": 0.3,
+ "style": 0.75,
+ "kits": {
+  "liverpool": {
+   "base": "#c8102e",
+   "pattern": "none",
+   "num": "#ffffff",
+   "shorts": "#c8102e",
+   "socks": "#c8102e",
+   "crest": "#f6eb61",
+   "collar": "#f6eb61"
+  },
+  "united": {
+   "base": "#f4f4f4",
+   "pattern": "none",
+   "num": "#111111",
+   "shorts": "#111111",
+   "socks": "#f4f4f4",
+   "crest": "#da291c",
+   "collar": "#da291c",
+   "text": "#111111"
+  },
+  "united_home": {
+   "base": "#da291c",
+   "pattern": "none",
+   "num": "#ffffff",
+   "shorts": "#ffffff",
+   "socks": "#111111",
+   "crest": "#f6eb61",
+   "collar": "#111111"
+  },
+  "suit": {
+   "base": "#1f2a44",
+   "pattern": "none",
+   "num": "#fff",
+   "shorts": "#1f2a44",
+   "socks": "#111",
+   "crest": "#1f2a44",
+   "collar": "#ffffff"
+  }
+ },
+ "roster": {
+  "gakpo": {
+   "kit": "liverpool",
+   "num": 18,
+   "skin": "#b07a50",
+   "hair": "short",
+   "hairColor": "#140e0a"
+  },
+  "nunez": {
+   "kit": "liverpool",
+   "num": 27,
+   "skin": "#c68a5e",
+   "hair": "short",
+   "hairColor": "#140e0a",
+   "beard": "stubble"
+  },
+  "salah": {
+   "kit": "liverpool",
+   "num": 11,
+   "skin": "#a8714a",
+   "hair": "curlytop",
+   "hairColor": "#140e0a",
+   "beard": "full"
+  },
+  "firmino": {
+   "kit": "liverpool",
+   "num": 9,
+   "skin": "#a8714a",
+   "hair": "buzz",
+   "hairColor": "#140e0a",
+   "beard": "full"
+  },
+  "tenhag": {
+   "kit": "suit",
+   "num": "",
+   "skin": "#f1c7a1",
+   "hair": "bald",
+   "hairColor": "#9a8a7a"
+  },
+  "utd": {
+   "kit": "united_home",
+   "num": 18,
+   "skin": "#e8b48a",
+   "hair": "short",
+   "hairColor": "#2a1c12",
+   "beard": "stubble"
+  },
+  "utd2": {
+   "kit": "united",
+   "num": 18,
+   "skin": "#e8b48a",
+   "hair": "short",
+   "hairColor": "#2a1c12",
+   "beard": "stubble"
+  },
+  "fan1": {
+   "kit": "liverpool",
+   "num": "",
+   "skin": "#f1c7a1",
+   "hair": "bald",
+   "hairColor": "#9a8a7a",
+   "glasses": true
+  },
+  "fan2": {
+   "kit": "liverpool",
+   "num": "",
+   "skin": "#e8b48a",
+   "hair": "short",
+   "hairColor": "#2a1c12",
+   "beard": "stubble"
+  },
+  "fan3": {
+   "kit": "liverpool",
+   "num": "",
+   "skin": "#8a5a3c",
+   "hair": "curlytop",
+   "hairColor": "#1c1410"
+  }
+ },
+ "say": {
+  "Núñez": "Noon-yez",
+  "1-0": "one-nil",
+  "2-0": "two-nil",
+  "3-0": "three-nil",
+  "4-0": "four-nil",
+  "5-0": "five-nil",
+  "6-0": "six-nil",
+  "Gakpo": "Gak-po"
+ },
+ "music": [
+  {
+   "f": "hype",
+   "from": "s0",
+   "to": "end",
+   "vol": 0.35,
+   "loop": true
+  }
+ ],
+ "sfx": 0.35,
+ "scenes": [
+  {
+   "text": "United lift a trophy... and seven days later, THIS!",
+   "bg": "stadium",
+   "crowd": [
+    "#da291c",
+    "#111111",
+    "#ffffff",
+    "#f6eb61"
+   ],
+   "board": "CARABAO CUP FINAL · WEMBLEY",
+   "boardColor": "#da291c",
+   "seed": 0,
+   "cams": [
+    "p0",
+    "push"
+   ],
+   "players": [
+    {
+     "who": "utd",
+     "x": 0.5,
+     "y": 0.93,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy",
+     "delay": -1
+    }
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "x": 0.78,
+     "y": 0.36,
+     "s": 0.9,
+     "at": -1
+    }
+   ],
+   "mood": "hype",
+   "stamp": "TROPHY!",
+   "stampY": 280,
+   "stamp_on": "trophy",
+   "flash": true,
+   "flash_on": "THIS",
+   "shake": true,
+   "ball3d": true,
+   "ball3d_on": "THIS",
+   "score3d": "7-0",
+   "score3d_on": "THIS"
+  },
+  {
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "board": "ANFIELD",
+   "boardColor": "#c8102e",
+   "text": "Anfield. Liverpool versus Man United.",
+   "pill": "PREMIER LEAGUE · 5 MARCH 2023",
+   "cams": [
+    "wide",
+    "p0",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "salah",
+     "x": 0.3,
+     "y": 0.9,
+     "s": 1.3,
+     "expr": "angry"
+    },
+    {
+     "who": "utd2",
+     "x": 0.72,
+     "y": 0.9,
+     "s": 1.3,
+     "expr": "neutral"
+    }
+   ],
+   "props": [
+    {
+     "type": "flag",
+     "x": 0.13,
+     "y": 0.5,
+     "s": 0.8,
+     "colors": [
+      "#c8102e",
+      "#ffffff",
+      "#c8102e"
+     ],
+     "on": "Liverpool"
+    },
+    {
+     "type": "flag",
+     "x": 0.87,
+     "y": 0.5,
+     "s": 0.8,
+     "colors": [
+      "#da291c",
+      "#111111",
+      "#da291c"
+     ],
+     "on": "United"
+    }
+   ],
+   "mood": "build"
+  },
+  {
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "board": "ANFIELD",
+   "boardColor": "#c8102e",
+   "text": "Half-time? Only 1-0. Gakpo.",
+   "score": [
+    "LIVERPOOL",
+    "1-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "score_on": "1-0.",
+   "minute": "45'",
+   "cams": [
+    "push",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "gakpo",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.4,
+     "pose": "point",
+     "expr": "happy"
+    }
+   ],
+   "mood": "build"
+  },
+  {
+   "text": "Then the floodgates open!",
+   "bg": "glow",
+   "color": "#c8102e",
+   "stamp": "UH OH...",
+   "stamp_on": "floodgates",
+   "stampColor": "#ffd21f",
+   "cams": [
+    "p0",
+    "push"
+   ],
+   "players": [
+    {
+     "who": "tenhag",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "expr": "shock",
+     "sweat": true
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "board": "ANFIELD",
+   "boardColor": "#c8102e",
+   "text": "Núñez! 2-0!",
+   "score": [
+    "LIVERPOOL",
+    "2-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "minute": "47'",
+   "flash": true,
+   "shake": true,
+   "ball3d": true,
+   "ball3d_on": "Núñez!",
+   "flash_on": "Núñez!",
+   "score3d": "2-0",
+   "score3d_on": "2-0",
+   "cams": [
+    "p0",
+    "push",
+    "low"
+   ],
+   "players": [
+    {
+     "who": "nunez",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "board": "ANFIELD",
+   "boardColor": "#c8102e",
+   "text": "Gakpo! 3-0!",
+   "score": [
+    "LIVERPOOL",
+    "3-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "minute": "50'",
+   "flash": true,
+   "shake": true,
+   "ball3d": true,
+   "ball3d_on": "Gakpo!",
+   "flash_on": "Gakpo!",
+   "score3d": "3-0",
+   "score3d_on": "3-0",
+   "cams": [
+    "low",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "gakpo",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "board": "ANFIELD",
+   "boardColor": "#c8102e",
+   "text": "Salah! 4-0!",
+   "score": [
+    "LIVERPOOL",
+    "4-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "minute": "66'",
+   "flash": true,
+   "shake": true,
+   "ball3d": true,
+   "ball3d_on": "Salah!",
+   "flash_on": "Salah!",
+   "score3d": "4-0",
+   "score3d_on": "4-0",
+   "cams": [
+    "push",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "salah",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "board": "ANFIELD",
+   "boardColor": "#c8102e",
+   "text": "Núñez again! 5-0!",
+   "score": [
+    "LIVERPOOL",
+    "5-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "minute": "75'",
+   "flash": true,
+   "shake": true,
+   "ball3d": true,
+   "ball3d_on": "Núñez",
+   "flash_on": "Núñez",
+   "score3d": "5-0",
+   "score3d_on": "5-0",
+   "cams": [
+    "p0",
+    "low"
+   ],
+   "players": [
+    {
+     "who": "nunez",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "board": "ANFIELD",
+   "boardColor": "#c8102e",
+   "text": "Salah! 6-0! Liverpool's top Premier League scorer ever!",
+   "score": [
+    "LIVERPOOL",
+    "6-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "minute": "83'",
+   "flash": true,
+   "shake": true,
+   "ball3d": true,
+   "ball3d_on": "Salah!",
+   "flash_on": "Salah!",
+   "score3d": "6-0",
+   "score3d_on": "6-0",
+   "cams": [
+    "p0",
+    "push",
+    "low"
+   ],
+   "players": [
+    {
+     "who": "salah",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ],
+   "mood": "hype",
+   "stamp": "RECORD!",
+   "stamp_on": "ever!",
+   "stampColor": "#ffd21f",
+   "stampY": 700
+  },
+  {
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "board": "ANFIELD",
+   "boardColor": "#c8102e",
+   "text": "Firmino! Seven-nil!",
+   "score": [
+    "LIVERPOOL",
+    "7-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "minute": "88'",
+   "flash": true,
+   "shake": true,
+   "ball3d": true,
+   "ball3d_on": "Firmino!",
+   "flash_on": "Firmino!",
+   "score3d": "7-0",
+   "score3d_on": "Seven-nil",
+   "cams": [
+    "p0",
+    "push",
+    "low"
+   ],
+   "players": [
+    {
+     "who": "firmino",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ],
+   "mood": "hype",
+   "confetti": true
+  },
+  {
+   "text": "Six goals in one half!",
+   "bg": "fans",
+   "crowd": [
+    "#c8102e",
+    "#f6eb61",
+    "#ffffff",
+    "#9aa0b8",
+    "#14162a"
+   ],
+   "banner": "YOU'LL NEVER WALK ALONE",
+   "bannerColor": "#c8102e",
+   "cams": [
+    "push",
+    "p1"
+   ],
+   "players": [
+    {
+     "who": "fan1",
+     "x": 0.18,
+     "y": 0.9,
+     "s": 1.4,
+     "pose": "celebrate",
+     "expr": "happy"
+    },
+    {
+     "who": "fan2",
+     "x": 0.5,
+     "y": 1.0,
+     "s": 1.75,
+     "pose": "celebrate",
+     "expr": "shock"
+    },
+    {
+     "who": "fan3",
+     "x": 0.84,
+     "y": 0.9,
+     "s": 1.4,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ],
+   "confetti": true,
+   "mood": "hype"
+  },
+  {
+   "text": "And just one week earlier...",
+   "bg": "stadium",
+   "crowd": [
+    "#da291c",
+    "#111111",
+    "#ffffff",
+    "#f6eb61"
+   ],
+   "board": "CARABAO CUP FINAL · WEMBLEY",
+   "boardColor": "#da291c",
+   "seed": 0,
+   "cams": [
+    "p0",
+    "push"
+   ],
+   "players": [
+    {
+     "who": "utd",
+     "x": 0.5,
+     "y": 0.93,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy",
+     "delay": -1
+    }
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "x": 0.78,
+     "y": 0.36,
+     "s": 0.9,
+     "at": -1
+    }
+   ],
+   "mood": "hype"
+  }
+ ]
+}

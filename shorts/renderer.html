@@ -2,6 +2,7 @@
 <html><head><meta charset="utf-8"></head>
 <body style="margin:0;background:#000">
 <canvas id="c" width="1080" height="1920"></canvas>
+<script src="node_modules/three/build/three.min.js"></script>
 <script>
 // Draws one frame of a cartoon football-story Short at time t (style notes: REFERENCE_NOTES.md).
 // render.js calls window.setup(timeline) once, then window.draw(t) per frame.
@@ -24,7 +25,7 @@ window.setup = tl => {
     const indoor = s.bg === 'room' && !s.tub && !s.photo;   // event crowd; tub/photo scenes stay clean for the loop
     const n = s.extras ?? (!main.length || main.length > 2 ? 0 : ['stadium', 'fans'].includes(s.bg) ? 4 : indoor ? 2 : 0);
     if (!n) return;
-    const r = rng(101 + i), kit = (s.scoreKits || [])[0] || TL.roster[main[0].who].kit;
+    const r = rng(101 + (s.seed ?? i)), kit = (s.scoreKits || [])[0] || TL.roster[main[0].who].kit;
     const skins = ['#f1c7a1', '#c68a5e', '#8a5a3c', '#f6d2b5', '#5c3a26'], hairs = ['short', 'buzz', 'curlytop', 'fringe', 'bald', 'slick'];
     const y0 = Math.min(...main.map(p => (p.path ? p.path[0][2] : p.y))), party = s.confetti || s.card;
     (n === 2 ? [0.1, 0.9] : [0.1, 0.3, 0.7, 0.9]).slice(0, n).forEach((x, k) => {
@@ -384,6 +385,42 @@ function camera(sc, t) {
   return { z, fx: f.fx + dir * 0.06 * (u - 0.5) + Math.sin(t * 1.7) * 0.004, fy: f.fy + Math.cos(t * 1.3) * 0.004, st };   // pan + handheld sway
 }
 
+// ---------- three.js layer: a lit 3D ball smashing into the lens + flipping 3D score blocks ----------
+let G3;
+function g3() {
+  if (G3 !== undefined) return G3; if (!window.THREE) return G3 = null;
+  const r = new THREE.WebGLRenderer({ alpha: true, antialias: true, preserveDrawingBuffer: true }); r.setSize(W, H, false);
+  const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(40, W / H, 0.1, 200); cam.position.z = 12;
+  scene.add(new THREE.AmbientLight(0xffffff, 1.2)); const d = new THREE.DirectionalLight(0xffffff, 2.4); d.position.set(4, 6, 8); scene.add(d);
+  const tex = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; };
+  const ballTex = tex(1024, 512, (c, w, h) => { c.fillStyle = '#fff'; c.fillRect(0, 0, w, h); c.fillStyle = '#111';
+    for (let row = 0; row < 4; row++) for (let i = 0; i < 7; i++) { const x = (i + (row % 2) * 0.5) * w / 6, y = (row + 0.5) * h / 4; c.beginPath();
+      for (let k = 0; k < 5; k++) { const a = k * 1.2566 - 1.5708; c.lineTo(x + Math.cos(a) * 50, y + Math.sin(a) * 50); } c.fill(); } });
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 40), new THREE.MeshStandardMaterial({ map: ballTex, roughness: 0.35 }));
+  const tiles = new THREE.Group(); scene.add(ball, tiles);
+  return G3 = { r, scene, cam, ball, tiles, tex, built: null };
+}
+function draw3d(sc, t) {
+  const bt = sc.ball3d ? t - (sc.ball3d_at ?? sc.start) : -1, st = sc.score3d ? t - (sc.score3d_at ?? sc.start) : -1;
+  const ballOn = bt >= 0 && bt < 0.6; if (!ballOn && st < 0) return;
+  const g = g3(); if (!g) return;
+  g.ball.visible = ballOn;
+  if (ballOn) { const u = bt / 0.6; g.ball.position.set(2.5 * (1 - u) - 0.4, -3.5 * (1 - u) + 2 * Math.sin(u * Math.PI), -60 + 70 * u * u); g.ball.rotation.set(t * 9, t * 6, 0); }
+  if (g.built !== sc.score3d) {   // one box per character, yellow face, red sides
+    g.tiles.clear(); g.built = sc.score3d;
+    const chars = [...(sc.score3d || '')], side = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.5 });
+    chars.forEach((ch, i) => { const dash = ch === '-', face = new THREE.MeshStandardMaterial({ roughness: 0.4, map: g.tex(256, 320, (c, w, h) => {
+        c.fillStyle = '#ffd21f'; c.fillRect(0, 0, w, h); c.strokeStyle = '#1d1410'; c.lineWidth = 16; c.strokeRect(8, 8, w - 16, h - 16);
+        c.fillStyle = '#1d1410'; c.font = `260px ${F}`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(ch, w / 2, h / 2 + 12); }) });
+      const m = new THREE.Mesh(new THREE.BoxGeometry(dash ? 0.9 : 1.4, dash ? 1.1 : 1.8, 0.7), [side, side, side, side, face, face]);
+      m.position.x = (i - (chars.length - 1) / 2) * 1.55; g.tiles.add(m); });
+    g.tiles.position.y = 2.2; g.tiles.scale.setScalar(0.65);
+  }
+  g.tiles.visible = st >= 0;
+  if (st >= 0) g.tiles.children.forEach((m, i) => { const k = st - i * 0.09, e = clamp(k / 0.35);
+    m.rotation.set(Math.sin(t * 1.6 + i) * 0.1, (1 - ease(e)) * Math.PI * 1.5 + Math.sin(t * 2 + i) * 0.15, 0); m.scale.setScalar(Math.max(popIn(k), 1e-4)); });
+  g.r.render(g.scene, g.cam); ctx.drawImage(g.r.domElement, 0, 0);
+}
 window.draw = t => {
   TL.now = t;
   const sc = TL.scenes.filter(s => s.start <= t).pop() || TL.scenes[0], lt = t - sc.start;
@@ -411,6 +448,7 @@ window.draw = t => {
   ctx = out;
   ctx.filter = [whip ? `blur(${Math.round(14 * (1 - cam.st / 0.12))}px)` : '', 'saturate(1.35) contrast(1.06)', sc.tint || ''].join(' ').trim() || 'none';
   ctx.drawImage(WORLD.canvas, 0, 0); ctx.filter = 'none';
+  draw3d(sc, t);
   if (sc.score) scoreboard(sc, lt);
   if (sc.minute) minuteBadge(sc.minute, lt);
   if (sc.pill) pill(sc.pill, sc.score ? 420 : 260, lt - 0.1, '#1b2266');
