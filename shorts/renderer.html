@@ -19,6 +19,21 @@ window.setup = tl => {
     if (s.ball && s.ball.at != null) { s.ball.at = rel(s.ball.at); s.shotAt = s.start + s.ball.at; s.shots.push(s.shotAt); s.shots.sort((a, b) => a - b); }
     if (s.card_at != null && !s.shots.some(x => Math.abs(x - s.card_at) < 0.2)) { s.shots.push(s.card_at); s.shots.sort((a, b) => a - b); }
   });
+  TL.scenes.forEach((s, i) => {   // reference shots are never one person alone: add a back row + a foreground shoulder
+    const main = (s.players || []).filter(p => !TL.roster[p.who].baby);
+    const indoor = s.bg === 'room' && !s.tub && !s.photo;   // event crowd; tub/photo scenes stay clean for the loop
+    const n = s.extras ?? (!main.length || main.length > 2 ? 0 : ['stadium', 'fans'].includes(s.bg) ? 4 : indoor ? 2 : 0);
+    if (!n) return;
+    const r = rng(101 + i), kit = (s.scoreKits || [])[0] || TL.roster[main[0].who].kit;
+    const skins = ['#f1c7a1', '#c68a5e', '#8a5a3c', '#f6d2b5', '#5c3a26'], hairs = ['short', 'buzz', 'curlytop', 'fringe', 'bald', 'slick'];
+    const y0 = Math.min(...main.map(p => (p.path ? p.path[0][2] : p.y))), party = s.confetti || s.card;
+    (n === 2 ? [0.1, 0.9] : [0.1, 0.3, 0.7, 0.9]).slice(0, n).forEach((x, k) => {
+      const id = `_x${i}_${k}`; TL.roster[id] = { kit: indoor ? (k % 2 ? 'mum' : 'photo') : kit, num: 2 + Math.floor(r() * 20), skin: skins[Math.floor(r() * 5)], hair: hairs[Math.floor(r() * 6)], hairColor: '#1d1410', beard: r() < 0.3 ? 'stubble' : undefined };
+      s.players.push({ who: id, x, y: y0 - 0.07, s: 0.78, z: -1, pose: party ? 'celebrate' : 'stand', expr: party ? 'happy' : (r() < 0.5 ? 'shock' : 'neutral'), extra: true });
+    });
+    const fid = `_f${i}`; TL.roster[fid] = { kit: indoor ? 'photo' : kit, num: '', skin: skins[Math.floor(r() * 5)], hair: hairs[Math.floor(r() * 4)], hairColor: '#1d1410' };
+    s.players.push({ who: fid, x: i % 2 ? 0.06 : 0.94, y: 1.42, s: 2.1, z: 99, back: true, pose: 'stand', extra: true });
+  });
   TL.scenes.forEach((s, i) => s.scoreChanged = !!s.score && JSON.stringify(s.score) !== JSON.stringify((TL.scenes[i - 1] || {}).score));
 };
 
@@ -352,7 +367,7 @@ function caption(t, low) {
 
 // ---------- camera: a new move on every caption chunk, like the reference ----------
 function focusOf(sc, name, lt, t) {
-  const pl = (sc.players || []).filter(p => visible(p, sc, t));
+  const pl = (sc.players || []).filter(p => !p.extra && visible(p, sc, t));
   if (name.startsWith('p') || name.startsWith('track')) { const p = pl[+(name.match(/\d+/) || [0])[0]] || pl[0];
     if (p) { const o = posOf(p, lt); return name.startsWith('track') ? { z: 1.3, fx: o.x + 0.05 * Math.sin(lt * 0.8), fy: o.y - 0.2 } : { z: 1.45, fx: o.x, fy: o.y - 0.25 * (p.s || 1) }; } }
   return { wide: { z: 1.0, fx: 0.5, fy: 0.5 }, push: { z: 1.3, fx: 0.5, fy: 0.55 }, low: { z: 1.2, fx: 0.5, fy: 0.68 },
@@ -364,8 +379,9 @@ function camera(sc, t) {
   const cams = sc.cams || ((sc.players || []).length > 1 ? ['wide', 'p0', 'push', 'p1', 'right', 'p2', 'left', 'low'] : ['wide', 'p0', 'push', 'low', 'left', 'right']);
   const name = sc.cardCam && sc.card_at != null && t >= sc.card_at ? sc.cardCam : sc.shotAt != null && t >= sc.shotAt ? 'wide' : cams[i % cams.length];
   const f = focusOf(sc, name, t - sc.start, t), st = t - shots[i], next = shots[i + 1] || sc.end;
-  const z = f.z * (1 + 0.06 * clamp(st / Math.max(next - shots[i], 0.3))) * (1 + 0.12 * (1 - ease(st / 0.22)));   // punch-in on each cut, then slow push
-  return { z, fx: f.fx, fy: f.fy, st };
+  const u = clamp(st / Math.max(next - shots[i], 0.3)), dir = i % 2 ? 1 : -1;
+  const z = Math.max(f.z, 1.12) * (1 + 0.12 * u) * (1 + 0.12 * (1 - ease(st / 0.22)));   // never locked off: punch-in, then steady push
+  return { z, fx: f.fx + dir * 0.06 * (u - 0.5) + Math.sin(t * 1.7) * 0.004, fy: f.fy + Math.cos(t * 1.3) * 0.004, st };   // pan + handheld sway
 }
 
 window.draw = t => {
