@@ -953,7 +953,8 @@
      "expr": "happy"
     }
    ],
-   "mood": "hype"
+   "mood": "hype",
+   "ask": "WHICH GOAL WAS BEST? COMMENT!"
   },
   {
    "text": "And it all started when...",
@@ -995,5 +996,9 @@
    ],
    "mood": "hype"
   }
+ ],
+ "subscribe": [
+  14,
+  15
  ]
 }

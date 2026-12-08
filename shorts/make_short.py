@@ -123,6 +123,7 @@ def caption_chunks(words, total):
 def sfx_events(tl):
     """(time, sound, volume) for every cut, pop-in and hit, so the edit is never silent between words."""
     ev = []
+    if tl.get("subscribe"): ev += [(tl["subscribe"][0], "pop", 0.8), (tl["subscribe"][0] + 0.9, "ding", 0.9)]  # button pops, click dings
     for i, s in enumerate(tl["scenes"]):
         st = s["start"]
         if i and i % 2 == 0: ev.append((st, "whoosh", 0.5))  # every other scene change only; more gets annoying
@@ -207,6 +208,8 @@ def main(story_path, out_path, stills=None):
 
     tl = {"total": total, "kits": story["kits"], "roster": story["roster"], "scenes": scenes, "music": story.get("music", []), "sfx": story.get("sfx", True),
           "chunks": caption_chunks(words, total)}
+    if "subscribe" in story:  # [first scene, last scene] the like/subscribe button spans
+        a, b = story["subscribe"]; tl["subscribe"] = [scenes[a]["start"], scenes[b]["end"]]
     json.dump(tl, open(work + ".timeline.json", "w"), indent=1)
     audio_path = mix_sfx(tl, work + ".mp3", os.path.join(os.path.dirname(out_path) or ".", "sfx"), work)
     cmd = ["node", os.path.join(HERE, "render.js"), work + ".timeline.json", audio_path, out_path]
