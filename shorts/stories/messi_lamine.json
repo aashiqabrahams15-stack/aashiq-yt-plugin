@@ -1,6 +1,6 @@
 {
  "voice_id": "edge:en-US-GuyNeural",
- "speed": 1.2,
+ "speed": 1.4,
  "stability": 0.3,
  "style": 0.75,
  "kits": {
@@ -954,21 +954,22 @@
    "f": "story",
    "from": "s0",
    "to": "c9-4",
-   "vol": 0.55,
+   "vol": 0.4,
    "loop": true
   },
   {
    "f": "tension",
    "from": "c9-4",
    "to": "c9+0.8",
-   "vol": 0.7
+   "vol": 0.5
   },
   {
    "f": "hype",
    "from": "c9",
    "to": "end",
-   "vol": 0.5,
+   "vol": 0.38,
    "loop": true
   }
- ]
+ ],
+ "sfx": 0.35
 }

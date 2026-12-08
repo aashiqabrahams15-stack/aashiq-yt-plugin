@@ -25,9 +25,10 @@ def fake_tts(text, wps=3.2):
 def edge_tts(text, voice, speed, say=None, pitch="+0Hz", volume="+0%"):
     """Free Microsoft neural voice (voice_id "edge:<name>"); word boundaries -> per-character alignment.
     say: {"Barça": "Barsa"} phonetic respellings spoken instead (one word for one word), captions keep the real spelling."""
-    if say:
+    if say or any(x in text for x in ("...", ". ", "! ", "? ")):
         import re
-        spoken = re.sub("|".join(r"(?<!\w)" + re.escape(k) + r"(?!\w)" for k in say), lambda m: say[m.group(0)], text)
+        spoken = re.sub("|".join(r"(?<!\w)" + re.escape(k) + r"(?!\w)" for k in say), lambda m: say[m.group(0)], text) if say else text
+        spoken = spoken.replace("...", ",").replace(". ", ", ").replace("! ", ", ").replace("? ", ", ")  # reference narrator never stops between beats
         assert len(spoken.split(" ")) == len(text.split(" ")), "respellings must not add spaces"
         audio, al = edge_tts(spoken, voice, speed, None, pitch, volume)
         st, en, out_s, out_e = al["character_start_times_seconds"], al["character_end_times_seconds"], [], []
@@ -58,11 +59,11 @@ def edge_tts(text, voice, speed, say=None, pitch="+0Hz", volume="+0%"):
 
 
 # mood -> (speed multiplier, pitch, volume): free voices can't act, so vary delivery line by line
-MOODS = {"hype": (1.12, "+10Hz", "+15%"), "shock": (1.0, "+14Hz", "+20%"), "story": (1.0, "+3Hz", "+0%"),
-         "build": (0.94, "-2Hz", "+0%"), "mystery": (0.88, "-7Hz", "-5%")}
+MOODS = {"hype": (1.08, "+10Hz", "+15%"), "shock": (1.0, "+14Hz", "+20%"), "story": (1.0, "+4Hz", "+5%"),
+         "build": (0.97, "+0Hz", "+5%"), "mystery": (0.94, "-5Hz", "+0%")}
 
 
-def edge_scenes(scenes, voice, speed, say, gap=0.18):
+def edge_scenes(scenes, voice, speed, say, gap=0.04):
     """One edge clip per scene in its mood, dead air trimmed to `gap`, stitched into one track + one alignment."""
     pcm, chars, st, en = b"", [], [], []
     for i, sc in enumerate(scenes):
@@ -146,7 +147,8 @@ def mix_sfx(tl, voice, sfx_dir, work):
     if not os.path.isdir(sfx_dir): return voice  # shortcut: no sfx folder -> voice only
     files = {n: os.path.join(sfx_dir, f) for f in os.listdir(sfx_dir) for n in [os.path.splitext(f)[0]]}
     files["crowd_bed"] = files.get("crowd")
-    ev = [e for e in sfx_events(tl) if files.get(e[1])]
+    gain = float(tl.get("sfx", 1))  # story "sfx": false = off, 0.35 = softer
+    ev = [(t, n, v * gain) for t, n, v in sfx_events(tl) if files.get(n)] if gain else []
     ins, fx = ["-i", voice], []
     for k, (t, n, v) in enumerate(ev):
         ins += ["-i", files[n]]
@@ -203,7 +205,7 @@ def main(story_path, out_path, stills=None):
     for i, s in enumerate(scenes):
         s["start"], s["end"] = starts[i], starts[i + 1] if i + 1 < len(scenes) else total
 
-    tl = {"total": total, "kits": story["kits"], "roster": story["roster"], "scenes": scenes, "music": story.get("music", []),
+    tl = {"total": total, "kits": story["kits"], "roster": story["roster"], "scenes": scenes, "music": story.get("music", []), "sfx": story.get("sfx", True),
           "chunks": caption_chunks(words, total)}
     json.dump(tl, open(work + ".timeline.json", "w"), indent=1)
     audio_path = mix_sfx(tl, work + ".mp3", os.path.join(os.path.dirname(out_path) or ".", "sfx"), work)

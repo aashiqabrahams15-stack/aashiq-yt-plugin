@@ -364,7 +364,7 @@ function camera(sc, t) {
   const cams = sc.cams || ((sc.players || []).length > 1 ? ['wide', 'p0', 'push', 'p1', 'right', 'p2', 'left', 'low'] : ['wide', 'p0', 'push', 'low', 'left', 'right']);
   const name = sc.cardCam && sc.card_at != null && t >= sc.card_at ? sc.cardCam : sc.shotAt != null && t >= sc.shotAt ? 'wide' : cams[i % cams.length];
   const f = focusOf(sc, name, t - sc.start, t), st = t - shots[i], next = shots[i + 1] || sc.end;
-  const z = f.z * (1 + 0.06 * clamp(st / Math.max(next - shots[i], 0.3)));   // slow push-in during the shot
+  const z = f.z * (1 + 0.06 * clamp(st / Math.max(next - shots[i], 0.3))) * (1 + 0.12 * (1 - ease(st / 0.22)));   // punch-in on each cut, then slow push
   return { z, fx: f.fx, fy: f.fy, st };
 }
 
