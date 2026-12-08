@@ -14,7 +14,7 @@ Reference style: TikTok @ilmneststudios (study the formula, never copy their loo
 
 ## Narrator voice (fixed)
 - Engine: Kokoro (Apache-2.0, commercial use OK), via Voicebox on Aashiq's PC or kokoro-onnx here.
-- Voice: `am_michael`, speed 1.0 (0.9 sounded too slow). Names need IPA fixes (see the Thumamah build).
+- Voice: `am_michael`, speed 1.15 (chosen 8 Dec 2026 after Thumamah felt slow). Pauses 0.15 s between lines, 0.45 s after the hook and key moment. Names need IPA fixes (see the Thumamah build).
 - Pictures: made in the free Gemini app from the prompt file, Claude checks each one. Sahabi always from behind or faces covered.
 - Build: `python3 -I scripts/render.py <scenes folder> out.mp4` (8 Mbps, YouTube's 1080p upload rate).
 - Feel: deep, soft, calm, peaceful.
@@ -28,7 +28,7 @@ Reference style: TikTok @ilmneststudios (study the formula, never copy their loo
 5. Key moment: an authentic quote or hadith
 6. Cliffhanger teasing the next part
 
-New shot every ~2 seconds. Short captions, 2–4 words, bottom centre.
+Length 45–60 s, script 10–12 lines (~120 words). New shot every 2–3 s (two zooms per picture, so 10–12 Gemini pictures). Short captions, 2–4 words, bottom centre.
 
 ## Accuracy (strict)
 - Only stories from Sahih al-Bukhari and/or Sahih Muslim for now. Other narrations only after checking they are graded sahih.
@@ -49,6 +49,5 @@ New shot every ~2 seconds. Short captions, 2–4 words, bottom centre.
 10. Julaybib (Muslim)
 
 ## Open items
-- First story: Aashiq chooses from the approved list.
-- Format: reference is 16:9 and ~1:45. Decide a vertical version for Shorts.
-- Check current TikTok / YouTube length and monetisation rules before the first upload.
+- Done: #3 Thumamah (95 s, posted as-is; check retention after 48 h).
+- Next story: Aashiq chooses from the approved list.
