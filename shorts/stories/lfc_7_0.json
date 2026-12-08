@@ -152,6 +152,22 @@
    "hair": "short",
    "hairColor": "#1c1410",
    "beard": "full"
+  },
+  "oldboy": {
+   "kit": "liverpool",
+   "num": "",
+   "skin": "#f1c7a1",
+   "hair": "short",
+   "hairColor": "#3a2a1a",
+   "beard": "mustache"
+  },
+  "oldboy2": {
+   "kit": "liverpool",
+   "num": "",
+   "skin": "#e8b48a",
+   "hair": "bald",
+   "hairColor": "#5a4a3a",
+   "beard": "full"
   }
  },
  "say": {
@@ -162,7 +178,10 @@
   "4-0": "four-nil",
   "5-0": "five-nil",
   "6-0": "six-nil",
-  "Gakpo": "Gak-po"
+  "Gakpo": "Gak-po",
+  "5-2": "five-two",
+  "7-1": "seven-one",
+  "1895": "eighteen-ninety-five"
  },
  "music": [
   {
@@ -176,7 +195,7 @@
  "sfx": 0.35,
  "scenes": [
   {
-   "text": "United lift a trophy...",
+   "text": "United thought they were back...",
    "bg": "stadium",
    "arch": true,
    "crowd": [
@@ -214,33 +233,101 @@
     }
    ],
    "mood": "hype",
-   "stamp": "TROPHY!",
-   "stamp_on": "trophy",
+   "stamp": "UNITED ARE BACK!",
+   "stamp_on": "back",
    "stampY": 280
   },
   {
-   "text": "and seven days later, THIS!",
+   "text": "They'd just won their first trophy in six years!",
+   "bg": "fans",
+   "crowd": [
+    "#da291c",
+    "#111111",
+    "#ffffff",
+    "#f6eb61"
+   ],
+   "stamp": "6 YEARS!",
+   "stamp_on": "six",
+   "stampY": 700,
+   "cams": [
+    "push",
+    "p0",
+    "p1"
+   ],
+   "confetti": true,
+   "players": [
+    {
+     "who": "ufan1",
+     "x": 0.3,
+     "y": 0.95,
+     "s": 1.5,
+     "pose": "celebrate",
+     "expr": "happy"
+    },
+    {
+     "who": "ufan2",
+     "x": 0.74,
+     "y": 0.98,
+     "s": 1.6,
+     "pose": "wide",
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "scarf",
+     "x": 0.5,
+     "y": 0.27,
+     "s": 0.85,
+     "color": "#da291c",
+     "text": "UNITED",
+     "on": "trophy"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "text": "But Liverpool? A total mess.",
+   "bg": "glow",
+   "color": "#5a6b8a",
+   "stamp": "MESS",
+   "stamp_on": "mess",
+   "stampColor": "#c8102e",
+   "stampY": 330,
+   "cams": [
+    "p0",
+    "push"
+   ],
+   "players": [
+    {
+     "who": "salah",
+     "x": 0.5,
+     "y": 0.93,
+     "s": 1.45,
+     "pose": "facepalm",
+     "expr": "angry",
+     "sweat": true
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "text": "Two weeks earlier, they lost 5-2, at home, to Real Madrid!",
    "bg": "bigscreen",
    "crowd": [
     "#c8102e",
-    "#f6eb61",
     "#ffffff",
-    "#9aa0b8",
-    "#14162a"
+    "#14162a",
+    "#9aa0b8"
    ],
-   "screen": "7-0",
-   "screenSub": "LIVERPOOL v MAN UTD",
-   "ball3d": true,
-   "ball3d_on": "THIS",
-   "flash": true,
-   "flash_on": "THIS",
-   "shake": true,
+   "screen": "2-5",
+   "screenSub": "LIVERPOOL v REAL MADRID",
    "cams": [
     "wide"
    ],
    "players": [
     {
-     "who": "tenhag",
+     "who": "gakpo",
      "x": 0.5,
      "y": 1.02,
      "s": 1.6,
@@ -251,7 +338,7 @@
    "mood": "hype"
   },
   {
-   "text": "Anfield.",
+   "text": "Then United come to Anfield.",
    "bg": "tunnel",
    "sign": "THIS IS ANFIELD",
    "cams": [
@@ -260,80 +347,17 @@
    ],
    "players": [
     {
-     "who": "salah",
+     "who": "utd2",
      "x": 0.5,
      "y": 0.97,
      "s": 1.4,
-     "expr": "angry"
+     "expr": "neutral"
     }
    ],
    "mood": "build"
   },
   {
-   "text": "Liverpool versus Man United.",
-   "bg": "stadium",
-   "crowd": [
-    "#c8102e",
-    "#f6eb61",
-    "#ffffff",
-    "#9aa0b8",
-    "#14162a"
-   ],
-   "board": "ANFIELD",
-   "boardColor": "#c8102e",
-   "pill": "PREMIER LEAGUE · 5 MARCH 2023",
-   "cams": [
-    "wide",
-    "p0",
-    "p1"
-   ],
-   "players": [
-    {
-     "who": "salah",
-     "x": 0.3,
-     "y": 0.9,
-     "s": 1.3,
-     "expr": "angry"
-    },
-    {
-     "who": "utd2",
-     "x": 0.72,
-     "y": 0.9,
-     "s": 1.3,
-     "expr": "neutral",
-     "flip": true
-    }
-   ],
-   "props": [
-    {
-     "type": "flag",
-     "x": 0.13,
-     "y": 0.5,
-     "s": 0.8,
-     "colors": [
-      "#c8102e",
-      "#ffffff",
-      "#c8102e"
-     ],
-     "on": "Liverpool"
-    },
-    {
-     "type": "flag",
-     "x": 0.87,
-     "y": 0.5,
-     "s": 0.8,
-     "colors": [
-      "#da291c",
-      "#111111",
-      "#da291c"
-     ],
-     "on": "United"
-    }
-   ],
-   "mood": "build"
-  },
-  {
-   "text": "Half-time? Only 1-0, Gakpo.",
+   "text": "Half-time? Just 1-0.",
    "bg": "room",
    "color": "#c8102e",
    "floor": "#5a5f6b",
@@ -374,7 +398,7 @@
    "mood": "build"
   },
   {
-   "text": "Then the floodgates open!",
+   "text": "United are still in it...",
    "bg": "dugout",
    "crowd": [
     "#c8102e",
@@ -384,10 +408,6 @@
     "#14162a"
    ],
    "seat": "#da291c",
-   "stamp": "UH OH...",
-   "stamp_on": "floodgates",
-   "stampColor": "#ffd21f",
-   "stampY": 260,
    "cams": [
     "p0",
     "push"
@@ -398,9 +418,8 @@
      "x": 0.42,
      "y": 0.95,
      "s": 1.5,
-     "pose": "facepalm",
-     "expr": "shock",
-     "sweat": true
+     "pose": "point",
+     "expr": "happy"
     }
    ],
    "props": [
@@ -410,7 +429,33 @@
      "y": 0.62,
      "s": 0.9,
      "rot": 0.2,
-     "on": "open"
+     "on": "still"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "text": "And then... it all falls apart!",
+   "bg": "glow",
+   "color": "#c8102e",
+   "stamp": "UH OH...",
+   "stamp_on": "apart",
+   "stampColor": "#ffd21f",
+   "stampY": 300,
+   "shake": true,
+   "cams": [
+    "push",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "tenhag",
+     "x": 0.5,
+     "y": 0.98,
+     "s": 1.55,
+     "pose": "facepalm",
+     "expr": "shock",
+     "sweat": true
     }
    ],
    "mood": "hype"
@@ -454,20 +499,7 @@
      "fallDir": -1
     }
    ],
-   "mood": "hype"
-  },
-  {
-   "text": "2-0!",
-   "bg": "stadium",
-   "crowd": [
-    "#c8102e",
-    "#f6eb61",
-    "#ffffff",
-    "#9aa0b8",
-    "#14162a"
-   ],
-   "board": "ANFIELD",
-   "boardColor": "#c8102e",
+   "mood": "hype",
    "score": [
     "LIVERPOOL",
     "2-0",
@@ -479,48 +511,10 @@
    ],
    "minute": "47'",
    "score3d": "2-0",
-   "cams": [
-    "p0"
-   ],
-   "players": [
-    {
-     "who": "nunez",
-     "x": 0.5,
-     "y": 0.93,
-     "s": 1.45,
-     "pose": "slide",
-     "expr": "happy",
-     "path": [
-      [
-       0,
-       0.7,
-       0.93
-      ],
-      [
-       0.5,
-       0.5,
-       0.93
-      ]
-     ]
-    }
-   ],
-   "props": [
-    {
-     "type": "flare",
-     "x": 0.12,
-     "y": 0.62
-    },
-    {
-     "type": "flare",
-     "x": 0.88,
-     "y": 0.62,
-     "color": "255,230,60"
-    }
-   ],
-   "mood": "hype"
+   "score3d_on": "Núñez"
   },
   {
-   "text": "Gakpo cuts inside!",
+   "text": "Gakpo!",
    "bg": "stadium",
    "crowd": [
     "#c8102e",
@@ -550,7 +544,7 @@
        0.9
       ],
       [
-       0.55,
+       0.3,
        0.5,
        0.88
       ]
@@ -563,7 +557,7 @@
      "s": 1.1,
      "pose": "run",
      "expr": "shock",
-     "fall": 0.35,
+     "fall": 0.15,
      "fallDir": 1
     }
    ],
@@ -573,21 +567,10 @@
     "ty": 0.42,
     "arc": 0.12,
     "shrink": 0.5,
-    "dur": 0.5,
-    "at": 0.6
+    "dur": 0.35,
+    "at": 0.3
    },
-   "mood": "hype"
-  },
-  {
-   "text": "3-0!",
-   "bg": "fans",
-   "crowd": [
-    "#c8102e",
-    "#f6eb61",
-    "#ffffff",
-    "#9aa0b8",
-    "#14162a"
-   ],
+   "mood": "hype",
    "score": [
     "LIVERPOOL",
     "3-0",
@@ -599,40 +582,10 @@
    ],
    "minute": "50'",
    "score3d": "3-0",
-   "cams": [
-    "p0"
-   ],
-   "players": [
-    {
-     "who": "gakpo",
-     "x": 0.5,
-     "y": 1.0,
-     "s": 1.6,
-     "pose": "wide",
-     "expr": "happy"
-    }
-   ],
-   "props": [
-    {
-     "type": "scarf",
-     "x": 0.25,
-     "y": 0.5,
-     "rot": -0.15,
-     "s": 0.8
-    },
-    {
-     "type": "scarf",
-     "x": 0.75,
-     "y": 0.56,
-     "rot": 0.12,
-     "s": 0.8,
-     "text": "YNWA"
-    }
-   ],
-   "mood": "hype"
+   "score3d_on": "Gakpo"
   },
   {
-   "text": "Salah on the counter!",
+   "text": "Salah!",
    "bg": "tactics",
    "cams": [
     "wide",
@@ -695,12 +648,7 @@
      ]
     ]
    },
-   "mood": "hype"
-  },
-  {
-   "text": "4-0!",
-   "bg": "glow",
-   "color": "#c8102e",
+   "mood": "hype",
    "score": [
     "LIVERPOOL",
     "4-0",
@@ -712,21 +660,7 @@
    ],
    "minute": "66'",
    "score3d": "4-0",
-   "cams": [
-    "p0",
-    "push"
-   ],
-   "players": [
-    {
-     "who": "salah",
-     "x": 0.5,
-     "y": 0.93,
-     "s": 1.45,
-     "pose": "point",
-     "expr": "happy"
-    }
-   ],
-   "mood": "hype"
+   "score3d_on": "Salah"
   },
   {
    "text": "Núñez again!",
@@ -767,17 +701,7 @@
      "fallDir": 1
     }
    ],
-   "mood": "hype"
-  },
-  {
-   "text": "5-0!",
-   "bg": "fans",
-   "crowd": [
-    "#da291c",
-    "#111111",
-    "#ffffff",
-    "#f6eb61"
-   ],
+   "mood": "hype",
    "score": [
     "LIVERPOOL",
     "5-0",
@@ -789,95 +713,10 @@
    ],
    "minute": "75'",
    "score3d": "5-0",
-   "cams": [
-    "p0",
-    "p1"
-   ],
-   "players": [
-    {
-     "who": "ufan1",
-     "x": 0.3,
-     "y": 0.95,
-     "s": 1.5,
-     "pose": "facepalm",
-     "expr": "shock"
-    },
-    {
-     "who": "ufan2",
-     "x": 0.74,
-     "y": 0.98,
-     "s": 1.6,
-     "pose": "facepalm",
-     "expr": "angry",
-     "sweat": true
-    }
-   ],
-   "mood": "hype"
+   "score3d_on": "again"
   },
   {
-   "text": "Salah! 6-0!",
-   "bg": "stadium",
-   "goal": "right",
-   "crowd": [
-    "#c8102e",
-    "#f6eb61",
-    "#ffffff",
-    "#9aa0b8",
-    "#14162a"
-   ],
-   "board": "ANFIELD",
-   "boardColor": "#c8102e",
-   "score": [
-    "LIVERPOOL",
-    "6-0",
-    "MAN UTD"
-   ],
-   "scoreKits": [
-    "liverpool",
-    "united"
-   ],
-   "minute": "83'",
-   "score3d": "6-0",
-   "score3d_on": "6-0",
-   "cams": [
-    "track0",
-    "p0"
-   ],
-   "players": [
-    {
-     "who": "salah",
-     "x": 0.4,
-     "y": 0.9,
-     "s": 1.35,
-     "back": true,
-     "pose": "dribble",
-     "path": [
-      [
-       0,
-       0.35,
-       0.9
-      ],
-      [
-       0.3,
-       0.5,
-       0.88
-      ]
-     ]
-    }
-   ],
-   "ball": {
-    "follow": 0,
-    "tx": 0.8,
-    "ty": 0.42,
-    "arc": 0.1,
-    "shrink": 0.5,
-    "dur": 0.45,
-    "at": 0.3
-   },
-   "mood": "hype"
-  },
-  {
-   "text": "Liverpool's top Premier League scorer ever!",
+   "text": "Salah! Liverpool's top Premier League scorer ever!",
    "bg": "bigscreen",
    "crowd": [
     "#c8102e",
@@ -911,7 +750,17 @@
      "on": "scorer"
     }
    ],
-   "mood": "hype"
+   "mood": "hype",
+   "score": [
+    "LIVERPOOL",
+    "6-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "minute": "83'"
   },
   {
    "text": "Firmino!",
@@ -952,7 +801,19 @@
      "fallDir": 1
     }
    ],
-   "mood": "hype"
+   "mood": "hype",
+   "score": [
+    "LIVERPOOL",
+    "7-0",
+    "MAN UTD"
+   ],
+   "scoreKits": [
+    "liverpool",
+    "united"
+   ],
+   "minute": "88'",
+   "score3d": "7-0",
+   "score3d_on": "Firmino"
   },
   {
    "text": "Seven-nil!",
@@ -997,7 +858,7 @@
    "mood": "hype"
   },
   {
-   "text": "Six goals in one half!",
+   "text": "Liverpool's biggest EVER win over United!",
    "bg": "fans",
    "crowd": [
     "#c8102e",
@@ -1060,7 +921,42 @@
    "mood": "hype"
   },
   {
-   "text": "And just one week earlier...",
+   "text": "Their old record? 7-1... back in 1895!",
+   "bg": "room",
+   "color": "#8a6a4a",
+   "floor": "#6b5038",
+   "tint": "sepia(0.9)",
+   "photo": "1895",
+   "stamp": "7-1",
+   "stamp_on": "7-1",
+   "stampColor": "#c8102e",
+   "stampY": 330,
+   "cams": [
+    "push",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "oldboy",
+     "x": 0.32,
+     "y": 0.86,
+     "s": 1.25,
+     "pose": "hold",
+     "expr": "happy"
+    },
+    {
+     "who": "oldboy2",
+     "x": 0.7,
+     "y": 0.86,
+     "s": 1.25,
+     "pose": "stand",
+     "expr": "happy"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "text": "And it all started when...",
    "bg": "stadium",
    "arch": true,
    "crowd": [
