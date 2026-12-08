@@ -146,9 +146,9 @@
  },
  "scenes": [
   {
-   "text": "Messi gave this baby a bath... and seventeen years later, that baby did THIS!",
+   "text": "Messi gave this baby a bath...",
    "bg": "room",
-   "color": "#9fc3e6",
+   "color": "#29b6f6",
    "floor": "#e9eef5",
    "tub": {
     "x": 0.5,
@@ -156,9 +156,8 @@
     "s": 1.1
    },
    "cams": [
-    "push",
-    "p1",
-    "p0"
+    "p0",
+    "p1"
    ],
    "players": [
     {
@@ -171,33 +170,55 @@
     },
     {
      "who": "baby",
-     "x": 0.5,
-     "y": 0.83,
+     "x": 0.66,
+     "y": 0.86,
      "s": 1.0,
      "expr": "happy",
      "z": 9
     }
+   ],
+   "stamp": "WHO IS HE?",
+   "stamp_on": "Messi",
+   "stampY": 300
+  },
+  {
+   "text": "and seventeen years later, that baby did THIS!",
+   "bg": "stadium",
+   "crowd": [
+    "#c60b1e",
+    "#ffd21f",
+    "#1b2a5c",
+    "#ffffff",
+    "#9aa0b8"
+   ],
+   "board": "EURO 2024",
+   "boardColor": "#1b2a5c",
+   "confetti": true,
+   "flash": true,
+   "flash_on": "THIS",
+   "shake": true,
+   "card": "?!",
+   "card_on": "THIS",
+   "cams": [
+    "low",
+    "p0"
+   ],
+   "cardCam": "p0",
+   "players": [
+    {
+     "who": "lamine",
+     "x": 0.5,
+     "y": 0.92,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
    ]
   },
   {
-   "text": "2007. Mataró, just outside Barcelona.",
+   "text": "2007, near Barcelona. A charity raffle... and the prize? A photoshoot with a Barça player!",
    "bg": "room",
-   "color": "#c9a36b",
-   "cams": [
-    "wide",
-    "push"
-   ],
-   "big": {
-    "big": "MATARÓ",
-    "under": "SPAIN · 2007",
-    "y": 760
-   },
-   "big_on": "2007"
-  },
-  {
-   "text": "A charity raffle. And the prize? A photoshoot... with a Barça player!",
-   "bg": "room",
-   "color": "#c9a36b",
+   "color": "#ff7043",
    "sign": "CHARITY RAFFLE",
    "signSub": "MATARÓ · 2007",
    "table": true,
@@ -223,7 +244,7 @@
   {
    "text": "One mum wins it. She brings her baby boy.",
    "bg": "room",
-   "color": "#c9a36b",
+   "color": "#ab47bc",
    "confetti": true,
    "pill": "WINNER!",
    "cams": [
@@ -253,7 +274,7 @@
   {
    "text": "And the player who walks in? A shy twenty-year-old... Lionel Messi.",
    "bg": "room",
-   "color": "#9fc3e6",
+   "color": "#26c6da",
    "floor": "#e9eef5",
    "tag": "MESSI · 19 · AGE 20",
    "stamp": "SHY",
@@ -278,7 +299,7 @@
   {
    "text": "The photographer goes: put the baby in the tub!",
    "bg": "room",
-   "color": "#9fc3e6",
+   "color": "#ffca28",
    "floor": "#e9eef5",
    "bubble": {
     "text": "IN THE TUB?!",
@@ -312,7 +333,7 @@
   {
    "text": "So Messi holds him. Splashes him. Click!",
    "bg": "room",
-   "color": "#9fc3e6",
+   "color": "#ec407a",
    "floor": "#e9eef5",
    "tub": {
     "x": 0.5,
@@ -346,7 +367,7 @@
    ]
   },
   {
-   "text": "Then those photos just... disappear. For seventeen years.",
+   "text": "Then those photos vanish. For seventeen years.",
    "bg": "room",
    "color": "#9fc3e6",
    "floor": "#e9eef5",
@@ -385,7 +406,7 @@
    ]
   },
   {
-   "text": "July 2024. Euro 2024. Spain against France.",
+   "text": "Euro 2024. Spain versus France.",
    "bg": "stadium",
    "crowd": [
     "#c60b1e",
@@ -618,10 +639,11 @@
      "pose": "celebrate",
      "expr": "happy"
     }
-   ]
+   ],
+   "color": "#ffb400"
   },
   {
-   "text": "And it gets crazier. Five days later, Lamine wins the Euros...",
+   "text": "Five days later, Lamine wins the Euros...",
    "bg": "stadium",
    "crowd": [
     "#c60b1e",
@@ -679,7 +701,7 @@
    ]
   },
   {
-   "text": "The man who gave the bath... and the baby. Champions on the same night.",
+   "text": "Same night. Both champions.",
    "bg": "glow",
    "confetti": true,
    "big": {
@@ -711,12 +733,13 @@
      "expr": "happy",
      "delay": 0.15
     }
-   ]
+   ],
+   "color": "#ffb400"
   },
   {
-   "text": "All from one bath... in 2007.",
+   "text": "And it all started when...",
    "bg": "room",
-   "color": "#9fc3e6",
+   "color": "#29b6f6",
    "floor": "#e9eef5",
    "tub": {
     "x": 0.5,
@@ -724,7 +747,7 @@
     "s": 1.1
    },
    "cams": [
-    "push",
+    "p0",
     "p1"
    ],
    "players": [
@@ -733,12 +756,13 @@
      "x": 0.5,
      "y": 0.95,
      "s": 1.5,
+     "pose": "stand",
      "expr": "happy"
     },
     {
      "who": "baby",
-     "x": 0.5,
-     "y": 0.83,
+     "x": 0.66,
+     "y": 0.86,
      "s": 1.0,
      "expr": "happy",
      "z": 9

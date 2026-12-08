@@ -59,6 +59,11 @@ function drawTub(tb, t) {
   ctx.restore();
 }
 // where a player is at scene time lt: p.path = [[t, x, y], ...] keyframes (smoothstep between them)
+function rays(t, cy, a = 0.13) {   // rotating sunburst behind the characters
+  ctx.save(); ctx.translate(W / 2, cy); ctx.rotate(t * 0.25); ctx.fillStyle = `rgba(255,255,255,${a})`;
+  for (let i = 0; i < 18; i++) { const a0 = i * Math.PI / 9; ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 2400, a0, a0 + Math.PI / 18); ctx.closePath(); ctx.fill(); }
+  ctx.restore();
+}
 function posOf(p, lt) {
   const k = p.path; if (!k) return { x: p.x, y: p.y };
   if (lt <= k[0][0]) return { x: k[0][1], y: k[0][2] };
@@ -227,15 +232,16 @@ const BG = {
     ctx.fillStyle = 'rgba(10,12,30,.25)'; ctx.fillRect(0, 0, W, H);
   },
   glow(sc, t) {
-    const g = ctx.createRadialGradient(W / 2, H * 0.45, 60, W / 2, H * 0.45, 1100); g.addColorStop(0, sc.color || '#d9a441'); g.addColorStop(1, '#3a250c');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const g = ctx.createRadialGradient(W / 2, H * 0.45, 60, W / 2, H * 0.45, 1100); g.addColorStop(0, shade(sc.color || '#ffb400', 1.25)); g.addColorStop(1, shade(sc.color || '#ffb400', 0.45));
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); rays(t, H * 0.45, 0.16);
     const r = rng(3);
     for (let i = 0; i < 30; i++) { const x = r() * W, y = r() * H * 0.85, k = (Math.sin(t * 4 + i) + 1) / 2, s = 8 + 24 * k;
       ctx.fillStyle = `rgba(255,250,220,${0.35 + 0.65 * k})`; ctx.beginPath(); ctx.moveTo(x, y - s); ctx.quadraticCurveTo(x, y, x + s, y); ctx.quadraticCurveTo(x, y, x, y + s); ctx.quadraticCurveTo(x, y, x - s, y); ctx.quadraticCurveTo(x, y, x, y - s); ctx.fill(); }
   },
-  room(sc) {
+  room(sc, t) {
     const g = ctx.createLinearGradient(0, 0, 0, H * 0.7); g.addColorStop(0, shade(sc.color || '#c9a36b', 1.1)); g.addColorStop(1, shade(sc.color || '#c9a36b', 0.8));
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.7);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H * 0.7); ctx.clip(); rays(t, H * 0.45, 0.14); ctx.restore();
     ctx.strokeStyle = 'rgba(0,0,0,.08)'; ctx.lineWidth = 3; for (let x = 40; x < W; x += 120) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H * 0.7); ctx.stroke(); }
     ctx.fillStyle = sc.floor || '#7a4a26'; ctx.fillRect(0, H * 0.7, W, H * 0.3);
     ctx.fillStyle = 'rgba(0,0,0,.12)'; for (let y = H * 0.7; y < H; y += 60) ctx.fillRect(0, y, W, 4);
@@ -366,7 +372,7 @@ window.draw = t => {
   drawBanner(sc);
   ctx.restore();
   ctx = out;
-  ctx.filter = [whip ? `blur(${Math.round(14 * (1 - cam.st / 0.12))}px)` : '', sc.tint || ''].join(' ').trim() || 'none';
+  ctx.filter = [whip ? `blur(${Math.round(14 * (1 - cam.st / 0.12))}px)` : '', 'saturate(1.35) contrast(1.06)', sc.tint || ''].join(' ').trim() || 'none';
   ctx.drawImage(WORLD.canvas, 0, 0); ctx.filter = 'none';
   if (sc.score) scoreboard(sc, lt);
   if (sc.minute) minuteBadge(sc.minute, lt);
