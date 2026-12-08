@@ -59,8 +59,8 @@ def edge_tts(text, voice, speed, say=None, pitch="+0Hz", volume="+0%"):
 
 
 # mood -> (speed multiplier, pitch, volume): free voices can't act, so vary delivery line by line
-MOODS = {"hype": (1.08, "+10Hz", "+15%"), "shock": (1.0, "+14Hz", "+20%"), "story": (1.0, "+4Hz", "+5%"),
-         "build": (0.97, "+0Hz", "+5%"), "mystery": (0.94, "-5Hz", "+0%")}
+HYPE = (1.0, "+10Hz", "+15%")  # high and loud on every line: mixing moods sounded like two different narrators
+MOODS = {m: HYPE for m in ("hype", "shock", "story", "build", "mystery")}
 
 
 def edge_scenes(scenes, voice, speed, say, gap=0.04):
