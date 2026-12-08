@@ -61,6 +61,47 @@ def caption_chunks(words, total):
             for k, c in enumerate(chunks)]
 
 
+def sfx_events(tl):
+    """(time, sound, volume) for every cut, pop-in and hit, so the edit is never silent between words."""
+    ev = []
+    for i, s in enumerate(tl["scenes"]):
+        st = s["start"]
+        if i: ev.append((st, "whoosh", 0.8))
+        shots = [c["start"] for c in tl["chunks"] if st + 0.05 < c["start"] < s["end"]]
+        ev += [(t, "whoosh", 0.3) for t in shots[1::2]]
+        if s.get("stamp"): ev.append((s.get("stamp_at", st + 0.4), "stamp", 0.9))
+        if s.get("big"): ev.append((s.get("big_at", st), "boom", 0.55))
+        if s.get("bubble"): ev.append((s.get("bubble_at", st + 0.3), "pop", 0.9))
+        if s.get("photo"): ev.append((st + 0.1, "ding", 0.8))
+        if s.get("tub"): ev.append((st, "splash", 0.35))
+        if s.get("bg") == "stadium": ev.append((st, "crowd_bed", 0.12))
+        if s.get("score") and (i == 0 or s["score"] != tl["scenes"][i - 1].get("score")): ev.append((st + 0.3, "ding", 0.6))
+        if "card_at" in s: ev += [(s["card_at"], "boom", 0.8), (s["card_at"], "crowd", 0.45 if s.get("bg") == "stadium" else 0.3)]
+        elif s.get("confetti"): ev.append((st + 0.1, "airhorn", 0.45))
+        if "flash_at" in s and s.get("flash_at") != s.get("card_at"): ev.append((s["flash_at"], "shutter" if s.get("bg") == "room" else "boom", 1.0))
+        at = s.get("ball", {}).get("at")
+        if at is not None:  # "c-0.8" means 0.8s before the card, as in renderer.html
+            ev.append((s.get("card_at", st) + float(at[1:] or 0) if isinstance(at, str) else st + at, "whoosh", 1.0))
+        ev += [(pr.get("at", st + 0.2), "pop", 0.6) for pr in s.get("props", [])]
+    return ev
+
+
+def mix_sfx(tl, voice, sfx_dir, work):
+    if not os.path.isdir(sfx_dir): return voice  # shortcut: no sfx folder -> voice only
+    files = {n: os.path.join(sfx_dir, f) for f in os.listdir(sfx_dir) for n in [os.path.splitext(f)[0]]}
+    files["crowd_bed"] = files.get("crowd")
+    ev = [e for e in sfx_events(tl) if files.get(e[1])]
+    ins, fx = ["-i", voice], []
+    for k, (t, n, v) in enumerate(ev):
+        ins += ["-i", files[n]]
+        trim = {"shutter": "atrim=0:0.6,", "crowd": "atrim=0:4,afade=t=out:st=2.5:d=1.5,", "crowd_bed": "atrim=8:20,afade=t=in:d=0.5,afade=t=out:st=10:d=2,"}.get(n, "")
+        fx.append(f"[{k+1}]{trim}volume={v},adelay={int(t*1000)}:all=1[e{k}]")
+    fx.append("[0]" + "".join(f"[e{k}]" for k in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=longest,alimiter=limit=0.95[out]")
+    out = work + ".mix.m4a"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fx), "-map", "[out]", "-c:a", "aac", "-b:a", "192k", out], check=True)
+    return out
+
+
 def main(story_path, out_path, stills=None):
     story = json.load(open(story_path))
     scenes = story["scenes"]
@@ -86,6 +127,8 @@ def main(story_path, out_path, stills=None):
         starts.append(0 if not starts else wds[0][1])
         for k in [k for k in s if k.endswith("_on")]:  # e.g. card_on: the card pops when that word is spoken
             s[k[:-3] + "_at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == s[k].lower())
+        for pr in s.get("props", []):  # props pop in on a word too
+            if "on" in pr: pr["at"] = next(w[1] for w in wds if w[0].strip(".,!?").lower() == pr["on"].lower())
         pos += len(s["text"]) + 1
     for i, s in enumerate(scenes):
         s["start"], s["end"] = starts[i], starts[i + 1] if i + 1 < len(scenes) else total
@@ -93,7 +136,8 @@ def main(story_path, out_path, stills=None):
     tl = {"total": total, "kits": story["kits"], "roster": story["roster"], "scenes": scenes,
           "chunks": caption_chunks(words, total)}
     json.dump(tl, open(work + ".timeline.json", "w"), indent=1)
-    cmd = ["node", os.path.join(HERE, "render.js"), work + ".timeline.json", work + ".mp3", out_path]
+    audio_path = mix_sfx(tl, work + ".mp3", os.path.join(os.path.dirname(out_path) or ".", "sfx"), work)
+    cmd = ["node", os.path.join(HERE, "render.js"), work + ".timeline.json", audio_path, out_path]
     subprocess.run(cmd + ([stills] if stills else []), check=True)
     print(f"{out_path}  ({total:.1f}s)" if not stills else f"stills written next to {out_path}")
 

@@ -276,6 +276,26 @@ function drawBall(b, lt, sc, slt) {
   ell(0, 0, r * 0.25, r * 0.25, INK, 0); ctx.restore();
 }
 
+// ---------- props: pop in on a word, then bob ----------
+const PROPS = {
+  camera() { rr(-110, -70, 220, 140, 22, '#2b2f3a'); rr(-70, -100, 70, 40, 10, '#2b2f3a'); ell(0, 0, 52, 52, '#9aa3b5', 8); ell(0, 0, 30, 30, '#1b2a5c', 6); ell(-10, -10, 9, 9, '#fff', 0); rr(60, -60, 32, 20, 5, YEL); },
+  duck() { ell(0, 20, 90, 62, YEL, 8); ell(55, -45, 48, 46, YEL, 8); ctx.fillStyle = '#ff8a00'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(95, -50); ctx.lineTo(140, -38); ctx.lineTo(95, -28); ctx.closePath(); ctx.fill(); ctx.stroke(); ell(68, -55, 8, 10, INK, 0); },
+  ticket() { rr(-150, -75, 300, 150, 16, '#ff3d7f'); ctx.setLineDash([12, 10]); line(-80, -75, -80, 75, 5, '#fff'); ctx.setLineDash([]); setFont(64); ctx.fillStyle = '#fff'; ctx.fillText('WIN!', 35, 4); setFont(40); ctx.save(); ctx.translate(-118, 0); ctx.rotate(-Math.PI / 2); ctx.fillText('No.7', 0, 2); ctx.restore(); },
+  trophy() { ctx.fillStyle = '#ffd21f'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(-90, -150); ctx.lineTo(90, -150); ctx.quadraticCurveTo(90, 10, 0, 30); ctx.quadraticCurveTo(-90, 10, -90, -150); ctx.fill(); ctx.stroke();
+    [-1, 1].forEach(d => { ctx.beginPath(); ctx.arc(d * 95, -95, 38, 0, Math.PI * 2); ctx.lineWidth = 14; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 7; ctx.strokeStyle = '#ffd21f'; ctx.stroke(); });
+    rr(-22, 28, 44, 60, 4, '#e0b000'); rr(-75, 85, 150, 50, 8, '#7a4a26'); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(-40, -100, 14, 40, 0.2, 0, Math.PI * 2); ctx.fill(); },
+  phone() { rr(-80, -150, 160, 300, 26, '#22252e'); rr(-64, -122, 128, 236, 10, '#29b6f6'); rr(-50, -100, 100, 70, 8, '#fff'); rr(-50, -18, 100, 70, 8, '#fff'); ell(36, 70, 20, 20, '#ff3d7f', 0); setFont(30); ctx.fillStyle = '#fff'; ctx.fillText('♥', 36, 71); },
+  flag(pr) { const c = pr.colors || ['#c60b1e', '#ffd21f', '#c60b1e']; line(-110, -120, -110, 160, 10, '#5a3418');
+    const wv = Math.sin(TL.now * 6) * 12; c.forEach((col, i) => { ctx.fillStyle = col; ctx.beginPath(); const y0 = -120 + i * 50, y1 = y0 + 50; ctx.moveTo(-105, y0); ctx.quadraticCurveTo(0, y0 + wv, 110, y0); ctx.lineTo(110, y1); ctx.quadraticCurveTo(0, y1 + wv, -105, y1); ctx.fill(); });
+    ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.strokeRect(-105, -120, 215, 150); },
+};
+function rr(x, y, w, h, r, fill) { ctx.fillStyle = fill; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath(); ctx.roundRect(x, y, w, h, r); ctx.fill(); ctx.stroke(); }
+function drawProp(pr, t, sc) {
+  const lt = t - (pr.at ?? sc.start + 0.2), k = popIn(lt); if (!k || !PROPS[pr.type]) return;
+  ctx.save(); ctx.translate(pr.x * W, pr.y * H + Math.sin(t * 4 + pr.x * 9) * 10); ctx.rotate((pr.rot || 0) + Math.sin(t * 3 + pr.y * 7) * 0.06); ctx.scale(k * (pr.s || 1), k * (pr.s || 1));
+  PROPS[pr.type](pr); ctx.restore();
+}
+
 // ---------- overlays ----------
 function pill(text, y, lt, fill, size = 62) {
   const s = popIn(lt); if (!s) return;
@@ -365,6 +385,7 @@ window.draw = t => {
   (sc.players || []).slice().sort((a, b) => (a.z ?? a.y) - (b.z ?? b.y)).forEach(p => drawPlayer(p, t, lt, sc));
   if (sc.ball) drawBall(sc.ball, lt - (sc.ball.at || 0), sc, lt);
   if (sc.tub) drawTub(sc.tub, t);
+  (sc.props || []).forEach(pr => drawProp(pr, t, sc));
   if (sc.bubble) { const b = sc.bubble, s = popIn(t - (sc.bubble_at ?? sc.start + 0.3)); if (s) {
     ctx.save(); ctx.translate(b.x * W, b.y * H); ctx.scale(s, s); setFont(b.size || 96); const w = ctx.measureText(b.text).width + 70, h = (b.size || 96) * 1.5;
     ctx.fillStyle = YEL; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.roundRect(-w / 2, -h / 2, w, h, 26); ctx.moveTo(-30, h / 2); ctx.lineTo(-50, h / 2 + 60); ctx.lineTo(10, h / 2); ctx.fill(); ctx.stroke();
