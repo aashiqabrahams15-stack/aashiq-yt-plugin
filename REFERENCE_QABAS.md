@@ -32,5 +32,18 @@ Cut times come from ffmpeg scene detection; the frames were checked by eye.
 - **Showing Prophets.** They show Isa and Ibrahim عليهما السلام with glowing faces; many scholars say no Prophet may be shown. Our rule: never.
 - **Their characters and their logo.**
 
-## Still unknown (needs a 60–90 s recording)
-The voice speed, music versus nasheed versus sound effects only, the pacing after the hook, and the ending.
+## Clip 2 (9.5 s, later in the same video)
+| Time | Length | Shot | Motion |
+|---|---|---|---|
+| 0–2.0 | ~1.0 s cuts | Close-ups of crowd faces: an old man crying with joy, women in awe, a man praying | Real character animation: expressions and hands move |
+| 2.0–3.1 | 1.1 s | Dark room, moonlight beam through a roof hatch, heads below | Light rays shimmer |
+| 3.1–4.8 | 1.75 s | Narrow dark alley, lamps at the end | Slow push-in |
+| 4.8–6.8 | 2.0 s | Hill at night under stars, a path to the top | Very slow drift |
+| 6.8–9.0 | 2.2 s | A row of oil lamps in a stone wall, **going out one by one** | Animated flames |
+
+What clip 2 adds:
+9. **Two speeds:** around 1 s cuts when people are reacting, around 2 s on quiet, mood moments. Faster isn't always better; the rhythm follows the emotion.
+10. **Emotion on faces creates the connection** (tears, awe). We can't show Sahaba faces, so we use hands, posture, and the faces of non-Muslim characters only.
+11. **Symbolic animation instead of showing the event:** the lamps going out mean someone has gone. That's a strong tool for us (for example, Abdur-Rahman's lamp in the Mus'ab story).
+12. **One short sentence per shot, with a pause:** "That he was not killed… / and he was not crucified. / And that he will return."
+13. **There's always sound under the voice.** Neither clip ever drops below about -41 dB, so there's a constant bed. Whether it's music or ambience can't be told from levels alone. Our rule: ambience and sound effects only.
