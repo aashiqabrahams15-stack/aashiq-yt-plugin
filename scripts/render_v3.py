@@ -8,6 +8,7 @@ import numpy as np, soundfile as sf
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
 scenes_dir, tpath, voice, out, title, source = sys.argv[1:7]
+TI = int(sys.argv[7]) - 1 if len(sys.argv) > 7 else 1  # title line (1-based), default line 2
 rows = json.load(open(tpath))
 vdur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", voice]))
 total = vdur + 1.2
@@ -60,7 +61,7 @@ chains.append(f"[{n}:v]gblur=sigma=1.5,scroll=h=0.0004:v=-0.0009,format=gray[da]
 def ts(t): return f"{int(t//3600)}:{int(t%3600//60):02d}:{t%60:05.2f}"
 ev = []
 for idx, (no, a, b, text) in enumerate(rows):
-    if idx == 1:  # title line is shown as the big title instead
+    if idx == TI:  # title line is shown as the big title instead
         continue
     words = text.replace("...", "…").split()
     chunks, cur = [], []
@@ -90,7 +91,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 
 cinzel, fonts = f"{HERE}/fonts/Cinzel.ttf", f"{HERE}/fonts"
 t1, t2 = (title.split("|") + [""])[:2]
-a = rows[1][1] if len(rows) > 1 else 0
+a = rows[TI][1]
 fade = f"alpha='if(lt(t,{a}),0,if(lt(t,{a+0.25}),(t-{a})/0.25,if(lt(t,{a+1.8}),1,max(0,1-(t-{a+1.8})/0.3))))'"
 txt = (f"drawbox=x=0:y=ih*0.37:w=iw:h=330:color=black@0.45:t=fill:enable='between(t,{a},{a+2.1})',"
        f"drawtext=fontfile={cinzel}:text='{t1}':fontsize=130:fontcolor=0xE8C27A:borderw=4:bordercolor=0x0d0904:x=(w-tw)/2:y=h*0.40:{fade},"
