@@ -63,13 +63,13 @@ ev = []
 for idx, (no, a, b, text) in enumerate(rows):
     if idx == TI:  # title line is shown as the big title instead
         continue
-    words = text.replace("...", "…").split()
+    words = text.replace("...", "…").replace("peace be upon him", "peace_be_upon_him").split()  # keep the salutation on one caption
     chunks, cur = [], []
     for w in words:
         cur.append(w)
         if len(cur) == 3 or re.search(r"[.,:;!?…]$", w):
-            chunks.append(" ".join(cur)); cur = []
-    if cur: chunks.append(" ".join(cur))
+            chunks.append(" ".join(cur).replace("_", " ")); cur = []
+    if cur: chunks.append(" ".join(cur).replace("_", " "))
     tot = sum(len(c) for c in chunks); t = a
     for c in chunks:
         e = t + (b - a) * len(c) / tot
@@ -104,18 +104,8 @@ graph = ";".join(chains + [concat,
     f"noise=alls=6:allf=t,vignette=PI/5,{txt},subtitles={ass}:fontsdir={fonts},"
     f"fade=t=in:d=0.3,fade=t=out:st={total-0.6:.2f}:d=0.6[v]"])
 
-# sound bed: soft wind + a whoosh on every cut (synthesised, no music)
-sr = 48000; N = int(total * sr)
-wind = np.cumsum(rng.standard_normal(N)); wind -= np.convolve(wind, np.ones(4800) / 4800, "same")
-wind = wind / np.abs(wind).max() * 0.05 * (0.7 + 0.3 * np.sin(np.linspace(0, total * 0.6, N)))
-cut, t = [], 0.0
-for _, d in shots[:-1]:
-    t += d; cut.append(t)
-for c in cut:
-    L = int(0.45 * sr); s0 = max(0, int((c - 0.25) * sr))
-    w = rng.standard_normal(L); w = np.convolve(w, np.ones(12) / 12, "same")
-    w *= np.sin(np.linspace(0, np.pi, L)) ** 2 * 0.09
-    wind[s0:s0 + L] += w[:max(0, min(L, N - s0))]
+# no sound effects: the synthesised wind/whooshes sounded like snorting; voice only
+sr = 48000; wind = np.zeros(int(total * sr))
 sfx = f"{HERE}/sfx_v3.wav"; sf.write(sfx, wind.astype(np.float32), sr)
 
 cmd = ["ffmpeg", "-v", "error", "-y", *inputs, "-i", voice, "-i", sfx, "-filter_complex",
