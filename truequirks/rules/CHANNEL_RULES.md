@@ -65,3 +65,12 @@ lacedmedia "Never place your CTAs at the end" (56k views).
    does it close something and open something? If a line does neither, cut it.
 3. CTA at about 60% of the video, never only at the end: an on-screen comment prompt (e.g. "COMMENT: FIFA OR FC?")
    right after the biggest payoff, while the voice keeps going. Keep the loop ending + viewer question at the end too.
+
+## Analytics review 12 Dec 2026 (last 28 days, from Studio screenshots)
+- 44.1k engaged views, 1.3k likes, +113 subs, monthly audience 41.5k. 94.7% of views from the Shorts feed, 3.9% search.
+- Subscribers watch 0.2% of watch time: almost all views are new people, so every video must win strangers in second 1.
+- STAYED TO WATCH decides everything: Mario 83.0% (avg viewed 107.5%, i.e. rewatches) -> 13.8k; Creeper 74.1% (98.1%) -> 22.1k;
+  GTA6 GOTY 71.0% (76.7%) -> 2.1k; Sonic 53.3% (85.8%) -> about 1.2k. Target: 75%+ stayed, 95%+ average viewed.
+- Viewers are most active about 17:00-22:00 SAST, strongest Friday-Sunday. New post time: 16:30 SAST (just before the peak).
+- Niche outliers this week (Studio > Research): 3D cartoon "why" true stories - "Why This Soldier Painted His Jeep Pink" 31k in 8 h,
+  "They Timed Their Air With An Egg Timer" 24k, "This Bank Was Built With Bricks Sent By Mail" 20k. Same look as ours; "Why ..." titles.
