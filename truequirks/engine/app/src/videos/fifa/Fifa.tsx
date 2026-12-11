@@ -54,8 +54,15 @@ const PLAN: [number, (t: number, d: number) => Cam][] = [
   [W("so", 2), (t) => push({ pos: [-3.6, 1.45, 9.2], look: [-4.6, 1.3, 6.4], fov: 40, roll: 0.03 }, t, 0, 0.005)],
   [T - 25, (t, d) => glide({ pos: [3, 2.2, 11], look: [0, 2.4, 0], fov: 48 }, BOX_FRONT(0), t, 0, d - 1)],
 ];
-const SHOTS: Shot[] = PLAN.map(([from, cam], i) => { const to = PLAN[i + 1]?.[0] ?? T; return { from, to, cam: (f: number) => cam(f - from, to - from) }; });
-const S = (i: number) => SHOTS[i].from; // start frame of shot i
+/** a second angle on the same moment: swing 35 degrees around what we look at and move in 20% */
+const alt = (c: Cam, k: number): Cam => { const [lx, ly, lz] = c.look, dx = c.pos[0] - lx, dz = c.pos[2] - lz, r = (k % 2 ? 1 : -1) * 0.6;
+  return { ...c, pos: [lx + (dx * Math.cos(r) - dz * Math.sin(r)) * 0.8, ly + (c.pos[1] - ly) * 0.9, lz + (dx * Math.sin(r) + dz * Math.cos(r)) * 0.8], roll: -(c.roll ?? 0), fov: (c.fov ?? 45) - 3 }; };
+// a new picture about every second: shots longer than 42 frames (1.4 s) get a cut to a second angle halfway
+const SHOTS: Shot[] = PLAN.flatMap(([from, cam], i) => { const to = PLAN[i + 1]?.[0] ?? T, d = to - from;
+  if (i === 0 || i === PLAN.length - 1 || d <= 42) return [{ from, to, cam: (f: number) => cam(f - from, d) }];
+  const mid = from + Math.round(d / 2);
+  return [{ from, to: mid, cam: (f: number) => cam(f - from, d) }, { from: mid, to, cam: (f: number) => alt(cam(f - from, d), i) }]; });
+const S = (i: number) => PLAN[i][0]; // start frame of beat i (before the extra angle cuts)
 const DOF: Record<number, [number, number]> = { [S(0)]: [9, 12], [S(1)]: [9, 6], [S(2)]: [5, 14], [S(3)]: [4.5, 14], [S(4)]: [7, 10], [S(5)]: [4.2, 14], [S(6)]: [30, 0], [S(7)]: [14, 6], [S(9)]: [4, 12],
   [S(10)]: [3, 14], [S(11)]: [3, 14], [S(12)]: [10, 6], [S(13)]: [7, 10], [S(14)]: [10, 6], [S(15)]: [7, 10], [S(16)]: [14, 10], [S(17)]: [3, 12], [S(18)]: [10, 4], [S(19)]: [3, 16], [S(20)]: [9, 10] };
 const HITS = [3, W("billion"), W("chose"), W("paid"), W("four"), W("billion", 2), W("no"), W("sports"), W("stayed"), W("stayed", 2), W("stayed", 3), W("lost", 2)];
