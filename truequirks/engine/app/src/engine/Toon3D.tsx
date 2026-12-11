@@ -19,7 +19,7 @@ export const Toon3D: React.FC<{ look: Look; expr?: Expr; pose?: Pose; at: [numbe
   const w = height * W / 990, h = height * H / 990;
   const yaw = Math.atan2(camera.position.x - at[0], camera.position.z - at[2]);
   return (
-    <group position={at}>
+    <group position={at} userData={{ noInk: true }}>
       <mesh rotation={[0, yaw, 0]} position={[0, h / 2 - height * 34 / 990, 0]}>
         <planeGeometry args={[w, h]} /><meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>

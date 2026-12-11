@@ -4,7 +4,8 @@ import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } fr
 import { continueRender, delayRender, staticFile } from "remotion";
 // local font file (the render browser cannot reach Google Fonts through the proxy)
 const fontFamily = "Montserrat";
-if (typeof document !== "undefined" && !document.fonts.check('900 20px "Montserrat"')) {
+if (typeof document !== "undefined" && !(window as unknown as { tqFont?: boolean }).tqFont) {
+  (window as unknown as { tqFont?: boolean }).tqFont = true;
   const h = delayRender("font");
   Promise.all([["Black", "900"], ["ExtraBold", "800"]].map(([n, w]) => new FontFace("Montserrat", `url(${staticFile(`fonts/Montserrat-${n}.ttf`)})`, { weight: w }).load().then((ff) => (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff))))
     .then(() => continueRender(h));
@@ -18,7 +19,7 @@ export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, 
   // captions: show the current line's words in a 3-word window, current word yellow
   const i = words.findIndex((w) => t >= w.s - 0.05 && t < (words[words.indexOf(w) + 1]?.s ?? w.e + 0.3));
   const cur = i >= 0 ? words[i] : null;
-  const group = cur ? words.filter((w, k) => w.line === cur.line && Math.floor(k / 3) === Math.floor(i / 3) && words.findIndex((x) => x.line === cur.line) <= k) : [];
+  const group = cur ? words.filter((w, k) => w.line === cur.line && Math.floor(k / 2) === Math.floor(i / 2) && words.findIndex((x) => x.line === cur.line) <= k) : [];
   const label = labels.find((l) => f >= l.at && f < l.until);
   return (
     <AbsoluteFill style={{ fontFamily }}>
@@ -30,15 +31,15 @@ export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, 
       )}
       {label && f >= hookUntil && (
         <div style={{ position: "absolute", top: 230, width: "100%", textAlign: "center", transform: `scale(${pop(f, label.at, fps)}) rotate(-2deg)` }}>
-          <div style={{ display: "inline-block", background: label.color, color: "#fff", fontWeight: 900, fontSize: 78, padding: "10px 46px", borderRadius: 999, border: "8px solid #101828", textShadow: stroke(4) }}>{label.title}</div>
-          {label.joke && <div style={{ marginTop: 18 }}><span style={{ display: "inline-block", background: "#151820", color: "#fff", fontWeight: 800, fontSize: 46, padding: "8px 30px", borderRadius: 999,
+          <div style={{ display: "inline-block", background: label.color, color: "#fff", fontWeight: 900, fontSize: 78, padding: "12px 40px", borderRadius: 10, border: "8px solid #101828", boxShadow: "0 10px 0 rgba(0,0,0,.35)", textShadow: stroke(4) }}>{label.title}</div>
+          {label.joke && <div style={{ marginTop: 18 }}><span style={{ display: "inline-block", background: "#151820", color: "#fff", fontWeight: 800, fontSize: 46, padding: "8px 26px", borderRadius: 8,
             opacity: interpolate(f - label.at, [6, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{label.joke}</span></div>}
         </div>
       )}
       {group.length > 0 && (
-        <div style={{ position: "absolute", top: 1240, width: "100%", textAlign: "center", padding: "0 60px" }}>
+        <div style={{ position: "absolute", top: 1160, width: "100%", textAlign: "center", padding: "0 60px" }}>
           {group.map((w, k) => { const on = w === cur, hi = highlight.some((h) => w.w.toUpperCase().includes(h));
-            return <span key={k} style={{ display: "inline-block", margin: "0 14px", fontWeight: 900, fontSize: on ? 104 : 92, color: on || hi ? "#ffd23a" : "#ffffff", textShadow: stroke(6),
+            return <span key={k} style={{ display: "inline-block", margin: "0 14px", fontWeight: 900, fontSize: on ? 96 : 90, color: on || hi ? "#ffd23a" : "#ffffff", textShadow: stroke(6),
               transform: on ? `scale(${1 + 0.12 * (1 - pop(f, Math.round(w.s * fps), fps))})` : undefined }}>{w.w.toUpperCase()}</span>; })}
         </div>
       )}
