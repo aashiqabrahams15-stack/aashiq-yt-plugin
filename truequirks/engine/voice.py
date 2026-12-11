@@ -4,13 +4,13 @@ import json, re, sys, numpy as np, soundfile as sf, librosa
 from kokoro import KPipeline
 SRC, OUT = sys.argv[1], sys.argv[2]
 L = [l.strip() for l in open(SRC).read().split('## Script')[1].strip().split('\n') if l.strip()]
-p = KPipeline(lang_code='a'); SR = 24000; GAP = 0.22; TARGET = 3.8
+p = KPipeline(lang_code='a'); VOICE = __import__("os").environ.get("TQ_VOICE", "am_fenrir"); SR = 24000; GAP = 0.22; TARGET = 3.8
 DISP = {}
 def run(sp):
     segs, words, t = [], [], 0.03
     for i, line in enumerate(L):
         aud, ws, off = [], [], 0.0
-        for r in p(line, voice="am_fenrir", speed=sp):
+        for r in p(line, voice=VOICE, speed=sp):
             a = np.asarray(r.audio, dtype=np.float32)
             for tk in r.tokens:
                 if tk.start_ts is None or not re.search(r"[A-Za-z0-9]", tk.text): continue

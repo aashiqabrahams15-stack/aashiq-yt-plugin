@@ -14,7 +14,8 @@ export type Word = { w: string; s: number; e: number; line: number };
 export type Label = { at: number; until: number; title: string; joke?: string; color: string };
 const stroke = (px: number) => `-${px}px -${px}px 0 #101828, ${px}px -${px}px 0 #101828, -${px}px ${px}px 0 #101828, ${px}px ${px}px 0 #101828, 0 ${px * 2}px ${px * 2}px rgba(0,0,0,.45)`;
 const pop = (f: number, at: number, fps: number) => spring({ frame: f - at, fps, config: { damping: 11, stiffness: 180, mass: 0.6 } });
-export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string, string?]; hookUntil: number; highlight?: string[] }> = ({ words, labels, hook, hookUntil, highlight = [] }) => {
+export type Cta = { at: number; until: number; text: string };
+export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string, string?]; hookUntil: number; highlight?: string[]; cta?: Cta }> = ({ words, labels, hook, hookUntil, highlight = [], cta }) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps;
   // captions: show the current line's words in a 3-word window, current word yellow
   const i = words.findIndex((w) => t >= w.s - 0.05 && t < (words[words.indexOf(w) + 1]?.s ?? w.e + 0.3));
@@ -42,6 +43,11 @@ export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, 
           {group.map((w, k) => { const on = w === cur, hi = highlight.some((h) => w.w.toUpperCase().includes(h));
             return <span key={k} style={{ display: "inline-block", margin: "0 14px", fontWeight: 900, fontSize: on ? 96 : 90, color: on || hi ? "#ffd23a" : "#ffffff", textShadow: stroke(6),
               transform: on ? `scale(${1 + 0.12 * (1 - pop(f, Math.round(w.s * fps), fps))})` : undefined }}>{w.w.toUpperCase()}</span>; })}
+        </div>
+      )}
+      {cta && f >= cta.at && f < cta.until && (
+        <div style={{ position: "absolute", top: 1430, width: "100%", textAlign: "center", transform: `scale(${pop(f, cta.at, fps)})` }}>
+          <span style={{ display: "inline-block", background: "#ffffff", color: "#101828", fontWeight: 900, fontSize: 50, padding: "14px 34px", borderRadius: 26, border: "7px solid #101828", boxShadow: "0 8px 0 rgba(0,0,0,.35)" }}>{cta.text}</span>
         </div>
       )}
     </AbsoluteFill>
