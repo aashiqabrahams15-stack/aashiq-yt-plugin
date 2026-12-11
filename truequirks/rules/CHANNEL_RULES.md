@@ -53,3 +53,15 @@ Before building: check the topic already has 100k+ view Shorts (YouTube search >
 - The ending loops back into the opening line/shot.
 - Hidden gold TQ coin in every video. Share line only in the caption and pinned comment.
 - Caption line: "Gaming myth #N - follow for #N+1". Post one a day at 15:00 SAST; publish only after the user says "approve".
+
+## Script lessons from reference reels (11 Dec 2026) - apply in EVERY video
+Sources: Seo Brothers "how to keep retention" (open/close loops), Kallaway "Triple Hook Method" (57k likes),
+lacedmedia "Never place your CTAs at the end" (56k views).
+1. TRIPLE HOOK in the first 2 lines:
+   a. CONTEXT at once: the game/character named in the first words, shown on screen AND in the WHAT IF text (all three).
+   b. LEAN: a number, shock or proof that makes them lean in ("over a billion dollars").
+   c. SNAPBACK: line 2 pulls the other way ("And the crazy part? EA chose to lose it.").
+2. OPEN/CLOSE LOOPS: every line answers the last question AND opens a new one ("wait, what?"). Check each line:
+   does it close something and open something? If a line does neither, cut it.
+3. CTA at about 60% of the video, never only at the end: an on-screen comment prompt (e.g. "COMMENT: FIFA OR FC?")
+   right after the biggest payoff, while the voice keeps going. Keep the loop ending + viewer question at the end too.
