@@ -41,3 +41,15 @@ Before building: check the topic already has 100k+ view Shorts (YouTube search >
 - Props, cars, roads, buildings, ground: REALISTIC, not cartoonish (real PBR textures, real lighting/shadows, proper models).
 - Characters stay our flat cartoon stickmen (channel identity) unless the user says otherwise.
 - Quality must be consistent video to video: same engine, same checks, every time.
+
+## Production spec (every video)
+- MP4 1080x1920, 30 fps, H.264 + AAC, 20-30 s (Mario 29 s, Creeper 31.7 s).
+- Hook: "WHAT IF" text on screen at about 0.1 s (frame 3), hook line 12 words max, famous character visible in frame 1.
+- About 20 shots per video (a new shot every 1-1.5 s), constant camera motion: glides, push-ins, impact shakes. No still holds.
+- Captions: big, 2 words at a time, white with dark outline, current word yellow, about mid-screen.
+- Labels: boxed sign with thick dark border, slight tilt, plus a joke line.
+- Voice: free Kokoro am_fenrir, about 3.8 words per second. Never clone real voices.
+- Original music + sound effects, mixed to -14 LUFS.
+- The ending loops back into the opening line/shot.
+- Hidden gold TQ coin in every video. Share line only in the caption and pinned comment.
+- Caption line: "Gaming myth #N - follow for #N+1". Post one a day at 15:00 SAST; publish only after the user says "approve".
