@@ -1,0 +1,4 @@
+app/public/ph/
+app/node_modules/
+.venv/
+out/

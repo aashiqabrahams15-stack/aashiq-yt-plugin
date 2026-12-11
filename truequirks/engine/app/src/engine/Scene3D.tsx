@@ -1,0 +1,35 @@
+// The 3D stage: realistic renderer settings (ACES tone mapping, soft sun shadows, HDRI sky + reflections) and the shot camera.
+import React, { useLayoutEffect } from "react";
+import { ThreeCanvas } from "@remotion/three";
+import { useThree } from "@react-three/fiber";
+import * as THREE from "three";
+import { useCurrentFrame, useVideoConfig } from "remotion";
+import { Cam, shake } from "./cam";
+
+const Rig: React.FC<{ cam: Cam; hits: number[]; env?: THREE.Texture; bg?: THREE.Texture | string; exposure: number }> = ({ cam, hits, env, bg, exposure }) => {
+  const { camera, gl, scene } = useThree();
+  const f = useCurrentFrame();
+  useLayoutEffect(() => {
+    gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = exposure; gl.outputColorSpace = THREE.SRGBColorSpace;
+    gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    scene.environment = env ?? null; scene.background = typeof bg === "string" ? new THREE.Color(bg) : bg ?? env ?? null;
+    if (env) scene.backgroundIntensity = 1;
+  }, [gl, scene, env, bg, exposure]);
+  const c = camera as THREE.PerspectiveCamera, [sx, sy] = shake(f, hits);
+  c.fov = cam.fov ?? 45; c.near = 0.05; c.far = 2000; c.position.set(cam.pos[0] + sx, cam.pos[1] + sy, cam.pos[2]);
+  c.up.set(Math.sin(cam.roll ?? 0), Math.cos(cam.roll ?? 0), 0); c.lookAt(...cam.look); c.updateProjectionMatrix();
+  return null;
+};
+export const Scene3D: React.FC<{ cam: Cam; hits?: number[]; env?: THREE.Texture; bg?: THREE.Texture | string; exposure?: number; sun?: [number, number, number]; children: React.ReactNode }> =
+  ({ cam, hits = [], env, bg, exposure = 1, sun = [40, 60, 25], children }) => {
+  const { width, height } = useVideoConfig();
+  return (
+    <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true }} shadows>
+      <Rig cam={cam} hits={hits} env={env} bg={bg} exposure={exposure} />
+      <directionalLight position={sun} intensity={2.6} color="#fff4e2" castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-0.0004} shadow-normalBias={0.03}
+        shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={60} shadow-camera-bottom={-60} shadow-camera-far={300} />
+      <hemisphereLight args={["#cfe3ff", "#5a6a3a", 0.35]} />
+      {children}
+    </ThreeCanvas>
+  );
+};

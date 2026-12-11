@@ -1,0 +1,47 @@
+// 2D layer over the 3D picture: the WHAT IF hook, stickman-style label pills with a joke line, word-by-word captions.
+import React from "react";
+import { AbsoluteFill, interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import { continueRender, delayRender, staticFile } from "remotion";
+// local font file (the render browser cannot reach Google Fonts through the proxy)
+const fontFamily = "Montserrat";
+if (typeof document !== "undefined" && !document.fonts.check('900 20px "Montserrat"')) {
+  const h = delayRender("font");
+  Promise.all([["Black", "900"], ["ExtraBold", "800"]].map(([n, w]) => new FontFace("Montserrat", `url(${staticFile(`fonts/Montserrat-${n}.ttf`)})`, { weight: w }).load().then((ff) => (document.fonts as unknown as { add: (f: FontFace) => void }).add(ff))))
+    .then(() => continueRender(h));
+}
+export type Word = { w: string; s: number; e: number; line: number };
+export type Label = { at: number; until: number; title: string; joke?: string; color: string };
+const stroke = (px: number) => `-${px}px -${px}px 0 #101828, ${px}px -${px}px 0 #101828, -${px}px ${px}px 0 #101828, ${px}px ${px}px 0 #101828, 0 ${px * 2}px ${px * 2}px rgba(0,0,0,.45)`;
+const pop = (f: number, at: number, fps: number) => spring({ frame: f - at, fps, config: { damping: 11, stiffness: 180, mass: 0.6 } });
+export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string]; hookUntil: number; highlight?: string[] }> = ({ words, labels, hook, hookUntil, highlight = [] }) => {
+  const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps;
+  // captions: show the current line's words in a 3-word window, current word yellow
+  const i = words.findIndex((w) => t >= w.s - 0.05 && t < (words[words.indexOf(w) + 1]?.s ?? w.e + 0.3));
+  const cur = i >= 0 ? words[i] : null;
+  const group = cur ? words.filter((w, k) => w.line === cur.line && Math.floor(k / 3) === Math.floor(i / 3) && words.findIndex((x) => x.line === cur.line) <= k) : [];
+  const label = labels.find((l) => f >= l.at && f < l.until);
+  return (
+    <AbsoluteFill style={{ fontFamily }}>
+      {f < hookUntil && (
+        <div style={{ position: "absolute", top: 250, width: "100%", textAlign: "center", transform: `scale(${pop(f, 1, fps)})` }}>
+          <div style={{ display: "inline-block", background: "#ffd23a", color: "#101828", fontWeight: 900, fontSize: 92, padding: "6px 34px", borderRadius: 18, transform: "rotate(-3deg)", border: "8px solid #101828" }}>{hook[0]}</div>
+          <div style={{ color: "#fff", fontWeight: 900, fontSize: 74, lineHeight: 1.08, marginTop: 26, padding: "0 70px", textShadow: stroke(5) }}>{hook[1]}</div>
+        </div>
+      )}
+      {label && f >= hookUntil && (
+        <div style={{ position: "absolute", top: 230, width: "100%", textAlign: "center", transform: `scale(${pop(f, label.at, fps)}) rotate(-2deg)` }}>
+          <div style={{ display: "inline-block", background: label.color, color: "#fff", fontWeight: 900, fontSize: 78, padding: "10px 46px", borderRadius: 999, border: "8px solid #101828", textShadow: stroke(4) }}>{label.title}</div>
+          {label.joke && <div style={{ marginTop: 18 }}><span style={{ display: "inline-block", background: "#151820", color: "#fff", fontWeight: 800, fontSize: 46, padding: "8px 30px", borderRadius: 999,
+            opacity: interpolate(f - label.at, [6, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>{label.joke}</span></div>}
+        </div>
+      )}
+      {group.length > 0 && (
+        <div style={{ position: "absolute", top: 1240, width: "100%", textAlign: "center", padding: "0 60px" }}>
+          {group.map((w, k) => { const on = w === cur, hi = highlight.some((h) => w.w.toUpperCase().includes(h));
+            return <span key={k} style={{ display: "inline-block", margin: "0 14px", fontWeight: 900, fontSize: on ? 104 : 92, color: on || hi ? "#ffd23a" : "#ffffff", textShadow: stroke(6),
+              transform: on ? `scale(${1 + 0.12 * (1 - pop(f, Math.round(w.s * fps), fps))})` : undefined }}>{w.w.toUpperCase()}</span>; })}
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
