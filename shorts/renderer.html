@@ -236,6 +236,48 @@ function grainTexture() {   // film grain, cached; offset per frame so it shimme
   const im = c.createImageData(cv.width, cv.height); for (let i = 0; i < im.data.length; i += 4) { const v = r() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; }
   c.putImageData(im, 0, 0); return cache.grain = cv;
 }
+function eiffel() {   // 520x1260 wrought-iron tower: four legs, arches, three platforms, cross-braced lattice
+  if (cache.eiffel) return cache.eiffel; const cv = document.createElement('canvas'); cv.width = 520; cv.height = 1260; const c = cv.getContext('2d'), cx = 260, base = 1260;
+  const halfW = y => { const k = (base - y) / 1180; return 250 * Math.pow(1 - Math.min(k, 1), 2.4) + 7; };   // the famous curve
+  const iron = '#5b4a3e', lite = '#8a7462';
+  const leg = (side, y0, y1) => { c.strokeStyle = iron; c.lineWidth = 3; for (let y = y0; y > y1; y -= 22) { const a = halfW(y), b = halfW(y - 22), w1 = a * 0.32, w2 = b * 0.32;
+      const xo = side * (a - w1), xo2 = side * (b - w2); c.beginPath(); c.moveTo(cx + xo - w1, y); c.lineTo(cx + xo2 + w2, y - 22); c.moveTo(cx + xo + w1, y); c.lineTo(cx + xo2 - w2, y - 22); c.stroke();
+      c.lineWidth = 6; c.beginPath(); c.moveTo(cx + side * a, y); c.lineTo(cx + side * b, y - 22); c.moveTo(cx + side * (a - 2 * w1), y); c.lineTo(cx + side * (b - 2 * w2), y - 22); c.stroke(); c.lineWidth = 3; } };
+  leg(-1, base, 820); leg(1, base, 820);
+  c.strokeStyle = iron; c.lineWidth = 7; c.beginPath(); c.moveTo(cx - halfW(1040) * 0.6, 1060); c.quadraticCurveTo(cx, 900, cx + halfW(1040) * 0.6, 1060); c.stroke();   // base arch
+  const plat = (y, w, h) => { c.fillStyle = iron; c.fillRect(cx - w, y - h, w * 2, h); c.fillStyle = lite; c.fillRect(cx - w, y - h, w * 2, 3); c.strokeStyle = iron; c.lineWidth = 2; for (let x = -w; x < w; x += 9) { c.beginPath(); c.moveTo(cx + x, y - h - 10); c.lineTo(cx + x, y - h); c.stroke(); } };
+  plat(830, halfW(830) + 14, 26);
+  for (let y = 804; y > 520; y -= 18) { const a = halfW(y), b = halfW(y - 18); c.lineWidth = 5; c.beginPath(); c.moveTo(cx - a, y); c.lineTo(cx - b, y - 18); c.moveTo(cx + a, y); c.lineTo(cx + b, y - 18); c.stroke();
+    c.lineWidth = 2; c.beginPath(); c.moveTo(cx - a, y); c.lineTo(cx + b, y - 18); c.moveTo(cx + a, y); c.lineTo(cx - b, y - 18); c.stroke(); }
+  plat(530, halfW(530) + 10, 18);
+  for (let y = 512; y > 150; y -= 16) { const a = halfW(y), b = halfW(y - 16); c.lineWidth = 4; c.beginPath(); c.moveTo(cx - a, y); c.lineTo(cx - b, y - 16); c.moveTo(cx + a, y); c.lineTo(cx + b, y - 16); c.stroke();
+    c.lineWidth = 1.5; c.beginPath(); c.moveTo(cx - a, y); c.lineTo(cx + b, y - 16); c.moveTo(cx + a, y); c.lineTo(cx - b, y - 16); c.stroke(); }
+  plat(150, 20, 14); c.fillStyle = iron; c.fillRect(cx - 6, 60, 12, 80); c.fillRect(cx - 2, 20, 4, 40);
+  const sh = c.createLinearGradient(cx - 260, 0, cx + 260, 0); sh.addColorStop(0, 'rgba(255,220,180,.25)'); sh.addColorStop(0.5, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(0,0,0,.3)');
+  c.globalCompositeOperation = 'source-atop'; c.fillStyle = sh; c.fillRect(0, 0, 520, 1260);   // sunlit left, shade right
+  return cache.eiffel = cv;
+}
+function drawHaussmann(x, y0, w, hz, r, near) {   // cream limestone, grey zinc mansard + dormers, iron balconies, shutters, shopfront
+  const stone = ['#efe3cc', '#e6d6b8', '#eadcc2', '#e0cfae'][Math.floor(r() * 4)], floorH = near ? 150 : 120, roofH = near ? 110 : 85;
+  for (let k = 0; k < 3; k++) rr(x + 30 + k * (w / 3), y0 - roofH - 60, 26, 60, 3, '#b07a5a');   // chimneys
+  ctx.fillStyle = '#6e7783'; ctx.beginPath(); ctx.moveTo(x - 6, y0); ctx.lineTo(x + 24, y0 - roofH); ctx.lineTo(x + w - 24, y0 - roofH); ctx.lineTo(x + w + 6, y0); ctx.fill();   // mansard
+  for (let dx = x + 40; dx < x + w - 60; dx += 90) { ctx.fillStyle = '#e9e2d6'; ctx.fillRect(dx, y0 - roofH + 22, 46, 60); ctx.fillStyle = '#34465c'; ctx.fillRect(dx + 8, y0 - roofH + 32, 30, 44); }
+  ctx.fillStyle = stone; ctx.fillRect(x, y0, w, hz - y0);
+  ctx.fillStyle = 'rgba(0,0,0,.07)'; for (let yy = y0 + floorH; yy < hz; yy += floorH) ctx.fillRect(x, yy - 6, w, 6);   // floor cornices
+  ctx.fillStyle = 'rgba(120,100,70,.12)'; for (let yy = y0; yy < hz; yy += 22) ctx.fillRect(x, yy, w, 1.5);   // stone courses
+  const shop = hz - floorH * 1.1;
+  for (let yy = y0 + 26; yy + floorH * 0.7 < shop; yy += floorH) for (let wx = x + 28; wx + 52 < x + w - 10; wx += 96) {
+    ctx.fillStyle = '#2c3a4e'; ctx.fillRect(wx, yy, 52, floorH * 0.62); ctx.fillStyle = 'rgba(180,210,240,.35)'; ctx.fillRect(wx + 4, yy + 4, 20, floorH * 0.62 - 8);   // tall window + reflection
+    ctx.fillStyle = '#4f6b5a'; ctx.fillRect(wx - 14, yy, 12, floorH * 0.62); ctx.fillRect(wx + 54, yy, 12, floorH * 0.62);   // shutters
+    ctx.fillStyle = 'rgba(0,0,0,.15)'; ctx.fillRect(wx - 4, yy - 10, 60, 10);   // lintel
+    ctx.strokeStyle = '#1f2228'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(wx - 8, yy + floorH * 0.62); ctx.lineTo(wx + 60, yy + floorH * 0.62); ctx.moveTo(wx - 8, yy + floorH * 0.45); ctx.lineTo(wx + 60, yy + floorH * 0.45); ctx.stroke();
+    for (let bx = wx - 6; bx < wx + 60; bx += 8) { ctx.beginPath(); ctx.moveTo(bx, yy + floorH * 0.45); ctx.lineTo(bx, yy + floorH * 0.62); ctx.stroke(); } }   // iron balcony
+  ctx.fillStyle = '#3a2e28'; ctx.fillRect(x, shop, w, hz - shop); const aw = ['#b3262d', '#1f4e7a', '#2f6b3a'][Math.floor(r() * 3)];
+  for (let ax = x + 20; ax < x + w - 80; ax += 140) { ctx.fillStyle = '#d8c79a'; ctx.fillRect(ax, shop + 50, 110, hz - shop - 50); ctx.fillStyle = 'rgba(40,60,80,.55)'; ctx.fillRect(ax + 8, shop + 58, 94, hz - shop - 66);
+    for (let s2 = 0; s2 < 110; s2 += 22) { ctx.fillStyle = s2 % 44 ? '#f4efe6' : aw; ctx.beginPath(); ctx.moveTo(ax + s2, shop + 10); ctx.lineTo(ax + s2 + 22, shop + 10); ctx.lineTo(ax + s2 + 28, shop + 48); ctx.lineTo(ax + s2 - 6, shop + 48); ctx.fill(); } }   // striped awning
+  const sg = ctx.createLinearGradient(x, 0, x + w, 0); sg.addColorStop(0, near && x > W / 2 ? 'rgba(0,0,0,.25)' : 'rgba(255,230,190,.12)'); sg.addColorStop(1, near && x > W / 2 ? 'rgba(0,0,0,.05)' : 'rgba(0,0,0,.2)');
+  ctx.fillStyle = sg; ctx.fillRect(x, y0 - roofH, w, hz - y0 + roofH);   // sunlight from the left
+}
 function grassTexture(w, h) {   // mown grass: fine blade noise, cached once
   const key = 'grass' + w + h; if (cache[key]) return cache[key];
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const c = cv.getContext('2d'), r = rng(5);
@@ -319,19 +361,17 @@ const BG = {
     setFont(64); ctx.fillStyle = pulse ? '#ff3d5a' : '#ff8a9a'; ctx.fillText(`♥ ${bpm}`, 0, 120); ctx.restore();
     if (sc.bed) { rr(-40, H * 0.74, W * 0.55, 110, 20, '#ffffff'); rr(-40, H * 0.74 - 40, 200, 60, 26, '#dfe7f2'); rr(W * 0.47, H * 0.68, 30, 220, 8, '#8a93a6'); }
   },
-  street(sc, t) {   // Paris side street: sky, Eiffel Tower far away, flats, pavement
-    const g = ctx.createLinearGradient(0, 0, 0, H * 0.6); g.addColorStop(0, sc.sky || '#7fb6e6'); g.addColorStop(1, '#f3d9b8'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H * 0.66);
-    ctx.save(); ctx.translate(W * 0.5, H * 0.56); ctx.fillStyle = 'rgba(70,80,100,.55)'; ctx.beginPath(); ctx.moveTo(-120, 0); ctx.quadraticCurveTo(-30, -250, -8, -560); ctx.lineTo(8, -560); ctx.quadraticCurveTo(30, -250, 120, 0); ctx.lineTo(70, 0); ctx.quadraticCurveTo(0, -110, -70, 0); ctx.fill();
-    ctx.fillRect(-60, -200, 120, 14); ctx.fillRect(-35, -380, 70, 10); ctx.restore();
+  street(sc, t) {   // Paris street: hazy sky, wrought-iron Eiffel Tower, Haussmann blocks, cobbled pavement
+    const hz = H * 0.66, g = ctx.createLinearGradient(0, 0, 0, hz); g.addColorStop(0, sc.sky || '#6fa8dc'); g.addColorStop(0.7, '#cfe0ee'); g.addColorStop(1, '#f2dcc0');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, hz);
     const r = rng(31 + (sc.seed || 0));
-    [[-40, 330, 0.36], [W - 300, 340, 0.33], [250, 260, 0.46], [W * 0.62, 250, 0.44]].forEach(([x, w, top]) => {   // flats both sides
-      const y0 = H * top, col = ['#e8dcc4', '#d9c7a6', '#cfc1a8', '#e2d2b4'][Math.floor(r() * 4)];
-      ctx.fillStyle = col; ctx.fillRect(x, y0, w, H * 0.66 - y0); ctx.fillStyle = '#5a6a80'; ctx.fillRect(x - 10, y0 - 40, w + 20, 44);
-      for (let wy = y0 + 50; wy < H * 0.6; wy += 120) for (let wx = x + 30; wx < x + w - 50; wx += 90) { ctx.fillStyle = '#3c4e66'; ctx.fillRect(wx, wy, 50, 74); ctx.fillStyle = '#2b2f3a'; ctx.fillRect(wx - 6, wy + 74, 62, 8); }
-      const sg = ctx.createLinearGradient(x, 0, x + w, 0); sg.addColorStop(0, 'rgba(0,0,0,.18)'); sg.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = sg; ctx.fillRect(x, y0, w, H * 0.66 - y0); });
-    ctx.fillStyle = '#9aa0a8'; ctx.fillRect(0, H * 0.66, W, H * 0.34); ctx.fillStyle = '#b8bdc4'; ctx.fillRect(0, H * 0.66, W, 30);   // pavement + kerb
-    ctx.strokeStyle = 'rgba(0,0,0,.12)'; ctx.lineWidth = 3; for (let x = -200; x < W + 200; x += 140) { ctx.beginPath(); ctx.moveTo(W / 2 + (x - W / 2) * 0.5, H * 0.66 + 30); ctx.lineTo(x, H); ctx.stroke(); }
-    const pg = ctx.createLinearGradient(0, H * 0.66, 0, H); pg.addColorStop(0, 'rgba(255,240,220,.25)'); pg.addColorStop(1, 'rgba(0,0,0,.25)'); ctx.fillStyle = pg; ctx.fillRect(0, H * 0.66, W, H * 0.34);
+    for (let i = 0; i < 5; i++) { const cx = r() * W, cy = 120 + r() * 380; ctx.fillStyle = 'rgba(255,255,255,.55)'; [0, 60, 120].forEach((o, k) => { ctx.beginPath(); ctx.ellipse(cx + o, cy - (k === 1 ? 25 : 0), 90, 40, 0, 0, 7); ctx.fill(); }); }
+    ctx.drawImage(eiffel(), W * 0.5 - 260, hz - 1260);   // cached lattice tower, softened by distance haze
+    ctx.fillStyle = 'rgba(220,230,240,.28)'; ctx.fillRect(0, hz - 1260, W, 1260);
+    [[-60, 380, 0.3], [W - 320, 380, 0.32], [270, 250, 0.43], [W * 0.6, 230, 0.42]].forEach(([x, w, top], i) => drawHaussmann(x, H * top, w, hz, rng(50 + i + (sc.seed || 0) * 7), i < 2));
+    ctx.fillStyle = '#8f8a84'; ctx.fillRect(0, hz, W, H - hz); ctx.fillStyle = '#c9c4bc'; ctx.fillRect(0, hz, W, 26); ctx.fillStyle = '#6f6a64'; ctx.fillRect(0, hz + 26, W, 6);
+    const cr = rng(8); for (let y = hz + 40, rh = 16; y < H; y += rh, rh *= 1.09) for (let x = (y % 2) * rh; x < W; x += rh * 1.6) { ctx.fillStyle = `rgba(${cr() < 0.5 ? '255,255,255' : '0,0,0'},${0.04 + cr() * 0.07})`; ctx.beginPath(); ctx.roundRect(x, y, rh * 1.45, rh * 0.85, rh * 0.3); ctx.fill(); }   // cobbles
+    const pg = ctx.createLinearGradient(0, hz, 0, H); pg.addColorStop(0, 'rgba(255,235,210,.3)'); pg.addColorStop(1, 'rgba(0,0,0,.3)'); ctx.fillStyle = pg; ctx.fillRect(0, hz, W, H - hz);
   },
   tunnel(sc, t) {   // players' tunnel: walls converge on the bright pitch, famous sign overhead
     const vx = W / 2, vy = H * 0.5, ow = 300, oh = 380;
