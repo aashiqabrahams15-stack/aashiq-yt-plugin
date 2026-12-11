@@ -11,7 +11,9 @@ const Rig: React.FC<{ cam: Cam; hits: number[]; env?: THREE.Texture; bg?: THREE.
   const f = useCurrentFrame();
   useLayoutEffect(() => {
     gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = exposure; gl.outputColorSpace = THREE.SRGBColorSpace;
-    gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap;
+    gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
+    // characters and cards cast no shadows, so the shadow map never changes: draw it once, not every frame
+    gl.shadowMap.autoUpdate = false; gl.shadowMap.needsUpdate = true;
     scene.environment = env ?? null; scene.background = typeof bg === "string" ? new THREE.Color(bg) : bg ?? env ?? null;
     if (env) scene.backgroundIntensity = 1;
   }, [gl, scene, env, bg, exposure]);
@@ -24,9 +26,9 @@ export const Scene3D: React.FC<{ cam: Cam; hits?: number[]; env?: THREE.Texture;
   ({ cam, hits = [], env, bg, exposure = 1, sun = [40, 60, 25], children }) => {
   const { width, height } = useVideoConfig();
   return (
-    <ThreeCanvas width={width} height={height} gl={{ antialias: true, preserveDrawingBuffer: true }} shadows>
+    <ThreeCanvas width={width} height={height} dpr={0.67} gl={{ antialias: true, preserveDrawingBuffer: true }} shadows>
       <Rig cam={cam} hits={hits} env={env} bg={bg} exposure={exposure} />
-      <directionalLight position={sun} intensity={2.6} color="#fff4e2" castShadow shadow-mapSize={[4096, 4096]} shadow-bias={-0.0004} shadow-normalBias={0.03}
+      <directionalLight position={sun} intensity={2.6} color="#fff4e2" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}
         shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={60} shadow-camera-bottom={-60} shadow-camera-far={300} />
       <hemisphereLight args={["#cfe3ff", "#5a6a3a", 0.35]} />
       {children}
