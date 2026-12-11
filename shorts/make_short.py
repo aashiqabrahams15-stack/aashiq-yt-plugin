@@ -127,6 +127,7 @@ def sfx_events(tl):
     for i, s in enumerate(tl["scenes"]):
         st = s["start"]
         if i and i % 2 == 0: ev.append((st, "whoosh", 0.5))  # every other scene change only; more gets annoying
+        for n, o, v in s.get("sounds", []): ev.append((st + o, n, v))  # story-placed sounds, e.g. ["heartbeat", 0, 0.9]
         if s.get("stamp"): ev.append((s.get("stamp_at", st + 0.4), "stamp", 0.9))
         if s.get("big"): ev.append((s.get("big_at", st), "boom", 0.55))
         if s.get("bubble"): ev.append((s.get("bubble_at", st + 0.3), "pop", 0.9))
@@ -153,7 +154,7 @@ def mix_sfx(tl, voice, sfx_dir, work):
     ins, fx = ["-i", voice], []
     for k, (t, n, v) in enumerate(ev):
         ins += ["-i", files[n]]
-        trim = {"shutter": "atrim=0:0.6,", "crowd": "atrim=0:4,afade=t=out:st=2.5:d=1.5,", "crowd_bed": "atrim=8:20,afade=t=in:d=0.5,afade=t=out:st=10:d=2,"}.get(n, "")
+        trim = {"shutter": "atrim=0:0.6,", "crowd": "atrim=0:4,afade=t=out:st=2.5:d=1.5,", "crowd_bed": "atrim=8:20,afade=t=in:d=0.5,afade=t=out:st=10:d=2,", "heartbeat": "atrim=0:3.5,afade=t=out:st=2.5:d=1,", "monitor": "atrim=0:3,afade=t=out:st=2:d=1,"}.get(n, "")
         fx.append(f"[{k+1}]{trim}volume={v},adelay={int(t*1000)}:all=1[e{k}]")
     def when(x):  # "s8" scene 8 start, "c9-4" 4s before scene 9's card, "end"
         if x == "end": return tl["total"]
@@ -163,10 +164,17 @@ def mix_sfx(tl, voice, sfx_dir, work):
         a, b, f = when(m["from"]), when(m["to"]), os.path.join(sfx_dir, "..", "music", m["f"] + ".mp3")
         if not os.path.exists(f): continue
         ins += (["-stream_loop", "-1"] if m.get("loop") else []) + ["-i", f]
-        k = len(ev); ev.append(None)
-        fx.append(f"[{k+1}]atrim=0:{b - a:.2f},afade=t=in:d=0.3,afade=t=out:st={max(b - a - 0.6, 0):.2f}:d=0.6,volume={m.get('vol', 0.25)},adelay={int(a*1000)}:all=1[e{k}]")
-    fx.insert(0, "[0]apad=pad_dur=3,loudnorm=I=-14:TP=-1.5:LRA=11[v]")  # pad: loudnorm holds back its last ~3s, amix dropped it  # voice on top; sfx sit under it
-    fx.append("[v]" + "".join(f"[e{k}]" for k in range(len(ev))) + f"amix=inputs={len(ev)+1}:normalize=0:duration=longest,alimiter=limit=0.95[out]")
+        k = len(ev); ev.append(None); ss = float(m.get("ss", 0))  # ss: start inside the track (skip a quiet intro)
+        # tracks are mastered at very different levels: level each to -20 LUFS so "vol" means the same for every track
+        fx.append(f"[{k+1}]atrim={ss}:{ss + b - a:.2f},asetpts=PTS-STARTPTS,loudnorm=I=-20:TP=-2,afade=t=in:d=0.3,afade=t=out:st={max(b - a - 0.6, 0):.2f}:d=0.6,volume={m.get('vol', 1)},adelay={int(a*1000)}:all=1[m{k}]")
+    mus = [f"[m{k}]" for k, e in enumerate(ev) if e is None]
+    sfx = [f"[e{k}]" for k, e in enumerate(ev) if e is not None]
+    fx.insert(0, "[0]apad=pad_dur=3,loudnorm=I=-14:TP=-1.5:LRA=11,asplit=2[v][vk]")  # pad: loudnorm holds back its last ~3s, amix dropped it
+    if mus:  # music ducks under the voice and swells back between lines
+        fx.append("".join(mus) + f"amix=inputs={len(mus)}:normalize=0,aformat=channel_layouts=stereo[mall]")
+        fx.append("[mall][vk]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=250[mduck]"); sfx.append("[mduck]")
+    else: fx.append("[vk]anullsink")
+    fx.append("[v]" + "".join(sfx) + f"amix=inputs={len(sfx)+1}:normalize=0:duration=longest,alimiter=limit=0.95[out]")
     out = work + ".mix.m4a"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fx), "-map", "[out]", "-c:a", "aac", "-b:a", "192k", out], check=True)
     return out

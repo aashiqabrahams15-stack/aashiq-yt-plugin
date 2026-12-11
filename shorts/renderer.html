@@ -126,6 +126,7 @@ function drawPlayer(p, t, lt, sc) {
     ctx.lineTo(-72, -240); ctx.lineTo(72, -240); ctx.lineTo(72, -352); ctx.lineTo(92, -332); ctx.lineTo(128, -350); ctx.lineTo(100, -396); ctx.lineTo(58, -410); ctx.closePath(); };
   ctx.save(); shirt(); ctx.fillStyle = kit.base; ctx.fill(); ctx.clip();
   ctx.fillStyle = kit.stripe;
+  if (kit.pattern === 'hoops') for (let y = -410; y < -230; y += 44) ctx.fillRect(-140, y, 280, 22);
   if (kit.pattern === 'stripes') for (let x = -128 + 26; x < 128; x += 52) ctx.fillRect(x, -420, 26, 190);
   if (kit.pattern === 'center') { ctx.fillStyle = kit.edge || '#fff'; ctx.fillRect(-26, -420, 52, 190); ctx.fillStyle = kit.stripe; ctx.fillRect(-20, -420, 40, 190); }
   if (kit.sleeves) { ctx.fillStyle = kit.sleeves; ctx.fillRect(-140, -420, 66, 100); ctx.fillRect(74, -420, 66, 100); }
@@ -205,6 +206,7 @@ function drawHead(who, p, expr, t) {
   else if (expr === 'shock') { ctx.ellipse(0, my, 13, 19, 0, 0, Math.PI * 2); ctx.fillStyle = '#6e1b24'; ctx.fill(); ctx.stroke(); }
   else if (expr === 'sad' || expr === 'worried') { ctx.arc(0, my + 18, 20, Math.PI + 0.55, -0.55); ctx.stroke(); }
   else { ctx.moveTo(-16, my); ctx.quadraticCurveTo(0, my + 6, 16, my); ctx.stroke(); }
+  if (p.tears) { ctx.fillStyle = '#7cc8ff'; [-48, 48].forEach((x, i) => { const k = (t * 1.6 + i * 0.5) % 1; ctx.globalAlpha = 1 - k; ctx.beginPath(); ctx.ellipse(x, -505 + k * 90, 10, 15, 0, 0, Math.PI * 2); ctx.fill(); }); ctx.globalAlpha = 1; }
   if (p.sweat) { ctx.fillStyle = '#7cc8ff'; ctx.strokeStyle = INK; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(R - 20, hy - 95); ctx.quadraticCurveTo(R + 12, hy - 50, R - 20, hy - 45); ctx.quadraticCurveTo(R - 50, hy - 50, R - 20, hy - 95); ctx.fill(); ctx.stroke(); }
   if (expr === 'sad') { ctx.fillStyle = '#8fd3ff'; ctx.beginPath(); ctx.ellipse(58, ey + 35 + (t * 50 % 45), 7, 10, 0, 0, Math.PI * 2); ctx.fill(); }
 }
@@ -269,6 +271,19 @@ const BG = {
       setFont(110); ctx.fillStyle = sc.signColor || '#c8102e'; ctx.fillText(sc.sign, 0, -18); if (sc.signSub) { setFont(54); ctx.fillStyle = '#333'; ctx.fillText(sc.signSub, 0, 62); } ctx.restore(); }
     if (sc.table) { ctx.fillStyle = '#5a3418'; ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.beginPath(); ctx.roundRect(-40, H * 0.8, W + 80, 60, 10); ctx.fill(); ctx.stroke(); }
   },
+  hospital(sc, t) {
+    ctx.fillStyle = sc.color || '#9fd8d2'; ctx.fillRect(0, 0, W, H * 0.7); ctx.fillStyle = 'rgba(255,255,255,.25)'; for (let x = 0; x < W; x += 90) ctx.fillRect(x, 0, 45, H * 0.7);
+    ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, H * 0.7); ctx.clip(); rays(t, H * 0.3, 0.1); ctx.restore();
+    rr(60, 160, 300, 260, 12, '#cfefff'); line(210, 160, 210, 420, 8, INK); line(60, 290, 360, 290, 8, INK);   // window
+    ctx.fillStyle = '#e9eef5'; ctx.fillRect(0, H * 0.7, W, H * 0.3); ctx.fillStyle = 'rgba(0,0,0,.06)'; for (let x = 0; x < W; x += 120) ctx.fillRect(x, H * 0.7, 4, H * 0.3);
+    const mx = W * 0.72, my = H * 0.3, bpm = sc.bpm || 190, beat = 60 / bpm;   // monitor on a stand
+    line(mx, my + 160, mx, H * 0.7, 14, '#8a93a6'); ctx.save(); ctx.translate(mx, my); rr(-210, -150, 420, 300, 22, '#2b2f3a'); ctx.fillStyle = '#05140c'; ctx.fillRect(-185, -125, 370, 210);
+    ctx.save(); ctx.beginPath(); ctx.rect(-185, -125, 370, 210); ctx.clip(); ctx.strokeStyle = '#3dff7a'; ctx.lineWidth = 6; ctx.shadowColor = '#3dff7a'; ctx.shadowBlur = 14; ctx.beginPath();
+    for (let x = -185; x <= 185; x += 4) { const ph = ((x + 185) / 370 * 1.6 + t / beat * 0.5) % 1; const y = ph < 0.08 ? -ph * 900 : ph < 0.14 ? -72 + (ph - 0.08) * 2400 : ph < 0.18 ? 72 - (ph - 0.14) * 1800 : 0; ctx.lineTo(x, y); }
+    ctx.stroke(); ctx.restore(); const pulse = (t % beat) / beat < 0.3;
+    setFont(64); ctx.fillStyle = pulse ? '#ff3d5a' : '#ff8a9a'; ctx.fillText(`♥ ${bpm}`, 0, 120); ctx.restore();
+    if (sc.bed) { rr(-40, H * 0.74, W * 0.55, 110, 20, '#ffffff'); rr(-40, H * 0.74 - 40, 200, 60, 26, '#dfe7f2'); rr(W * 0.47, H * 0.68, 30, 220, 8, '#8a93a6'); }
+  },
   tunnel(sc, t) {   // players' tunnel: walls converge on the bright pitch, famous sign overhead
     const vx = W / 2, vy = H * 0.5, ow = 300, oh = 380;
     ctx.fillStyle = '#20232c'; ctx.fillRect(0, 0, W, H);
@@ -310,7 +325,8 @@ const BG = {
     ctx.drawImage(crowdTexture(sc.crowd || DEFAULT_CROWD, W, Math.ceil(H * 0.3)), 0, H * 0.48);
     for (let i = 0; i < 8; i++) { ctx.fillStyle = i % 2 ? '#2e8f2c' : '#379c35'; ctx.fillRect(0, H * 0.78 + i * 54, W, 54); }
     ctx.save(); ctx.translate(W / 2, H * 0.3); rr(-400, -210, 800, 420, 24, '#111'); ctx.fillStyle = '#05060c'; ctx.fillRect(-370, -180, 740, 360);
-    setFont(sc.screenSize || 250); ctx.fillStyle = Math.sin(t * 20) > -0.8 ? YEL : '#fff'; ctx.shadowColor = YEL; ctx.shadowBlur = 40; ctx.fillText(sc.screen || '', 0, 10); ctx.shadowBlur = 0;
+    const txt = sc.count ? String(Math.round(ease((t - sc.start) / ((sc.end - sc.start) * 0.8)) * sc.count)) + (sc.countSuffix || '') : sc.screen || '';
+    setFont(sc.screenSize || 250); ctx.fillStyle = Math.sin(t * 20) > -0.8 ? YEL : '#fff'; ctx.shadowColor = YEL; ctx.shadowBlur = 40; ctx.fillText(txt, 0, 10); ctx.shadowBlur = 0;
     if (sc.screenSub) { setFont(56); ctx.fillStyle = '#fff'; ctx.fillText(sc.screenSub, 0, 150); } ctx.restore();
   },
   tactics(sc, t, lt) {   // chalk board replay of the move: dots, then an arrow drawing itself, ball riding it
@@ -375,6 +391,16 @@ const PROPS = {
     [-1, 1].forEach(d => { ctx.beginPath(); ctx.arc(d * 95, -95, 38, 0, Math.PI * 2); ctx.lineWidth = 14; ctx.strokeStyle = INK; ctx.stroke(); ctx.lineWidth = 7; ctx.strokeStyle = '#ffd21f'; ctx.stroke(); });
     rr(-22, 28, 44, 60, 4, '#e0b000'); rr(-75, 85, 150, 50, 8, '#7a4a26'); ctx.fillStyle = 'rgba(255,255,255,.6)'; ctx.beginPath(); ctx.ellipse(-40, -100, 14, 40, 0.2, 0, Math.PI * 2); ctx.fill(); },
   phone() { rr(-80, -150, 160, 300, 26, '#22252e'); rr(-64, -122, 128, 236, 10, '#29b6f6'); rr(-50, -100, 100, 70, 8, '#fff'); rr(-50, -18, 100, 70, 8, '#fff'); ell(36, 70, 20, 20, '#ff3d7f', 0); setFont(30); ctx.fillStyle = '#fff'; ctx.fillText('♥', 36, 71); },
+  heart(pr) { const b = 1 + 0.12 * Math.max(0, Math.sin(TL.now * (pr.rate || 20))); ctx.save(); ctx.scale(b, b);
+    ctx.fillStyle = '#e8243c'; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(0, 110); ctx.bezierCurveTo(-160, 0, -150, -130, -60, -130); ctx.bezierCurveTo(-20, -130, 0, -100, 0, -70);
+    ctx.bezierCurveTo(0, -100, 20, -130, 60, -130); ctx.bezierCurveTo(150, -130, 160, 0, 0, 110); ctx.fill(); ctx.stroke(); ctx.fillStyle = 'rgba(255,255,255,.55)'; ctx.beginPath(); ctx.ellipse(-70, -70, 22, 34, -0.5, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+    [-1, 1].forEach(d => [0, 1, 2].forEach(i => { const a = -0.6 + i * 0.6; line(d * Math.cos(a) * 190, Math.sin(a) * 150, d * Math.cos(a) * 240, Math.sin(a) * 190, 9, INK); }));
+    if (pr.zap) { const f = Math.random(); ctx.save(); ctx.globalCompositeOperation = 'lighter'; line(420, -420, 20, -20, 26, 'rgba(255,40,40,.5)'); line(420, -420, 20, -20, 10, '#fff'); for (let i = 0; i < 8; i++) { const a = i * 0.8 + f * 6; line(20, -20, 20 + Math.cos(a) * 70, -20 + Math.sin(a) * 70, 6, '#ffd21f'); } ctx.restore(); } },
+  suitcase() { rr(-170, -110, 340, 240, 26, '#b5651d'); rr(-60, -160, 120, 60, 18, '#7a4a26'); ctx.fillStyle = '#7a4a26'; ctx.fillRect(-170, -20, 340, 18); [-110, 110].forEach(x => rr(x - 14, -110, 28, 240, 6, '#e0b000'));
+    rr(-80, 30, 160, 60, 8, '#fff'); setFont(40); ctx.fillStyle = INK; ctx.fillText('LISBON', 0, 62); },
+  ballon() { rr(-70, 90, 140, 60, 8, '#7a4a26'); rr(-30, 50, 60, 50, 6, '#e0b000'); const g = ctx.createRadialGradient(-35, -45, 10, 0, 0, 110); g.addColorStop(0, '#fff6b0'); g.addColorStop(0.5, '#ffd21f'); g.addColorStop(1, '#b58a00');
+    ctx.fillStyle = g; ctx.strokeStyle = INK; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(0, -20, 100, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); ctx.strokeStyle = 'rgba(122,74,0,.6)'; ctx.lineWidth = 5;
+    for (let i = 0; i < 5; i++) { ctx.beginPath(); ctx.arc(0, -20, 100, i * 1.26, i * 1.26 + 0.7); ctx.stroke(); } },
   scarf(pr) { const c = pr.color || '#c8102e', wv = TL.now * 5; ctx.fillStyle = c; ctx.strokeStyle = INK; ctx.lineWidth = 7; ctx.beginPath();
     for (let x = -340; x <= 340; x += 20) ctx.lineTo(x, -50 + Math.sin(wv + x / 90) * 14); for (let x = 340; x >= -340; x -= 20) ctx.lineTo(x, 50 + Math.sin(wv + x / 90) * 14); ctx.closePath(); ctx.fill(); ctx.stroke();
     [-300, 300].forEach(x => { ctx.fillStyle = '#fff'; ctx.fillRect(x - 14, -40 + Math.sin(wv + x / 90) * 14, 28, 80); });
