@@ -217,8 +217,10 @@ def main(story_path, out_path, stills=None):
 
     tl = {"total": total, "kits": story["kits"], "roster": story["roster"], "scenes": scenes, "music": story.get("music", []), "sfx": story.get("sfx", True),
           "chunks": caption_chunks(words, total)}
-    if "subscribe" in story:  # [first scene, last scene] the like/subscribe button spans
-        a, b = story["subscribe"]; tl["subscribe"] = [scenes[a]["start"], scenes[b]["end"]]
+    # CTA goes ~55% in, after the story has earned it: nobody is left at the end (reference reels, Dec 2026)
+    mid = max(1, round(len(scenes) * 0.55))
+    a, b = story.get("subscribe", [mid, min(mid + 1, len(scenes) - 1)])
+    if story.get("subscribe", True) is not False: tl["subscribe"] = [scenes[a]["start"], scenes[b]["end"]]
     json.dump(tl, open(work + ".timeline.json", "w"), indent=1)
     audio_path = mix_sfx(tl, work + ".mp3", os.path.join(os.path.dirname(out_path) or ".", "sfx"), work)
     cmd = ["node", os.path.join(HERE, "render.js"), work + ".timeline.json", audio_path, out_path]

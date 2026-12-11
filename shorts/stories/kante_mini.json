@@ -1,0 +1,546 @@
+{
+ "voice_id": "edge:en-US-GuyNeural",
+ "speed": 1.4,
+ "stability": 0.3,
+ "style": 0.75,
+ "sfx": 0.35,
+ "say": {
+  "N'Golo": "En-golo",
+  "Kanté": "Kahntay"
+ },
+ "kits": {
+  "casual": {
+   "base": "#e8a33a",
+   "pattern": "none",
+   "num": "#fff",
+   "shorts": "#3a4a6a",
+   "socks": "#fff",
+   "crest": "#e8a33a",
+   "collar": "#fff"
+  },
+  "dad": {
+   "base": "#3f7d4f",
+   "pattern": "none",
+   "num": "#fff",
+   "shorts": "#2b2f3a",
+   "socks": "#111",
+   "crest": "#3f7d4f",
+   "collar": "#2b5a38"
+  },
+  "boulogne": {
+   "base": "#c8102e",
+   "pattern": "stripes",
+   "stripe": "#111",
+   "num": "#fff",
+   "shorts": "#111",
+   "socks": "#c8102e",
+   "crest": "#fff",
+   "collar": "#111"
+  },
+  "leicester": {
+   "base": "#003090",
+   "pattern": "none",
+   "num": "#fdbe11",
+   "shorts": "#ffffff",
+   "socks": "#003090",
+   "crest": "#fdbe11",
+   "collar": "#fdbe11"
+  },
+  "chelsea": {
+   "base": "#034694",
+   "pattern": "none",
+   "num": "#fff",
+   "shorts": "#034694",
+   "socks": "#ffffff",
+   "crest": "#dba111",
+   "collar": "#ffffff"
+  },
+  "france": {
+   "base": "#1d2b5c",
+   "pattern": "none",
+   "num": "#dba111",
+   "shorts": "#ffffff",
+   "socks": "#c8102e",
+   "crest": "#dba111",
+   "collar": "#c8102e"
+  },
+  "suit": {
+   "base": "#1f2a44",
+   "pattern": "none",
+   "num": "#fff",
+   "shorts": "#1f2a44",
+   "socks": "#111",
+   "crest": "#1f2a44",
+   "collar": "#ffffff"
+  }
+ },
+ "roster": {
+  "kid": {
+   "kit": "casual",
+   "num": "",
+   "skin": "#5a3a22",
+   "hair": "buzz",
+   "hairColor": "#140e0a"
+  },
+  "dad": {
+   "kit": "dad",
+   "num": "",
+   "skin": "#4a2e1a",
+   "hair": "short",
+   "hairColor": "#140e0a",
+   "beard": "stubble"
+  },
+  "kb": {
+   "kit": "boulogne",
+   "num": 15,
+   "skin": "#5a3a22",
+   "hair": "buzz",
+   "hairColor": "#140e0a"
+  },
+  "kl": {
+   "kit": "leicester",
+   "num": 15,
+   "skin": "#5a3a22",
+   "hair": "buzz",
+   "hairColor": "#140e0a"
+  },
+  "kc": {
+   "kit": "chelsea",
+   "num": 7,
+   "skin": "#5a3a22",
+   "hair": "buzz",
+   "hairColor": "#140e0a"
+  },
+  "kf": {
+   "kit": "france",
+   "num": 13,
+   "skin": "#5a3a22",
+   "hair": "buzz",
+   "hairColor": "#140e0a"
+  },
+  "lmate": {
+   "kit": "leicester",
+   "num": 9,
+   "skin": "#f1c7a1",
+   "hair": "short",
+   "hairColor": "#5a3a22"
+  },
+  "cmate": {
+   "kit": "chelsea",
+   "num": 10,
+   "skin": "#e8b48a",
+   "hair": "curlytop",
+   "hairColor": "#2a1c12"
+  },
+  "boss": {
+   "kit": "suit",
+   "num": "",
+   "skin": "#f2b8a0",
+   "hair": "short",
+   "hairColor": "#9a9a9a",
+   "glasses": true
+  },
+  "fanA": {
+   "kit": "france",
+   "num": "",
+   "skin": "#e8b48a",
+   "hair": "short",
+   "hairColor": "#2a1c12"
+  },
+  "fanB": {
+   "kit": "chelsea",
+   "num": "",
+   "skin": "#6e4428",
+   "hair": "buzz",
+   "hairColor": "#140e0a"
+  },
+  "fanC": {
+   "kit": "leicester",
+   "num": "",
+   "skin": "#f1c7a1",
+   "hair": "bald",
+   "hairColor": "#9a8a7a",
+   "glasses": true
+  }
+ },
+ "scenes": [
+  {
+   "text": "N'Golo Kanté won the World Cup... but as a kid, he picked up RUBBISH!",
+   "bg": "stadium",
+   "crowd": [
+    "#1d2b5c",
+    "#ffffff",
+    "#c8102e",
+    "#1d2b5c"
+   ],
+   "board": "FRANCE",
+   "boardColor": "#1d2b5c",
+   "seed": 0,
+   "cams": [
+    "p0",
+    "push"
+   ],
+   "confetti": true,
+   "players": [
+    {
+     "who": "kf",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "pose": "hold",
+     "expr": "happy",
+     "delay": -1
+    }
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 0.8,
+     "at": -1
+    },
+    {
+     "type": "bag",
+     "x": 0.2,
+     "y": 0.5,
+     "s": 0.9,
+     "on": "RUBBISH"
+    },
+    {
+     "type": "bag",
+     "x": 0.8,
+     "y": 0.52,
+     "s": 0.8,
+     "on": "RUBBISH"
+    }
+   ],
+   "stamp": "WAIT, WHAT?",
+   "stamp_on": "RUBBISH",
+   "stampY": 330,
+   "flash": true,
+   "flash_on": "RUBBISH",
+   "shake": true,
+   "mood": "hype"
+  },
+  {
+   "text": "On the streets of Paris, with his dad... just to make money.",
+   "bg": "street",
+   "seed": 1,
+   "cams": [
+    "wide",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "kid",
+     "x": 0.35,
+     "y": 0.95,
+     "s": 1.2,
+     "expr": "happy",
+     "delay": -1
+    },
+    {
+     "who": "dad",
+     "x": 0.72,
+     "y": 0.97,
+     "s": 1.45,
+     "pose": "point",
+     "expr": "proud",
+     "delay": -1
+    }
+   ],
+   "props": [
+    {
+     "type": "bag",
+     "x": 0.18,
+     "y": 0.82,
+     "s": 0.7,
+     "at": -1
+    },
+    {
+     "type": "bag",
+     "x": 0.55,
+     "y": 0.84,
+     "s": 0.6,
+     "on": "money"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "text": "At twenty-one, he's still stuck in France's THIRD division!",
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#111111",
+    "#ffffff",
+    "#9aa0b8"
+   ],
+   "board": "BOULOGNE",
+   "boardColor": "#c8102e",
+   "seed": 2,
+   "cams": [
+    "wide",
+    "push"
+   ],
+   "players": [
+    {
+     "who": "kb",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.45,
+     "pose": "run",
+     "expr": "worried",
+     "delay": -1
+    }
+   ],
+   "stamp": "3RD DIVISION",
+   "stamp_on": "THIRD",
+   "stampY": 330,
+   "mood": "hype"
+  },
+  {
+   "text": "Then Leicester take a chance on him...",
+   "bg": "room",
+   "sign": "LEICESTER CITY",
+   "signColor": "#003090",
+   "signSub": "NEW SIGNING",
+   "seed": 3,
+   "cams": [
+    "wide"
+   ],
+   "extras": 0,
+   "players": [
+    {
+     "who": "boss",
+     "x": 0.3,
+     "y": 0.95,
+     "s": 1.35,
+     "pose": "clap",
+     "expr": "happy"
+    },
+    {
+     "who": "kl",
+     "x": 0.72,
+     "y": 0.95,
+     "s": 1.4,
+     "expr": "happy"
+    }
+   ],
+   "mood": "hype"
+  },
+  {
+   "text": "And Leicester win the league... at five thousand to one!",
+   "bg": "stadium",
+   "crowd": [
+    "#003090",
+    "#ffffff",
+    "#fdbe11",
+    "#003090"
+   ],
+   "board": "CHAMPIONS",
+   "boardColor": "#003090",
+   "seed": 4,
+   "cams": [
+    "p0",
+    "wide"
+   ],
+   "confetti": true,
+   "players": [
+    {
+     "who": "kl",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.45,
+     "pose": "celebrate",
+     "expr": "happy"
+    },
+    {
+     "who": "lmate",
+     "x": 0.15,
+     "y": 0.93,
+     "s": 1.15,
+     "pose": "clap",
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "x": 0.82,
+     "y": 0.55,
+     "s": 0.7,
+     "on": "league"
+    }
+   ],
+   "stamp": "5000-1",
+   "stamp_on": "thousand",
+   "stampY": 330,
+   "flash": true,
+   "flash_on": "league",
+   "sounds": [
+    [
+     "crowd",
+     0,
+     1.0
+    ]
+   ],
+   "mood": "hype"
+  },
+  {
+   "text": "Next season? He joins Chelsea... and wins it AGAIN!",
+   "bg": "stadium",
+   "crowd": [
+    "#034694",
+    "#ffffff",
+    "#034694",
+    "#dba111"
+   ],
+   "board": "CHELSEA FC",
+   "boardColor": "#034694",
+   "seed": 5,
+   "cams": [
+    "wide",
+    "push"
+   ],
+   "confetti": true,
+   "players": [
+    {
+     "who": "kc",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.45,
+     "pose": "wide",
+     "expr": "happy"
+    },
+    {
+     "who": "cmate",
+     "x": 0.15,
+     "y": 0.93,
+     "s": 1.15,
+     "pose": "celebrate",
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "x": 0.82,
+     "y": 0.55,
+     "s": 0.7,
+     "on": "AGAIN"
+    }
+   ],
+   "stamp": "BACK TO BACK",
+   "stamp_on": "AGAIN",
+   "stampY": 330,
+   "mood": "hype"
+  },
+  {
+   "text": "Then he wins the World Cup!",
+   "bg": "glow",
+   "color": "#dba111",
+   "cams": [
+    "wide"
+   ],
+   "players": [
+    {
+     "who": "kf",
+     "x": 0.5,
+     "y": 0.97,
+     "s": 1.5,
+     "pose": "hold",
+     "expr": "proud"
+    }
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "x": 0.5,
+     "y": 0.6,
+     "s": 0.85,
+     "on": "World"
+    }
+   ],
+   "ask": "MOST HUMBLE PLAYER EVER? COMMENT!",
+   "mood": "hype"
+  },
+  {
+   "text": "But his car? A tiny second-hand Mini!",
+   "bg": "street",
+   "seed": 7,
+   "cams": [
+    "wide",
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "kc",
+     "x": 0.78,
+     "y": 0.95,
+     "s": 1.35,
+     "pose": "point",
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "car",
+     "x": 0.38,
+     "y": 0.8,
+     "s": 0.85,
+     "on": "car"
+    }
+   ],
+   "stamp": "STILL!",
+   "stamp_on": "Mini",
+   "stampY": 330,
+   "mood": "hype"
+  },
+  {
+   "text": "And remember...",
+   "bg": "stadium",
+   "crowd": [
+    "#1d2b5c",
+    "#ffffff",
+    "#c8102e",
+    "#1d2b5c"
+   ],
+   "board": "FRANCE",
+   "boardColor": "#1d2b5c",
+   "seed": 0,
+   "cams": [
+    "p0"
+   ],
+   "players": [
+    {
+     "who": "kf",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "pose": "hold",
+     "expr": "happy"
+    }
+   ],
+   "props": [
+    {
+     "type": "trophy",
+     "x": 0.5,
+     "y": 0.62,
+     "s": 0.8
+    }
+   ],
+   "mood": "hype"
+  }
+ ],
+ "music": [
+  {
+   "f": "hype",
+   "from": "s0",
+   "to": "end",
+   "vol": 0.9,
+   "ss": 78
+  }
+ ]
+}
