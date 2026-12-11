@@ -14,7 +14,7 @@ export type Word = { w: string; s: number; e: number; line: number };
 export type Label = { at: number; until: number; title: string; joke?: string; color: string };
 const stroke = (px: number) => `-${px}px -${px}px 0 #101828, ${px}px -${px}px 0 #101828, -${px}px ${px}px 0 #101828, ${px}px ${px}px 0 #101828, 0 ${px * 2}px ${px * 2}px rgba(0,0,0,.45)`;
 const pop = (f: number, at: number, fps: number) => spring({ frame: f - at, fps, config: { damping: 11, stiffness: 180, mass: 0.6 } });
-export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string]; hookUntil: number; highlight?: string[] }> = ({ words, labels, hook, hookUntil, highlight = [] }) => {
+export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string, string?]; hookUntil: number; highlight?: string[] }> = ({ words, labels, hook, hookUntil, highlight = [] }) => {
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps;
   // captions: show the current line's words in a 3-word window, current word yellow
   const i = words.findIndex((w) => t >= w.s - 0.05 && t < (words[words.indexOf(w) + 1]?.s ?? w.e + 0.3));
@@ -23,10 +23,11 @@ export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, 
   const label = labels.find((l) => f >= l.at && f < l.until);
   return (
     <AbsoluteFill style={{ fontFamily }}>
-      {f < hookUntil && (
-        <div style={{ position: "absolute", top: 250, width: "100%", textAlign: "center", transform: `scale(${pop(f, 1, fps)})` }}>
-          <div style={{ display: "inline-block", background: "#ffd23a", color: "#101828", fontWeight: 900, fontSize: 92, padding: "6px 34px", borderRadius: 18, transform: "rotate(-3deg)", border: "8px solid #101828" }}>{hook[0]}</div>
-          <div style={{ color: "#fff", fontWeight: 900, fontSize: 74, lineHeight: 1.08, marginTop: 26, padding: "0 70px", textShadow: stroke(5) }}>{hook[1]}</div>
+      {f < hookUntil && hook[1] && (
+        <div style={{ position: "absolute", top: 150, width: "100%", textAlign: "center", padding: "0 60px", transform: `scale(${pop(f, 1, fps)})` }}>
+          <div style={{ color: "#fff", fontWeight: 900, fontSize: 62, textShadow: stroke(5) }}>{hook[0]}</div>
+          <div style={{ color: "#ffd23a", fontWeight: 900, fontSize: 96, lineHeight: 1.05, marginTop: 6, textShadow: stroke(7) }}>{hook[1]}</div>
+          {hook[2] && <div style={{ color: "#fff", fontWeight: 900, fontSize: 58, marginTop: 10, textShadow: stroke(5) }}>{hook[2]}</div>}
         </div>
       )}
       {label && f >= hookUntil && (
@@ -37,7 +38,7 @@ export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, 
         </div>
       )}
       {group.length > 0 && (
-        <div style={{ position: "absolute", top: 1160, width: "100%", textAlign: "center", padding: "0 60px" }}>
+        <div style={{ position: "absolute", top: 1020, width: "100%", textAlign: "center", padding: "0 60px" }}>
           {group.map((w, k) => { const on = w === cur, hi = highlight.some((h) => w.w.toUpperCase().includes(h));
             return <span key={k} style={{ display: "inline-block", margin: "0 14px", fontWeight: 900, fontSize: on ? 96 : 90, color: on || hi ? "#ffd23a" : "#ffffff", textShadow: stroke(6),
               transform: on ? `scale(${1 + 0.12 * (1 - pop(f, Math.round(w.s * fps), fps))})` : undefined }}>{w.w.toUpperCase()}</span>; })}

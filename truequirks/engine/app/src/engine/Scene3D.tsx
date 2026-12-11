@@ -15,7 +15,7 @@ const Rig: React.FC<{ cam: Cam; hits: number[]; env?: THREE.Texture; bg?: THREE.
     scene.environment = env ?? null; scene.background = typeof bg === "string" ? new THREE.Color(bg) : bg ?? env ?? null;
     if (env) scene.backgroundIntensity = 1;
   }, [gl, scene, env, bg, exposure]);
-  const c = camera as THREE.PerspectiveCamera, [sx, sy] = shake(f, hits);
+  const c = camera as THREE.PerspectiveCamera, [sx, sy] = shake(f, hits); c.layers.enable(1);
   c.fov = cam.fov ?? 45; c.near = 0.05; c.far = 2000; c.position.set(cam.pos[0] + sx, cam.pos[1] + sy, cam.pos[2]);
   c.up.set(Math.sin(cam.roll ?? 0), Math.cos(cam.roll ?? 0), 0); c.lookAt(...cam.look); c.updateProjectionMatrix();
   return null;

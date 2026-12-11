@@ -20,10 +20,10 @@ export const Toon3D: React.FC<{ look: Look; expr?: Expr; pose?: Pose; at: [numbe
   const yaw = Math.atan2(camera.position.x - at[0], camera.position.z - at[2]);
   return (
     <group position={at} userData={{ noInk: true }}>
-      <mesh rotation={[0, yaw, 0]} position={[0, h / 2 - height * 34 / 990, 0]}>
+      <mesh layers={1} rotation={[0, yaw, 0]} position={[0, h / 2 - height * 34 / 990, 0]}>
         <planeGeometry args={[w, h]} /><meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} side={THREE.DoubleSide} />
       </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}><planeGeometry args={[height * 0.7, height * 0.35]} /><meshBasicMaterial map={shadowTex()} transparent depthWrite={false} /></mesh>
+      <mesh layers={1} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}><planeGeometry args={[height * 0.7, height * 0.35]} /><meshBasicMaterial map={shadowTex()} transparent depthWrite={false} /></mesh>
     </group>
   );
 };
