@@ -74,3 +74,4 @@ lacedmedia "Never place your CTAs at the end" (56k views).
 - Viewers are most active about 17:00-22:00 SAST, strongest Friday-Sunday. New post time: 16:30 SAST (just before the peak).
 - Niche outliers this week (Studio > Research): 3D cartoon "why" true stories - "Why This Soldier Painted His Jeep Pink" 31k in 8 h,
   "They Timed Their Air With An Egg Timer" 24k, "This Bank Was Built With Bricks Sent By Mail" 20k. Same look as ours; "Why ..." titles.
+- Cuts: a new picture about every second (FIFA: 29 cuts in 28 s). Shots longer than 1.4 s get a second angle halfway.
