@@ -19,7 +19,7 @@ Be honest: FIFA or FC? Comment ⚽ or 🆕
 VOTE for a future myth: why Among Us flopped for 2 years 🔪 or how Fortnite Battle Royale was made in 2 months 🪂? Most votes wins!
 
 ## Suggested post time
-Next free day, 15:00 SAST (after the user says "approve").
+16:30 SAST (new best time from analytics), after the user says "approve".
 
 ## Sources
 New York Times report via PC Gamer, GameSpot and Yahoo News (2022): FIFA asked EA for about $1 billion per four-year cycle, more than double the

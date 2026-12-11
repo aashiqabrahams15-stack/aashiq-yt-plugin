@@ -72,4 +72,5 @@ fade = int(0.15 * SR); mix[:fade] *= np.linspace(0, 1, fade); mix[-fade:] *= np.
 meter = pyln.Meter(SR); mix = pyln.normalize.loudness(mix, meter.integrated_loudness(mix), -14.0)
 mix = np.tanh(mix * 1.1) / np.tanh(1.1)  # gentle limiter so peaks stay under 0 dBFS
 mix = pyln.normalize.loudness(mix, meter.integrated_loudness(mix), -14.0); mix = np.clip(mix, -0.98, 0.98)
+mix *= 10 ** (-3.01 / 20)  # the file is stereo (two equal channels), which reads 3 dB louder than this mono measure
 sf.write(out, np.stack([mix, mix], 1), SR, subtype="PCM_16"); print("LUFS", round(meter.integrated_loudness(mix), 2), "peak", round(float(np.abs(mix).max()), 3))

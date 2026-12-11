@@ -1,6 +1,6 @@
 // "What if EA lost the name FIFA over a billion dollars?" - 20 shots timed to voice.json (frame numbers = word starts at 30 fps).
 import React from "react";
-import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, getInputProps, staticFile, useCurrentFrame } from "remotion";
 import { Scene3D } from "../../engine/Scene3D";
 import { Ink } from "../../engine/Ink";
 import { Toon3D } from "../../engine/Toon3D";
@@ -31,14 +31,15 @@ const P1: Look = { shirt: "#d8262e", hair: "#141218", number: "10" }, P2: Look =
 const BOX_FRONT = (t: number): Cam => push({ pos: [0.8, 1.0, 9.6], look: [0, 3.4, 0], fov: 46, roll: -0.03 }, t, 0, 0.0035);
 const T = FIFA_FRAMES;
 // [start frame, camera(t = frames into the shot, d = shot length)]
-const PLAN: [number, (t: number, d: number) => Cam][] = [
+const PLAN: [number, (t: number, d: number) => Cam, ((t: number, d: number) => Cam)?][] = [
   [0, (t) => BOX_FRONT(t)],
   [W("billion"), (t) => { const a = 0.9 - t * 0.012; return { pos: [Math.sin(a) * 9, 3.2, Math.cos(a) * 9], look: [0, 2.6, 0], fov: 50, roll: 0.04 }; }],
   [W("and"), (t) => push({ pos: [3.4, 1.4, 6.8], look: [1.6, 1.7, 0.8], fov: 44, roll: -0.04 }, t, 0, 0.005)],
   [W("you"), (t) => push({ pos: [-4.6, 1.5, 9.6], look: [-6.2, 1.2, 5.2], fov: 42, roll: 0.03 }, t, 0, 0.004)],
   [W("football"), (t, d) => glide({ pos: [2.2, 1.6, 8.6], look: [0, 2.8, 0], fov: 42 }, { pos: [0.6, 2.2, 6.4], look: [0, 3.0, 0], fov: 40, roll: -0.04 }, t, 0, d)],
   [W("and", 2), (t) => push({ pos: [-22, 1.6, 9], look: [-24.5, 1.2, 5.5], fov: 44, roll: -0.03 }, t, 0, 0.004)],
-  [W("hundred"), (t, d) => glide({ pos: [-14, 6, 6], look: [-45, 17.5, 0], fov: 44 }, { pos: [-20, 9, 3], look: [-45, 18, 0], fov: 38, roll: 0.03 }, t, 0, d)],
+  [W("hundred"), (t, d) => glide({ pos: [-14, 6, 6], look: [-45, 13.2, 0], fov: 44 }, { pos: [-20, 9, 3], look: [-45, 14.2, 0], fov: 40, roll: 0.03 }, t, 0, d),
+    (t) => push({ pos: [-8, 13, 0], look: [-45, 16.5, 0], fov: 40, roll: -0.02 }, t, 0, 0.003)],
   [W("for", 2), (t) => push({ pos: [0, 3.2, 15], look: [0, 6.5, 0], fov: 48, roll: 0.02 }, t, 0, 0.004)],
   [W("then"), (t, d) => glide({ pos: [0, 3.2, 15], look: [0, 6.8, 0], fov: 46 }, { pos: [0, 5.0, 11.5], look: [0, 7.4, 1.5], fov: 46, roll: -0.05 }, t, 0, d)],
   [W("a", 3), (t) => push({ pos: O(0.5, 1.7, 1.6), look: O(0, 1.15, -2.4), fov: 44, roll: 0.03 }, t, 0, 0.004)],
@@ -58,10 +59,10 @@ const PLAN: [number, (t: number, d: number) => Cam][] = [
 const alt = (c: Cam, k: number): Cam => { const [lx, ly, lz] = c.look, dx = c.pos[0] - lx, dz = c.pos[2] - lz, r = (k % 2 ? 1 : -1) * 0.6;
   return { ...c, pos: [lx + (dx * Math.cos(r) - dz * Math.sin(r)) * 0.8, ly + (c.pos[1] - ly) * 0.9, lz + (dx * Math.sin(r) + dz * Math.cos(r)) * 0.8], roll: -(c.roll ?? 0), fov: (c.fov ?? 45) - 3 }; };
 // a new picture about every second: shots longer than 42 frames (1.4 s) get a cut to a second angle halfway
-const SHOTS: Shot[] = PLAN.flatMap(([from, cam], i) => { const to = PLAN[i + 1]?.[0] ?? T, d = to - from;
+const SHOTS: Shot[] = PLAN.flatMap(([from, cam, second], i) => { const to = PLAN[i + 1]?.[0] ?? T, d = to - from;
   if (i === 0 || i === PLAN.length - 1 || d <= 42) return [{ from, to, cam: (f: number) => cam(f - from, d) }];
   const mid = from + Math.round(d / 2);
-  return [{ from, to: mid, cam: (f: number) => cam(f - from, d) }, { from: mid, to, cam: (f: number) => alt(cam(f - from, d), i) }]; });
+  return [{ from, to: mid, cam: (f: number) => cam(f - from, d) }, { from: mid, to, cam: (f: number) => second ? second(f - mid, to - mid) : alt(cam(f - from, d), i) }]; });
 const S = (i: number) => PLAN[i][0]; // start frame of beat i (before the extra angle cuts)
 const DOF: Record<number, [number, number]> = { [S(0)]: [9, 12], [S(1)]: [9, 6], [S(2)]: [5, 14], [S(3)]: [4.5, 14], [S(4)]: [7, 10], [S(5)]: [4.2, 14], [S(6)]: [30, 0], [S(7)]: [14, 6], [S(9)]: [4, 12],
   [S(10)]: [3, 14], [S(11)]: [3, 14], [S(12)]: [10, 6], [S(13)]: [7, 10], [S(14)]: [10, 6], [S(15)]: [7, 10], [S(16)]: [14, 10], [S(17)]: [3, 12], [S(18)]: [10, 4], [S(19)]: [3, 16], [S(20)]: [9, 10] };
@@ -142,7 +143,7 @@ export const Fifa: React.FC = () => {
         {f >= W("stayed", 3) && f < S(18) && <Card k="tick" px={[300, 300]} draw={C.tick} at={[0, 2.6, 3]} w={0.8} face="full" />}
         {f >= W("honest") && f < S(20) && <Card k="which" px={[800, 560]} draw={C.which} at={[-4.0, 1.9, 7.0]} w={0.85} face="full" />}
       </Scene3D>
-      <Overlay words={words} labels={LABELS} hook={["WHAT IF", "EA LOST THE NAME FIFA", "OVER $1 BILLION?"]} hookUntil={S(1)} cta={{ at: W("fc") + 12, until: S(16), text: "COMMENT: FIFA OR FC?" }} highlight={["FIFA", "$150", "BILLION", "2023", "FC", "LETTERS"]} />
+      {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "EA LOST THE NAME FIFA", "OVER $1 BILLION?"]} hookUntil={S(1)} cta={{ at: W("fc") + 12, until: S(16), text: "COMMENT: FIFA OR FC?" }} highlight={["FIFA", "$150", "BILLION", "2023", "FC", "LETTERS"]} />}
       <Audio src={staticFile("fifa/mix.wav")} />
     </AbsoluteFill>
   );
