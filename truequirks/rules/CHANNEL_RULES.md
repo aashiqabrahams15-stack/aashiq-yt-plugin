@@ -1,0 +1,43 @@
+# True Quirks channel rules (added 8 Dec 2026)
+
+## Voice
+- From now on: free Kokoro voice "am_fenrir" (user's choice), run locally with .venv.
+- Speed must match Liam: about 3.8 words per second (Creeper line = 5.53 s). Tune Kokoro speed per script (about 1.2).
+- ElevenLabs free plan: 301 of 10,000 characters left; resets 3 Jan 2027. Don't create extra accounts.
+
+## Hook rules (after GTA dog 66% vs Mario 81% stayed-to-watch)
+1. The hook is about something almost every gamer already knows.
+2. The hook asks a "why" or "secret" question with a definite, proven answer.
+3. No "never confirmed" or "maybe" endings. If the answer isn't certain, don't make the video.
+
+## Community (added 8 Dec 2026)
+- Fanbase name: **Quirkers**. Use it in pinned comments ("Welcome Quirkers 👋").
+- Every video: a hidden gold **TQ coin** (small, findable on rewatch) + pinned comment asking viewers to find it.
+- Pinned comment: one easy emoji/one-word question + a vote for a future myth (make the winner and say "You voted").
+
+## Results so far (11 Dec 2026)
+- Creeper "was a broken pig" 21k · Mario mustache (pixels) 11k · GTA 6 Game Awards 2.2k · GTA 6 dog 1.3k · Sonic (Sega logo blue) 1.2k.
+- Winners share one shape: a famous thing exists because of a MISTAKE or LIMITATION (failed pig, too few pixels).
+  Prefer that shape: "it was an accident / a bug / a failed attempt".
+
+## Format lessons from stickman references (9 Dec 2026)
+Studied: StickmanAnimationz "4 Types of Players at Every Fortnite Live Event" (25k in 1 day, right after a live event)
+vs "Every Roblox Player Explained" (1.1k in 5 days). Same template: TOPIC + TIMING made the 20x difference.
+Wish Toll "I Wished Myself Into GTA 6... As an NPC" (1.56M views, 793-sub channel): "you" story, running gag, ending question.
+1. KEEP the "WHAT IF" hook (on screen at about 0.1 s, the first voice line, 12 words max). Frame 1 shows the famous character / the mystery under it.
+2. Every beat gets a coloured label pill at the top + a small joke line under it.
+3. A new background colour / scene every beat (3-5 s).
+4. Big one-word captions, lower middle.
+5. Tell it to "YOU"; one running gag that comes back 3 times; a character may speak 1-2 short lines.
+6. End on a question about the VIEWER ("Be honest...") and the opening shot again (loop).
+7. Post what gamers talk about THAT week.
+
+## Games we cover
+Mario, Sonic, Minecraft, GTA, Pokemon, Zelda, Kirby, Pac-Man, Tetris, Fortnite, Roblox, FIFA / EA FC, Call of Duty, Among Us,
+Clash Royale, Brawl Stars, Valorant, Apex, Rocket League, FNAF, Halo, The Sims. Famous + definite proven answer, no "maybe".
+Before building: check the topic already has 100k+ view Shorts (YouTube search > Filters > Shorts > Sort by view count).
+
+## Look (user request 11 Dec 2026)
+- Props, cars, roads, buildings, ground: REALISTIC, not cartoonish (real PBR textures, real lighting/shadows, proper models).
+- Characters stay our flat cartoon stickmen (channel identity) unless the user says otherwise.
+- Quality must be consistent video to video: same engine, same checks, every time.
