@@ -1,0 +1,115 @@
+WARNING: Defaulting repo_id to hexgrad/Kokoro-82M. Pass repo_id='hexgrad/Kokoro-82M' to suppress this warning.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+/home/user/aashiq-yt-plugin/truequirks/engine/.venv/lib/python3.12/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
+  super().__init__("LSTM", *args, **kwargs)
+/home/user/aashiq-yt-plugin/truequirks/engine/.venv/lib/python3.12/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
+  WeightNorm.apply(module, name, dim)
+/home/user/aashiq-yt-plugin/truequirks/engine/.venv/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Your IP address has downloaded a large amount without being logged in over the last 30 days. To protect our platform health, once it reaches the max quota for anonymous downloads, downloads will be throttled or blocked. Log in to use your account's own allowance.
+speed 1.36 wps 3.97
+speed 1.36 wps 3.97
+speed 1.4 wps 4.05
+speed 1.4 wps 4.05
+chosen wps 3.97
+dur 25.66 words 100 frames 770
+0 What 2
+0 if 5
+0 EA 7
+0 lost 14
+0 the 20
+0 name 22
+0 FIFA 28
+0 over 36
+0 a 41
+0 billion 43
+0 dollars 50
+1 You 79
+1 see 82
+1 for 88
+1 thirty 91
+1 years 97
+1 you 106
+1 didn't 108
+1 play 114
+1 football 119
+1 You 133
+1 played 136
+1 FIFA 143
+2 And 170
+2 EA 174
+2 paid 185
+2 about 193
+2 one 199
+2 hundred 203
+2 and 210
+2 fifty 214
+2 million 222
+2 dollars 229
+2 a 237
+2 year 239
+2 for 248
+2 four 251
+2 letters 256
+3 Then 283
+3 FIFA 287
+3 wanted 295
+3 more 302
+3 A 313
+3 billion 315
+3 dollars 322
+3 every 332
+3 four 338
+3 years 343
+4 For 368
+4 the 371
+4 same 374
+4 four 378
+4 letters 383
+5 EA 408
+5 looked 415
+5 at 419
+5 the 421
+5 bill 424
+5 and 430
+5 said 433
+5 no 437
+6 So 461
+6 in 464
+6 twenty 466
+6 twenty-three 472
+6 FIFA 488
+6 became 494
+6 EA 503
+6 Sports 512
+6 FC 519
+7 But 547
+7 here's 550
+7 the 555
+7 twist 558
+7 The 570
+7 players 572
+7 stayed 582
+7 The 591
+7 clubs 593
+7 stayed 599
+7 Ultimate 609
+7 Team 618
+7 stayed 624
+8 The 650
+8 only 652
+8 thing 656
+8 EA 661
+8 lost 668
+8 was 676
+8 four 679
+8 letters 683
+9 So 710
+9 be 713
+9 honest 715
+9 do 724
+9 you 727
+9 still 729
+9 call 734
+9 it 737
+9 FIFA 740
