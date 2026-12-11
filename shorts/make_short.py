@@ -150,7 +150,7 @@ def mix_sfx(tl, voice, sfx_dir, work):
     files = {n: os.path.join(sfx_dir, f) for f in os.listdir(sfx_dir) for n in [os.path.splitext(f)[0]]}
     files["crowd_bed"] = files.get("crowd")
     gain = float(tl.get("sfx", 1))  # story "sfx": false = off, 0.35 = softer
-    ev = [(t, n, v * gain) for t, n, v in sfx_events(tl) if files.get(n)] if gain else []
+    ev = [(t, n, v * gain) for t, n, v in sfx_events(tl) if files.get(n) and t >= 0] if gain else []  # t < 0: already on screen at frame 0, no sound
     ins, fx = ["-i", voice], []
     for k, (t, n, v) in enumerate(ev):
         ins += ["-i", files[n]]
@@ -170,11 +170,12 @@ def mix_sfx(tl, voice, sfx_dir, work):
     mus = [f"[m{k}]" for k, e in enumerate(ev) if e is None]
     sfx = [f"[e{k}]" for k, e in enumerate(ev) if e is not None]
     fx.insert(0, "[0]apad=pad_dur=3,loudnorm=I=-14:TP=-1.5:LRA=11,asplit=2[v][vk]")  # pad: loudnorm holds back its last ~3s, amix dropped it
-    if mus:  # music ducks under the voice and swells back between lines
-        fx.append("".join(mus) + f"amix=inputs={len(mus)}:normalize=0,aformat=channel_layouts=stereo[mall]")
-        fx.append("[mall][vk]sidechaincompress=threshold=0.04:ratio=5:attack=15:release=250[mduck]"); sfx.append("[mduck]")
-    else: fx.append("[vk]anullsink")
-    fx.append("[v]" + "".join(sfx) + f"amix=inputs={len(sfx)+1}:normalize=0:duration=longest,alimiter=limit=0.95[out]")
+    bed = mus + sfx
+    if bed:  # music AND sound effects duck under the voice (never louder than the narrator), swell back between lines
+        fx.append("".join(bed) + f"amix=inputs={len(bed)}:normalize=0:duration=longest,aformat=channel_layouts=stereo[ball]")
+        fx.append("[ball][vk]sidechaincompress=threshold=0.03:ratio=8:attack=5:release=250[bduck]")
+        fx.append("[v][bduck]amix=inputs=2:normalize=0:duration=longest,alimiter=limit=0.95[out]")
+    else: fx.append("[vk]anullsink"); fx.append("[v]alimiter=limit=0.95[out]")
     out = work + ".mix.m4a"
     subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fx), "-map", "[out]", "-c:a", "aac", "-b:a", "192k", out], check=True)
     return out

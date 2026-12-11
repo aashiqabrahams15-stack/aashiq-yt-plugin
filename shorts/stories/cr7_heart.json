@@ -159,8 +159,8 @@
   "Madeira": "Ma-deira"
  },
  "subscribe": [
-  10,
-  11
+  6,
+  7
  ],
  "music": [
   {
@@ -174,170 +174,54 @@
  "sfx": 0.35,
  "scenes": [
   {
-   "text": "This kid's heart was beating so fast... it almost ended his career.",
-   "bg": "hospital",
-   "bpm": 190,
+   "text": "Ronaldo almost never became Ronaldo... because of his HEART!",
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#006a35",
+    "#ffffff",
+    "#ffd21f"
+   ],
+   "board": "PORTUGAL",
+   "boardColor": "#c8102e",
    "seed": 0,
-   "cams": [
-    "wide",
-    "p0"
-   ],
-   "sounds": [
-    [
-     "heartbeat",
-     0,
-     2.0
-    ],
-    [
-     "monitor",
-     0,
-     1.2
-    ]
-   ],
-   "players": [
-    {
-     "who": "cr15",
-     "x": 0.36,
-     "y": 0.93,
-     "s": 1.4,
-     "expr": "worried",
-     "sweat": true,
-     "delay": -1
-    },
-    {
-     "who": "doc",
-     "x": 0.86,
-     "y": 0.95,
-     "s": 1.3,
-     "expr": "shock",
-     "delay": -1
-    }
-   ],
-   "props": [
-    {
-     "type": "heart",
-     "x": 0.36,
-     "y": 0.36,
-     "s": 0.7,
-     "at": -1
-    }
-   ],
-   "mood": "hype",
-   "stamp": "WHO IS HE?",
-   "stamp_on": "ended",
-   "stampY": 300
-  },
-  {
-   "text": "Madeira. A skinny kid from a poor family.",
-   "bg": "glow",
-   "color": "#29b6f6",
-   "stamp": "MADEIRA",
-   "stamp_on": "Madeira",
-   "stampY": 300,
-   "cams": [
-    "push",
-    "p0"
-   ],
-   "players": [
-    {
-     "who": "kid",
-     "x": 0.5,
-     "y": 0.93,
-     "s": 1.3,
-     "expr": "happy"
-    }
-   ],
-   "props": [
-    {
-     "type": "flag",
-     "x": 0.17,
-     "y": 0.52,
-     "s": 0.8,
-     "colors": [
-      "#1b4fa0",
-      "#ffd21f",
-      "#1b4fa0"
-     ]
-    }
-   ],
-   "mood": "hype"
-  },
-  {
-   "text": "At twelve, he moves to Lisbon... alone.",
-   "bg": "room",
-   "color": "#3a4a7a",
-   "floor": "#5a5f6b",
+   "confetti": true,
    "cams": [
     "p0",
     "push"
    ],
+   "stamp": "ALMOST OVER",
+   "stamp_at": -1,
+   "stampColor": "#e8243c",
+   "stampY": 300,
    "players": [
     {
-     "who": "kid",
-     "x": 0.42,
-     "y": 0.93,
-     "s": 1.3,
-     "expr": "sad",
-     "tears": true
-    }
-   ],
-   "props": [
-    {
-     "type": "suitcase",
-     "x": 0.78,
-     "y": 0.84,
-     "s": 0.8,
-     "on": "Lisbon"
+     "who": "crpor",
+     "x": 0.5,
+     "y": 0.95,
+     "s": 1.5,
+     "pose": "wide",
+     "expr": "happy",
+     "delay": -1
     }
    ],
    "mood": "hype",
-   "extras": 0
-  },
-  {
-   "text": "Sporting's academy. Then, at fifteen...",
-   "bg": "stadium",
-   "crowd": [
-    "#00843d",
-    "#ffffff",
-    "#14162a",
-    "#9aa0b8",
-    "#ffd21f"
-   ],
-   "board": "SPORTING CP · ACADEMY",
-   "boardColor": "#00843d",
-   "cams": [
-    "track0",
-    "low"
-   ],
-   "players": [
+   "flash": true,
+   "flash_on": "HEART",
+   "shake": true,
+   "props": [
     {
-     "who": "cr15",
-     "x": 0.3,
-     "y": 0.9,
-     "s": 1.35,
-     "pose": "dribble",
-     "expr": "happy",
-     "path": [
-      [
-       0,
-       0.25,
-       0.9
-      ],
-      [
-       1.2,
-       0.62,
-       0.88
-      ]
-     ]
+     "type": "heart",
+     "x": 0.5,
+     "y": 0.6,
+     "s": 0.9,
+     "rate": 22,
+     "on": "HEART"
     }
-   ],
-   "ball": {
-    "follow": 0
-   },
-   "mood": "hype"
+   ]
   },
   {
-   "text": "his heart starts racing, even when he's resting!",
+   "text": "At fifteen, it started racing... even while resting!",
    "bg": "hospital",
    "bpm": 210,
    "seed": 4,
@@ -395,7 +279,7 @@
    "stampY": 330
   },
   {
-   "text": "Doctors use a laser to fix his heart.",
+   "text": "So doctors fired a LASER at it!",
    "bg": "hospital",
    "bpm": 120,
    "bed": true,
@@ -441,7 +325,7 @@
    "mood": "hype"
   },
   {
-   "text": "And a few days later... he's back training!",
+   "text": "Days later? He's back training!",
    "bg": "stadium",
    "crowd": [
     "#00843d",
@@ -485,60 +369,7 @@
    "mood": "hype"
   },
   {
-   "text": "At eighteen, he destroys Man United in a friendly...",
-   "bg": "stadium",
-   "crowd": [
-    "#00843d",
-    "#ffffff",
-    "#14162a",
-    "#9aa0b8",
-    "#ffd21f"
-   ],
-   "board": "SPORTING v MAN UTD · 2003",
-   "boardColor": "#00843d",
-   "cams": [
-    "track0",
-    "low"
-   ],
-   "players": [
-    {
-     "who": "cr15",
-     "x": 0.72,
-     "y": 0.9,
-     "s": 1.3,
-     "pose": "dribble",
-     "expr": "angry",
-     "path": [
-      [
-       0,
-       0.78,
-       0.9
-      ],
-      [
-       1.4,
-       0.4,
-       0.88
-      ]
-     ]
-    },
-    {
-     "who": "utddef",
-     "x": 0.45,
-     "y": 0.84,
-     "s": 1.15,
-     "pose": "run",
-     "expr": "shock",
-     "fall": 0.8,
-     "fallDir": -1
-    }
-   ],
-   "ball": {
-    "follow": 0
-   },
-   "mood": "hype"
-  },
-  {
-   "text": "and United sign him that summer!",
+   "text": "At eighteen, he wrecks United... so they SIGN him!",
    "bg": "room",
    "color": "#da291c",
    "floor": "#5a3a2a",
@@ -573,7 +404,7 @@
    "extras": 0
   },
   {
-   "text": "Real Madrid. Five Ballon d'Ors.",
+   "text": "Real Madrid! Five Ballon d'Ors!",
    "bg": "glow",
    "color": "#c9a227",
    "cams": [
@@ -725,52 +556,35 @@
    "mood": "hype"
   },
   {
-   "text": "And it all nearly ended when...",
-   "bg": "hospital",
-   "bpm": 190,
+   "text": "And to think...",
+   "bg": "stadium",
+   "crowd": [
+    "#c8102e",
+    "#006a35",
+    "#ffffff",
+    "#ffd21f"
+   ],
+   "board": "PORTUGAL",
+   "boardColor": "#c8102e",
    "seed": 0,
+   "confetti": true,
    "cams": [
-    "wide",
-    "p0"
+    "p0",
+    "push"
    ],
-   "sounds": [
-    [
-     "heartbeat",
-     0,
-     2.0
-    ],
-    [
-     "monitor",
-     0,
-     1.2
-    ]
-   ],
+   "stamp": "ALMOST OVER",
+   "stamp_at": -1,
+   "stampColor": "#e8243c",
+   "stampY": 300,
    "players": [
     {
-     "who": "cr15",
-     "x": 0.36,
-     "y": 0.93,
-     "s": 1.4,
-     "expr": "worried",
-     "sweat": true,
-     "delay": -1
-    },
-    {
-     "who": "doc",
-     "x": 0.86,
+     "who": "crpor",
+     "x": 0.5,
      "y": 0.95,
-     "s": 1.3,
-     "expr": "shock",
+     "s": 1.5,
+     "pose": "wide",
+     "expr": "happy",
      "delay": -1
-    }
-   ],
-   "props": [
-    {
-     "type": "heart",
-     "x": 0.36,
-     "y": 0.36,
-     "s": 0.7,
-     "at": -1
     }
    ],
    "mood": "hype"
