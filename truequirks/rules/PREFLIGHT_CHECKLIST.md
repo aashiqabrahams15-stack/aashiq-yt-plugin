@@ -17,7 +17,7 @@ Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after 
 
 ## B. After the render (picture, sound, engagement)
 13. 1080x1920, 30 frames per second
-14. WHAT IF hook text on screen from 0.1 s, famous thing visible in frame 1
+14. WOW visual hook: the famous character big and clear in frame 1, and something dramatic happens within the first 1 s (smash, explosion, transformation, fall) — never a calm opening; WHAT IF text on screen from 0.1 s
 15. A new picture about every second (cuts + moving camera), camera never stops
 16. Bright colours, the classic True Quirks look (ink lines, bean characters, boxed labels, 2-word captions)
 17. 8-10+ props in view, something moving in the background
