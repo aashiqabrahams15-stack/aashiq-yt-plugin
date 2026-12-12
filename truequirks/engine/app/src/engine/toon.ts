@@ -1,7 +1,7 @@
 // The True Quirks character: big round head, bean-shaped body with buttons, thin ink limbs (matches the Mario/Creeper videos).
 export type Expr = "neutral" | "smile" | "happy" | "grin" | "shock" | "angry" | "sad" | "laugh" | "smug" | "nervous" | "bored";
 export type Pose = "stand" | "point" | "armsUp" | "hold" | "shrug" | "walk" | "cheer" | "sit";
-export type Look = { cap?: string; shirt: string; skin?: string; hair?: string; tie?: string; glasses?: boolean; number?: string; beard?: string; buttons?: boolean; pants?: string };
+export type Look = { animal?: "fox" | "raccoon" | "cat"; cap?: string; shirt: string; skin?: string; hair?: string; tie?: string; glasses?: boolean; number?: string; beard?: string; buttons?: boolean; pants?: string };
 export const W = 512, H = 1024; // design canvas; feet at y = 990
 const INK = "#221c38"; // dark navy-plum, like the old videos
 type P = [number, number];
@@ -39,6 +39,7 @@ export const drawToon = (g: CanvasRenderingContext2D, L: Look, e: Expr, pose: Po
     cheer: [[cx - 200, 240 + 40 * sw], [cx + 200, 240 - 40 * sw]], sit: [[cx - 95, 620], [cx + 95, 620]] };
   const [hl, hr] = hands[pose];
   const arm = (s: number, h: P) => { const sx = cx + s * 92, sy = top + 70; path(g, [[sx, sy], [(sx + h[0]) / 2 + s * 18, (sy + h[1]) / 2 + 6], h], 12); ell(g, h[0], h[1], 15, 15, INK); };
+  if (L.animal) animalTail(g, L.animal, cx, hip, phase);
   // pear body
   g.beginPath(); g.moveTo(cx - 78, top + 6); g.bezierCurveTo(cx - 120, top + 120, cx - 150, hip - 40, cx - 118, hip + 6); g.quadraticCurveTo(cx, hip + 40, cx + 118, hip + 6);
   g.bezierCurveTo(cx + 150, hip - 40, cx + 120, top + 120, cx + 78, top + 6); g.quadraticCurveTo(cx, top - 26, cx - 78, top + 6); g.closePath();
@@ -47,18 +48,57 @@ export const drawToon = (g: CanvasRenderingContext2D, L: Look, e: Expr, pose: Po
   else if (L.number) { g.font = '900 120px "Montserrat", sans-serif'; g.textAlign = "center"; g.lineWidth = 10; g.strokeStyle = INK; g.strokeText(L.number, cx, top + 220); g.fillStyle = "#ffffff"; g.fillText(L.number, cx, top + 220); }
   else if (L.buttons !== false) for (let i = 0; i < 4; i++) ell(g, cx, top + 60 + i * 82, 11, 11, "#dfe3ea", 4);
   arm(-1, hl); arm(1, hr);
+  if (L.animal) { animalHead(g, L.animal, cx, hy, R, e, blink); capOn(g, L.cap, cx, hy, R); return; }
   // head + smooth bowl hair
   ell(g, cx, hy, R * 1.03, R, L.skin ?? "#f6c294", 0);
   if (L.hair) { g.save(); g.beginPath(); g.ellipse(cx, hy, R * 1.03, R, 0, 0, Math.PI * 2); g.clip();
     g.beginPath(); g.moveTo(cx - R * 1.1, hy + 10); g.quadraticCurveTo(cx - R * 0.9, hy - 70, cx, hy - 62); g.quadraticCurveTo(cx + R * 0.9, hy - 70, cx + R * 1.1, hy + 10);
     g.lineTo(cx + R * 1.1, hy - R - 10); g.lineTo(cx - R * 1.1, hy - R - 10); g.closePath(); g.fillStyle = L.hair; g.fill(); g.restore(); }
   ell(g, cx, hy, R * 1.03, R, null, 12);
-  if (L.cap) { // the mascot's cap: dome + brim + "TQ"
-    g.beginPath(); g.ellipse(cx, hy - 48, R * 1.04, R * 0.72, 0, Math.PI, Math.PI * 2); g.closePath(); g.fillStyle = L.cap; g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke();
-    g.beginPath(); g.ellipse(cx + 95, hy - 50, 120, 26, -0.08, 0, Math.PI * 2); g.fillStyle = L.cap; g.fill(); g.stroke();
-    g.font = '900 88px "Montserrat", sans-serif'; g.textAlign = "center"; g.lineWidth = 9; g.strokeStyle = INK; g.strokeText("TQ", cx - 10, hy - 82); g.fillStyle = "#ffffff"; g.fillText("TQ", cx - 10, hy - 82); }
+  capOn(g, L.cap, cx, hy, R);
   if (L.beard) { g.beginPath(); g.moveTo(cx - 22, hy + 100); g.lineTo(cx + 22, hy + 100); g.lineTo(cx, hy + 146); g.closePath(); g.fillStyle = L.beard; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
     curve(g, [cx - 40, hy + 66], [cx, hy + 54], [cx + 40, hy + 66], 10, L.beard); }
   face(g, cx, hy + 30, e, blink);
   if (L.glasses) for (const s of [-1, 1]) ell(g, cx + s * 42, hy + 26, 30, 26, null, 6);
+};
+
+const capOn = (g: CanvasRenderingContext2D, cap: string | undefined, cx: number, hy: number, R: number) => {
+  if (!cap) return; // the mascot's cap: dome + brim + "TQ"
+  g.beginPath(); g.ellipse(cx, hy - 48, R * 1.04, R * 0.72, 0, Math.PI, Math.PI * 2); g.closePath(); g.fillStyle = cap; g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke();
+  g.beginPath(); g.ellipse(cx + 95, hy - 50, 120, 26, -0.08, 0, Math.PI * 2); g.fillStyle = cap; g.fill(); g.stroke();
+  g.font = '900 88px "Montserrat", sans-serif'; g.textAlign = "center"; g.lineWidth = 9; g.strokeStyle = INK; g.strokeText("TQ", cx - 10, hy - 82); g.fillStyle = "#ffffff"; g.fillText("TQ", cx - 10, hy - 82);
+};
+const FUR = { fox: ["#f07a2a", "#fff4e4", "#2a1a14"], raccoon: ["#8e8f9c", "#eeeef2", "#2a2a32"], cat: ["#f2b84a", "#fff4e4", "#5a3a1a"] } as const;
+const animalTail = (g: CanvasRenderingContext2D, a: keyof typeof FUR, cx: number, hip: number, phase: number) => {
+  const [fur, light] = FUR[a], w = Math.sin(phase * Math.PI * 2) * 12;
+  g.save(); g.translate(cx + 90, hip - 40); g.rotate(-0.5 + w * 0.01);
+  g.beginPath(); g.ellipse(80, -40, a === "cat" ? 30 : 70, a === "cat" ? 120 : 130, 0.6, 0, Math.PI * 2); g.fillStyle = fur; g.fill(); g.lineWidth = 10; g.strokeStyle = INK; g.stroke();
+  if (a === "fox") { g.beginPath(); g.ellipse(140, -130, 34, 44, 0.6, 0, Math.PI * 2); g.fillStyle = light; g.fill(); g.lineWidth = 6; g.stroke(); }
+  if (a === "raccoon") for (const k of [-60, 0, 60]) { g.beginPath(); g.ellipse(80 + k * 0.55, -40 - k * 0.85, 62, 16, 0.6, 0, Math.PI * 2); g.fillStyle = "#3a3a44"; g.fill(); }
+  g.restore();
+};
+const animalHead = (g: CanvasRenderingContext2D, a: keyof typeof FUR, cx: number, hy: number, R: number, e: Expr, blink: boolean) => {
+  const [fur, light, nose] = FUR[a];
+  for (const s of [-1, 1]) { // ears
+    g.beginPath(); g.moveTo(cx + s * R * 0.35, hy - R * 0.75); g.lineTo(cx + s * R * (a === "raccoon" ? 0.95 : 0.9), hy - R * (a === "raccoon" ? 1.15 : 1.45)); g.lineTo(cx + s * R * 1.0, hy - R * 0.35); g.closePath();
+    g.fillStyle = fur; g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.moveTo(cx + s * R * 0.5, hy - R * 0.7); g.lineTo(cx + s * R * 0.85, hy - R * (a === "raccoon" ? 1.0 : 1.22)); g.lineTo(cx + s * R * 0.9, hy - R * 0.45); g.closePath(); g.fillStyle = a === "raccoon" ? "#3a3a44" : "#f6a8a0"; g.fill(); }
+  g.beginPath(); g.ellipse(cx, hy, R * 1.08, R * 0.98, 0, 0, Math.PI * 2); g.fillStyle = fur; g.fill(); g.lineWidth = 12; g.strokeStyle = INK; g.stroke();
+  // white cheeks / muzzle
+  g.beginPath(); g.ellipse(cx, hy + R * 0.42, R * (a === "fox" ? 0.78 : 0.6), R * 0.48, 0, 0, Math.PI * 2); g.fillStyle = light; g.fill();
+  if (a === "raccoon") for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 46, hy + 14, 62, 40, s * 0.25, 0, Math.PI * 2); g.fillStyle = "#2a2a32"; g.fill(); }
+  // eyes (white with a big pupil, mascot style)
+  for (const s of [-1, 1]) {
+    if (blink) { g.beginPath(); g.moveTo(cx + s * 46 - 20, hy + 14); g.lineTo(cx + s * 46 + 20, hy + 14); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); continue; }
+    if (e === "happy" || e === "laugh") { g.beginPath(); g.moveTo(cx + s * 46 - 22, hy + 22); g.quadraticCurveTo(cx + s * 46, hy - 4, cx + s * 46 + 22, hy + 22); g.lineWidth = 9; g.strokeStyle = a === "raccoon" ? "#ffffff" : INK; g.stroke(); continue; }
+    g.beginPath(); g.ellipse(cx + s * 46, hy + 12, 26, 32, 0, 0, Math.PI * 2); g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.ellipse(cx + s * 46 + 4, hy + 16, e === "shock" ? 10 : 15, e === "shock" ? 12 : 19, 0, 0, Math.PI * 2); g.fillStyle = INK; g.fill();
+    g.beginPath(); g.arc(cx + s * 46 + 9, hy + 8, 5, 0, Math.PI * 2); g.fillStyle = "#ffffff"; g.fill(); }
+  // nose + mouth
+  g.beginPath(); g.ellipse(cx, hy + R * 0.36, 20, 14, 0, 0, Math.PI * 2); g.fillStyle = nose; g.fill();
+  const my = hy + R * 0.55;
+  if (e === "grin" || e === "laugh" || e === "happy") { g.beginPath(); g.moveTo(cx - 34, my - 6); g.quadraticCurveTo(cx, my + 44, cx + 34, my - 6); g.closePath(); g.fillStyle = "#5a1d26"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); }
+  else if (e === "shock") { g.beginPath(); g.ellipse(cx, my + 8, 14, 18, 0, 0, Math.PI * 2); g.fillStyle = "#5a1d26"; g.fill(); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); }
+  else { g.beginPath(); g.moveTo(cx - 26, my); g.quadraticCurveTo(cx - 12, my + 14, cx, my); g.quadraticCurveTo(cx + 12, my + 14, cx + 26, my); g.lineWidth = 6; g.strokeStyle = INK; g.stroke(); }
+  if (a === "cat") for (const s of [-1, 1]) for (const k of [-1, 1]) { g.beginPath(); g.moveTo(cx + s * 60, hy + R * 0.4 + k * 10); g.lineTo(cx + s * 140, hy + R * 0.33 + k * 22); g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); }
 };

@@ -89,3 +89,6 @@ lacedmedia "Never place your CTAs at the end" (56k views).
 - Owner's routine: reply to every comment in the first hour, heart every comment, reply with a question; Community post
   2-3x a week; every new video goes in the "Gaming Myths" playlist; channel description: "100 gaming myths - proven true
   or false. A new one every day."
+- PROPS AND LIFE (owner request 12 Dec): every scene is dressed with lots of props (at least 8-10 objects in view: posters,
+  plants, screens, boxes, signs, crowd, birds, clouds) and something always moves in the background (flags, screens, people,
+  cash, confetti, steam). No empty walls or empty floors.
