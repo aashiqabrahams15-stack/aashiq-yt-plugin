@@ -38,7 +38,7 @@ export const Obby: React.FC<{ t: number }> = ({ t }) => {
       {/* the void: glowing "lava" sheet far below */}
       <mesh position={[0, -14, -15]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[400, 400]} /><meshBasicMaterial color="#ff6a2a" toneMapped={false} /></mesh>
       <Tree p={[-3.6, 0, -3.4]} /><Tree p={[3.8, 0, 2.6]} k={1} /><Tree p={[-4, 0, 3.6]} k={1} /><Tree p={[-4.4, -0.4, -37]} /><Tree p={[4.6, -0.4, -40]} k={1} />
-      <Sign p={[2.6, 0, -3.6]} s="SPWAN" c="#2f7de0" ry={-0.3} />{/* spot the mistake: SPAWN spelt wrong */}
+      <Sign p={[-3.2, 0, -1.2]} s="SPWAN" c="#2f7de0" ry={0.35} />{/* spot the mistake: SPAWN spelt wrong */}
       <Sign p={[-2.2, -0.4, -35]} s="FINISH" c="#36b856" ry={0.2} />
       <Box p={[2.8, 0.4, 3.2]} s={[0.8, 0.8, 0.8]} c="#c08a40" /><Box p={[3.5, 0.3, 3.4]} s={[0.6, 0.6, 0.6]} c="#a8743a" />
       <Box p={[-3.0, 0.25, 0.8]} s={[0.5, 0.5, 0.5]} c="#e8423a" /><Box p={[-2.5, 0.2, 1.4]} s={[0.4, 0.4, 0.4]} c="#2f7de0" />
