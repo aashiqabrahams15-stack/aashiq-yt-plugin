@@ -77,7 +77,7 @@ lacedmedia "Never place your CTAs at the end" (56k views).
 - Cuts: a new picture about every second (FIFA: 29 cuts in 28 s). Shots longer than 1.4 s get a second angle halfway.
 
 ## Engagement system (approved 12 Dec 2026) - in EVERY video from myth #11
-- MASCOT "Quirk" (engine/app/src/engine/mascot.ts: yellow TQ cap, purple shirt) appears in every video: reacts at the snapback
+- MASCOT "Quirk" the RACCOON (engine/app/src/engine/mascot.ts QUIRK: yellow TQ cap, red shirt, bandit mask, striped tail) appears in every video: reacts at the snapback
   (line 2) and in the ending shot. Same look every time.
 - SERIES BADGE: last 2 s on screen "MYTH #N / 100 · FOLLOW FOR #N+1" (Overlay prop series=N). On screen only, no voice.
 - YOU VOTED: when a video was picked by the pinned-comment vote, show "YOU VOTED: X" for 2 s after the hook (Overlay prop voted).
