@@ -28,3 +28,6 @@ Coin: on the yellow platform behind the running avatar, about 0:05.6–0:07.7. M
 ## Sources
 Wikipedia "Roblox oof"; PC Gamer: the oof was borrowed from Messiah (2000), sound by Tommy Tallarico; Kotaku + Digital Music News:
 2020 licensing deal, developers paid about 100 Robux (~$1) to use it, removed July 2022; Windows Central: the oof returned after about three years.
+
+## Status
+Scheduled via vidIQ on 12 Dec: postId 2b28dba3-d403-4e77-b0c6-266b78071b8c, YouTube public at Sun 13 Dec 2026 16:30 SAST.
