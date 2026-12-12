@@ -12,7 +12,7 @@ Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after 
 8. Comment prompt (CTA) at about 60%
 9. Ending = a two-sided "be honest" question that loops back into line 1
 10. Length 20-30 s
-11. Voice: ElevenLabs Liam, about 3.8-4 words per second, no mistakes, no long gaps
+11. Voice: ElevenLabs Liam, about 3.8-4 words per second, no mistakes, no pause longer than 0.6 s
 12. Series line: "Gaming myth #N — follow for #N+1"
 
 ## B. After the render (picture, sound, engagement)

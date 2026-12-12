@@ -10,6 +10,6 @@
 8. ✅ CTA "COMMENT: OOF OR NEW SOUND?" from "deleted" (~66%, the strongest moment near 60%)
 9. ✅ "So be honest, what's the real Roblox death sound?" → loops into "What if Roblox's oof sound…"
 10. ✅ 27.7 s
-11. ✅ Liam (ElevenLabs), 110 words in 27.4 s = 4.0 words/s, take 1 of 2 (tighter gaps)
+11. ✅ Liam (ElevenLabs), 110 words in 27.4 s = 4.0 words/s (Creeper 3.8), longest pause 0.49 s
 12. ✅ "Gaming myth #11 — follow for #12" (post kit)
 ## B. After the render — filled in after the glitch check

@@ -7,3 +7,6 @@ The cloud computer is wiped between sessions. On 11 Dec 2026 a whole project was
 3. Finished videos (mp4/png, too big for git) go to the user's Google Drive AND are sent in chat; git keeps only the code, scripts and post kits.
 4. Read `truequirks/rules/CHANNEL_RULES.md` and `truequirks/rules/voice.md` before writing any script.
 5. The owner is a beginner in South Africa: simple English, click-by-click steps, never invent facts, halal content.
+6. NO VIDEO IS SENT OR POSTED until every item in `truequirks/rules/PREFLIGHT_CHECKLIST.md` is ticked ✅ in
+   `truequirks/videos/<name>/CHECKLIST.md` (hook, voice speed and pauses, bright colours, a new picture every second,
+   0 glitches, coin, Quirk, badge, sound level, thumbnail, post kit). Show the owner the ticked list with the video.
