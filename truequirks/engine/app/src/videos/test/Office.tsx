@@ -6,6 +6,7 @@ import { Toon3D } from "../../engine/Toon3D";
 import { Ink } from "../../engine/Ink";
 import { Overlay } from "../../engine/Overlay";
 import { glide } from "../../engine/cam";
+import { QUIRK } from "../../engine/mascot";
 
 const M: React.FC<{ c: string; r?: number }> = ({ c, r = 0.9 }) => <meshStandardMaterial color={c} roughness={r} metalness={0} />;
 const Box: React.FC<{ p: [number, number, number]; s: [number, number, number]; c: string; r?: number }> = ({ p, s, c, r }) => (
@@ -40,8 +41,9 @@ export const Office: React.FC = () => {
         <Box p={[-0.6, 1.9, -2.43]} s={[0.6, 0.8, 0.02]} c="#22336a" />
         <Box p={[2.3, 2.0, -2.43]} s={[0.5, 0.6, 0.02]} c="#e8b020" />
         <Toon3D look={{ shirt: "#2f5aa8", hair: "#141218" }} expr="bored" pose="stand" at={[0.0, 0, -0.6]} height={1.7} />
+        <Toon3D look={QUIRK} expr="grin" pose="point" at={[1.0, 0, 0.2]} height={1.6} seed={4} />
       </Scene3D>
-      <Overlay words={[{ w: "in", s: 0.5, e: 0.7, line: 0 }, { w: "1981", s: 0.7, e: 2.5, line: 0 }]} labels={[{ at: 26, until: 90, title: "1981", joke: "NO BUDGET. NO PIXELS.", color: "#1f6ae0" }]} hook={["WHAT IF", "MARIO'S MUSTACHE", "WAS A PIXEL TRICK?"]} hookUntil={25} highlight={["1981"]} />
+      <Overlay words={[{ w: "in", s: 0.5, e: 0.7, line: 0 }, { w: "1981", s: 0.7, e: 2.5, line: 0 }]} labels={[{ at: 26, until: 90, title: "1981", joke: "NO BUDGET. NO PIXELS.", color: "#1f6ae0" }]} hook={["WHAT IF", "MARIO'S MUSTACHE", "WAS A PIXEL TRICK?"]} hookUntil={25} highlight={["1981"]} voted="LUIGI" series={11} />
     </AbsoluteFill>
   );
 };

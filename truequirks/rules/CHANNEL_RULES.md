@@ -75,3 +75,17 @@ lacedmedia "Never place your CTAs at the end" (56k views).
 - Niche outliers this week (Studio > Research): 3D cartoon "why" true stories - "Why This Soldier Painted His Jeep Pink" 31k in 8 h,
   "They Timed Their Air With An Egg Timer" 24k, "This Bank Was Built With Bricks Sent By Mail" 20k. Same look as ours; "Why ..." titles.
 - Cuts: a new picture about every second (FIFA: 29 cuts in 28 s). Shots longer than 1.4 s get a second angle halfway.
+
+## Engagement system (approved 12 Dec 2026) - in EVERY video from myth #11
+- MASCOT "Quirk" (engine/app/src/engine/mascot.ts: yellow TQ cap, purple shirt) appears in every video: reacts at the snapback
+  (line 2) and in the ending shot. Same look every time.
+- SERIES BADGE: last 2 s on screen "MYTH #N / 100 · FOLLOW FOR #N+1" (Overlay prop series=N). On screen only, no voice.
+- YOU VOTED: when a video was picked by the pinned-comment vote, show "YOU VOTED: X" for 2 s after the hook (Overlay prop voted).
+- COMMENT WARS: the ending question has two sides people argue about (✅/❌, A or B) - never a plain "what do you think".
+- SPOT THE MISTAKE: one small deliberate VISUAL slip per video (wrong hat colour, extra letter on a sign) + pinned comment
+  "Did you spot what's wrong? 👀". Never a wrong fact in the voice or captions.
+- PART 2 AT 1,000 LIKES: only for stories that really have a part 2 we will make. Never fake it.
+- GOLD QUIRKER: find the TQ coin in 10 videos = Gold Quirker. Shout out the fastest finders in the next pinned comment.
+- Owner's routine: reply to every comment in the first hour, heart every comment, reply with a question; Community post
+  2-3x a week; every new video goes in the "Gaming Myths" playlist; channel description: "100 gaming myths - proven true
+  or false. A new one every day."

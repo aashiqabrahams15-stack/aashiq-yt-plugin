@@ -1,7 +1,7 @@
 // The True Quirks character: big round head, bean-shaped body with buttons, thin ink limbs (matches the Mario/Creeper videos).
 export type Expr = "neutral" | "smile" | "happy" | "grin" | "shock" | "angry" | "sad" | "laugh" | "smug" | "nervous" | "bored";
 export type Pose = "stand" | "point" | "armsUp" | "hold" | "shrug" | "walk" | "cheer" | "sit";
-export type Look = { shirt: string; skin?: string; hair?: string; tie?: string; glasses?: boolean; number?: string; beard?: string; buttons?: boolean; pants?: string };
+export type Look = { cap?: string; shirt: string; skin?: string; hair?: string; tie?: string; glasses?: boolean; number?: string; beard?: string; buttons?: boolean; pants?: string };
 export const W = 512, H = 1024; // design canvas; feet at y = 990
 const INK = "#221c38"; // dark navy-plum, like the old videos
 type P = [number, number];
@@ -53,6 +53,10 @@ export const drawToon = (g: CanvasRenderingContext2D, L: Look, e: Expr, pose: Po
     g.beginPath(); g.moveTo(cx - R * 1.1, hy + 10); g.quadraticCurveTo(cx - R * 0.9, hy - 70, cx, hy - 62); g.quadraticCurveTo(cx + R * 0.9, hy - 70, cx + R * 1.1, hy + 10);
     g.lineTo(cx + R * 1.1, hy - R - 10); g.lineTo(cx - R * 1.1, hy - R - 10); g.closePath(); g.fillStyle = L.hair; g.fill(); g.restore(); }
   ell(g, cx, hy, R * 1.03, R, null, 12);
+  if (L.cap) { // the mascot's cap: dome + brim + "TQ"
+    g.beginPath(); g.ellipse(cx, hy - 48, R * 1.04, R * 0.72, 0, Math.PI, Math.PI * 2); g.closePath(); g.fillStyle = L.cap; g.fill(); g.lineWidth = 11; g.strokeStyle = INK; g.stroke();
+    g.beginPath(); g.ellipse(cx + 95, hy - 50, 120, 26, -0.08, 0, Math.PI * 2); g.fillStyle = L.cap; g.fill(); g.stroke();
+    g.font = '900 88px "Montserrat", sans-serif'; g.textAlign = "center"; g.lineWidth = 9; g.strokeStyle = INK; g.strokeText("TQ", cx - 10, hy - 82); g.fillStyle = "#ffffff"; g.fillText("TQ", cx - 10, hy - 82); }
   if (L.beard) { g.beginPath(); g.moveTo(cx - 22, hy + 100); g.lineTo(cx + 22, hy + 100); g.lineTo(cx, hy + 146); g.closePath(); g.fillStyle = L.beard; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
     curve(g, [cx - 40, hy + 66], [cx, hy + 54], [cx + 40, hy + 66], 10, L.beard); }
   face(g, cx, hy + 30, e, blink);
