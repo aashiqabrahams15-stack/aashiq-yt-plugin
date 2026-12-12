@@ -92,3 +92,11 @@ lacedmedia "Never place your CTAs at the end" (56k views).
 - PROPS AND LIFE (owner request 12 Dec): every scene is dressed with lots of props (at least 8-10 objects in view: posters,
   plants, screens, boxes, signs, crowd, birds, clouds) and something always moves in the background (flags, screens, people,
   cash, confetti, steam). No empty walls or empty floors.
+
+## Plan for 13 Dec 2026 (where we stopped)
+- Roblox "oof" (myth #11) scheduled Sun 13 Dec 16:30 via vidIQ (postId 2b28dba3-...). Owner pins the coin comment.
+- FIFA 1.1k + Mario Kart 1.2k flopped. Pattern: hits = a famous CHARACTER's look was an accident (Creeper 22k, Mario mustache 13.8k);
+  flops = company/business stories (Sega logo, blue shell design, FIFA licence). Next topics: Kirby placeholder, Mario's cap, Luigi recolour, Pac-Man pizza (verify facts first).
+- Owner will send the Creeper mp4 (YouTube blocks downloads here) -> match its speech pace, sound effects and music level.
+- Owner will install Blender (free) on their PC (GTX 1650, 4 GB) and connect Remote Control -> build ONE EEVEE test scene first, compare with the current engine.
+- Waiting on: "stayed to watch" screenshots for FIFA and Mario Kart.
