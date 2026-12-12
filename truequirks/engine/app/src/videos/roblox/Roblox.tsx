@@ -199,8 +199,7 @@ export const Roblox: React.FC = () => {
 // for the sound mix and the glitch check: every planned cut, and the sound effects (seconds)
 export const CUTS = [...SHOTS.map((s) => s.from).slice(1), OOF1 + 18].sort((a, b) => a - b);
 export const EVENTS = [
-  // whoosh only on the big scene changes, never on every cut (owner: constant swooshing is annoying)
-  ...[S(2), S(3), S(6), S(10), S(14), S(18)].map((c) => ({ t: c / 30 - 0.08, k: "whoosh", g: 0.45 })),
+  // no whoosh sounds at all (owner rule 12 Dec 2026)
   ...HITS.map((h) => ({ t: h / 30, k: "hit", g: 0.8 })),
   ...LABELS.map((l) => ({ t: l.at / 30, k: "pop", g: 0.6 })),
   { t: W("wasn't") / 30, k: "stamp", g: 0.9 }, { t: W("2022") / 30, k: "stamp", g: 0.9 }, { t: W("deleted") / 30 + 0.1, k: "stamp", g: 0.8 },

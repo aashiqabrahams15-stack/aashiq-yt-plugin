@@ -23,7 +23,7 @@
 20. ✅ "MYTH #11 / 100 · FOLLOW FOR #12" in the last 2 s
 21. ✅ TQ coin on the yellow platform, 0:05.6-0:07.7
 22. ✅ Spot the mistake: the blue "SPWAN" sign (visible at the start pad shots)
-23. ✅ Original chiptune music + 39 sound effects (whoosh only on the 6 big scene changes, owner feedback); -14.0 LUFS, true peak -2.2 dBFS; music ducks under Liam
+23. ✅ Original chiptune music + 33 sound effects (no whoosh sounds at all, owner rule); -14.0 LUFS, true peak -2.2 dBFS; music ducks under Liam
 24. ✅ qa.py: 0 problems (first render found a camera clipping into an avatar at 0:17 and a hard screen swap at 0:11 -> both fixed and re-rendered)
 25. ✅ Every-10th-frame sheet checked by eye: nothing cut off, no text over faces, no broken frames
 26. ✅ Thumbnail: shocked hero face + "OOF WASN'T ROBLOX'S?!", readable at phone size

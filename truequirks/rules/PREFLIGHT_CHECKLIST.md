@@ -26,7 +26,7 @@ Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after 
 20. Series badge "MYTH #N / 100 · FOLLOW FOR #N+1" in the last 2 s
 21. Hidden TQ coin (1-2 s, easy to miss)
 22. One small visual "spot the mistake" (never a wrong fact)
-23. Original music + sound effects, -14 LUFS, voice clear over music; whoosh ONLY on big scene changes (max ~6), never on every cut
+23. Original music + sound effects, -14 LUFS, voice clear over music; NO whoosh/swoosh sounds at all (owner rule)
 24. Glitch check (qa.py): 0 black/white frames, 0 jumps, 0 frozen, sound and picture same length
 25. Every-10th-frame sheet looked at by eye: no cut-off text, no text over faces
 26. Thumbnail: big face/object + 3-4 words, readable small
