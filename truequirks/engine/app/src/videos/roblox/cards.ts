@@ -19,8 +19,9 @@ export const deal = (g: G) => { rect(g, 20, 20, 360, 460, "#fbf8ee", 10); txt(g,
 export const question = (g: G) => { txt(g, "?!", 150, 150, 220, "#ffd23a", 22); };
 export const which = (g: G) => { txt(g, "OOF", 220, 150, 170, "#ffd23a", 18); txt(g, "OR", 400, 300, 90, "#ffffff", 12); txt(g, "NEW?", 560, 450, 150, "#2f7de0", 16); };
 /** CRT screen: the old PC game title (our own drawing of a title card, not game art) */
-export const crt = (k: number) => (g: G) => { g.fillStyle = "#0a0812"; g.fillRect(0, 0, 640, 480); for (let y = 0; y < 480; y += 6) { g.fillStyle = "rgba(255,255,255,0.05)"; g.fillRect(0, y, 640, 2); }
+export const crt = (k: number, fade = 1) => (g: G) => { g.fillStyle = "#0a0812"; g.fillRect(0, 0, 640, 480); for (let y = 0; y < 480; y += 6) { g.fillStyle = "rgba(255,255,255,0.05)"; g.fillRect(0, y, 640, 2); }
   if (k === 0) { txt(g, "LOADING...", 320, 240, 60, "#3aff6a", 0); return; }
-  txt(g, "MESSIAH", 320, 190, 110, "#f2c230", 10, "#5a2a00"); txt(g, "PC  •  2000", 320, 300, 52, "#ffffff", 0); txt(g, "PRESS START", 320, 410, 38, k % 2 ? "#3aff6a" : "#0a0812", 0); };
+  if (fade < 1) { g.globalAlpha = 1 - fade; txt(g, "LOADING...", 320, 240, 60, "#3aff6a", 0); g.globalAlpha = fade; }
+  txt(g, "MESSIAH", 320, 190, 110, "#f2c230", 10, "#5a2a00"); txt(g, "PC  •  2000", 320, 300, 52, "#ffffff", 0); txt(g, "PRESS START", 320, 410, 38, k % 2 ? "#3aff6a" : "#0a0812", 0); g.globalAlpha = 1; };
 export const waveform = (ph: number) => (g: G) => { g.fillStyle = "#101828"; g.fillRect(0, 0, 600, 300); g.strokeStyle = "#3aff6a"; g.lineWidth = 6; g.beginPath();
   for (let x = 0; x < 600; x += 6) g.lineTo(x, 150 + Math.sin(x * 0.05 + ph) * 90 * Math.exp(-((x - 300) ** 2) / 20000)); g.stroke(); txt(g, "OOF.WAV", 300, 40, 34, "#ffffff", 0); };

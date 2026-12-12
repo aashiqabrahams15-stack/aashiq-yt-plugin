@@ -62,7 +62,8 @@ const PLAN: [number, (t: number, d: number) => Cam, ((t: number, d: number) => C
   [W("its"), (t) => push({ pos: O(0.6, 1.5, 0.8), look: O(-1.0, 1.25, -2.3), fov: 42, roll: -0.03 }, t, 0, 0.005)],
   [W("wanted"), (t) => push({ pos: O(-2.8, 1.6, -0.2), look: O(-1.0, 1.3, -2.3), fov: 44, roll: 0.04 }, t, 0, 0.005)],
   [W("so"), (t, d) => glide({ pos: [0, 1.8, 9.0], look: [0, 1.4, 1.0], fov: 50 }, { pos: [0.5, 1.7, 7.6], look: [0, 1.5, 1.0], fov: 48, roll: -0.03 }, t, 0, d)],
-  [W("creators"), (t) => { const a = -0.5 + t * 0.008; return { pos: [Math.sin(a) * 6.2, 2.0, 1 + Math.cos(a) * 6.2], look: [0, 1.6, 1.0], fov: 46, roll: 0.03 }; }],
+  [W("creators"), (t) => { const a = -0.5 + t * 0.008; return { pos: [Math.sin(a) * 6.2, 2.0, 1 + Math.cos(a) * 6.2], look: [0, 1.6, 1.0], fov: 46, roll: 0.03 }; },
+    (t) => push({ pos: [2.2, 2.7, 6.8], look: [0, 2.0, 1.0], fov: 46, roll: -0.03 }, t, 0, 0.005)],
   [W("then"), (t) => push({ pos: [0, 2.0, 6.4], look: [0, 2.2, 1.0], fov: 44, roll: -0.03 }, t, 0, 0.006)],
   [W("deleted"), (t) => push({ pos: [0.3, 2.1, 8.2], look: [0, 1.75, 1.2], fov: 50, roll: 0.05 }, t, 0, 0.006)],
   [W("millions"), (t, d) => glide({ pos: [0, 5.5, -26], look: [0, 1.2, -38], fov: 50 }, { pos: [2.5, 3.2, -30], look: [0, 1.3, -38], fov: 46, roll: 0.03 }, t, 0, d)],
@@ -114,8 +115,8 @@ export const Roblox: React.FC = () => {
   const f = useCurrentFrame();
   const shot = shotAt(SHOTS, f), cam = shot.cam(f);
   const dofKey = Math.max(...Object.keys(DOF).map(Number).filter((k) => k <= f)); const [focus, blur] = DOF[dofKey];
-  const crtK = f < S(8) ? (f < W("messiah") - 8 ? 0 : 1 + (Math.floor(f / 12) % 2)) : -1;
-  const screen = crtK >= 0 ? canvasTex("crt" + crtK, 640, 480, C.crt(crtK)) : canvasTex("wave" + (f % 6), 600, 300, C.waveform(f * 0.4));
+  const crtK = f < S(8) ? (f < W("messiah") - 8 ? 0 : 1 + (Math.floor(f / 12) % 2)) : -1, crtFade = Math.min(1, Math.max(0, (f - W("messiah") + 8) / 6));
+  const screen = crtK >= 0 ? canvasTex("crt" + crtK + "_" + Math.round(crtFade * 6), 640, 480, C.crt(crtK, crtFade)) : canvasTex("wave" + (f % 6), 600, 300, C.waveform(f * 0.4));
   const hook = f < S(1) ? hookAv(f) : f >= T - 25 ? hookAv(0) : null;
   const run = f >= S(3) && f < S(6) ? runAv(f) : null;
   const inPc = (f >= S(2) && f < S(3)) || (f >= S(6) && f < S(10));
