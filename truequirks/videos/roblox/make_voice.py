@@ -1,6 +1,6 @@
 # words_raw.json (ElevenLabs timings) -> sped-up voice48.wav + public/roblox/voice.json
 import json, re, subprocess, os
-K = 1.42
+K = 1.35
 raw = json.load(open("words_raw.json")); out = []; line = 0
 for w, s, e in raw:
     out.append({"w": re.sub(r"[^\w'$]", "", w), "s": round(s / K, 3), "e": round(e / K, 3), "line": line})
