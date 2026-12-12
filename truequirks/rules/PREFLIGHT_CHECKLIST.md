@@ -1,0 +1,33 @@
+# Pre-flight checklist: EVERY video, ticked in writing before it can air (owner's rule, 12 Dec 2026)
+Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after the render. Any ❌ = fix it, never post it.
+
+## A. Before building (topic, script, voice)
+1. Famous game everyone knows, named in the first 2-3 words
+2. Topic demand: other channels' videos on it have 100k+ views (search YouTube, sort by views)
+3. "Mistake / accident / hidden secret" shape (like Creeper 22k, Mario 13.8k)
+4. Facts proven, sources listed; no invented facts; halal
+5. Hook: starts "What if", 12 words or fewer, makes you need the answer
+6. Triple hook: context (line 1) + lean + SNAPBACK in line 2
+7. Every line answers the last question and opens a new one (open/close loops)
+8. Comment prompt (CTA) at about 60%
+9. Ending = a two-sided "be honest" question that loops back into line 1
+10. Length 20-30 s
+11. Voice: ElevenLabs Liam, about 3.8-4 words per second, no mistakes, no long gaps
+12. Series line: "Gaming myth #N — follow for #N+1"
+
+## B. After the render (picture, sound, engagement)
+13. 1080x1920, 30 frames per second
+14. WHAT IF hook text on screen from 0.1 s, famous thing visible in frame 1
+15. A new picture about every second (cuts + moving camera), camera never stops
+16. Bright colours, the classic True Quirks look (ink lines, bean characters, boxed labels, 2-word captions)
+17. 8-10+ props in view, something moving in the background
+18. Labels with a joke line on each beat; captions match the voice
+19. Quirk the raccoon reacts at the snapback and at the ending
+20. Series badge "MYTH #N / 100 · FOLLOW FOR #N+1" in the last 2 s
+21. Hidden TQ coin (1-2 s, easy to miss)
+22. One small visual "spot the mistake" (never a wrong fact)
+23. Original music + sound effects, -14 LUFS, voice clear over music
+24. Glitch check (qa.py): 0 black/white frames, 0 jumps, 0 frozen, sound and picture same length
+25. Every-10th-frame sheet looked at by eye: no cut-off text, no text over faces
+26. Thumbnail: big face/object + 3-4 words, readable small
+27. Post kit: title, description with sources, tags, pinned comment (coin + vote + Gold Quirker), post time 16:30
