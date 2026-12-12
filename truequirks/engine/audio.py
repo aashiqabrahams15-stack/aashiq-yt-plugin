@@ -13,28 +13,9 @@ def filt(x, kind, f): return sosfilt(butter(2, f, kind, fs=SR, output="sos"), x)
 def put(buf, x, at, g=1.0):
     i = int(at * SR); j = min(len(buf), i + len(x));
     if i < len(buf): buf[i:j] += x[: j - i] * g
-# ---- music: 104 bpm, A minor, kick/snare/hats + bass + chord stabs (all synthesized, original)
-bpm = 104; beat = 60 / bpm; music = np.zeros(N)
-kick = np.sin(2 * np.pi * (50 + 120 * np.exp(-t_(0.35) * 30)) * t_(0.35)) * env(int(0.35 * SR), 0.002, 0.12)
-snare = filt(rng.standard_normal(int(0.25 * SR)), "highpass", 1200) * env(int(0.25 * SR), 0.001, 0.07) * 0.6 + np.sin(2 * np.pi * 190 * t_(0.25)) * env(int(0.25 * SR), 0.001, 0.05) * 0.4
-hat = filt(rng.standard_normal(int(0.06 * SR)), "highpass", 7000) * env(int(0.06 * SR), 0.001, 0.015) * 0.35
-roots = [55.0, 43.65, 65.41, 49.0]  # A, F, C, G (bass)
-chords = [[220, 261.6, 329.6], [174.6, 220, 261.6], [261.6, 329.6, 392], [196, 246.9, 293.7]]
-nb = int(dur / beat) + 1
-for b in range(nb):
-    at = b * beat; bar = (b // 4) % 4
-    if b % 4 in (0, 2) or (b % 8 == 7): put(music, kick, at, 0.9)
-    if b % 4 in (1, 3): put(music, snare, at, 0.55)
-    for h in (0, 0.5): put(music, hat, at + h * beat, 0.5 if h else 0.3)
-    bn = int(beat * 0.9 * SR); tb = np.arange(bn) / SR; f0 = roots[bar]
-    bass = np.sign(np.sin(2 * np.pi * f0 * tb)) * 0.5 + np.sin(2 * np.pi * f0 * tb); put(music, filt(bass, "lowpass", 400) * env(bn, 0.005, 0.25), at, 0.35)
-    if b % 2 == 0:
-        sn = int(beat * 0.45 * SR); ts = np.arange(sn) / SR
-        stab = sum(np.sign(np.sin(2 * np.pi * f * ts)) * 0.3 + np.sin(2 * np.pi * f * 2 * ts) * 0.2 for f in chords[bar])
-        put(music, filt(stab, "lowpass", 2500) * env(sn, 0.003, 0.09), at + (0.5 * beat if b % 4 == 2 else 0), 0.10)
-    if b % 4 == 3:  # little pluck melody
-        for k, nf in enumerate([440, 523.3, 659.3, 587.3]):
-            pn = int(0.12 * SR); put(music, np.sin(2 * np.pi * nf * np.arange(pn) / SR) * env(pn, 0.002, 0.05), at + k * beat / 4, 0.06)
+# ---- music: original synthesized track, style from env MUSIC (dark|bouncy|chiptune|funky), see music.py
+import os; from music import make_music
+music = make_music(os.environ.get("MUSIC", "dark"), dur) * 0.55
 # ---- sound effects
 def sfx(k):
     if k == "whoosh":
