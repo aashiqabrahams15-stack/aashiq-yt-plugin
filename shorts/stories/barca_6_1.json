@@ -178,8 +178,7 @@
    "screenSub": "PSG v BARÇA · 1ST LEG",
    "screenSize": 230,
    "cams": [
-    "p0",
-    "push"
+    "wide"
    ],
    "players": [
     {
@@ -304,7 +303,9 @@
     "barca",
     "psg"
    ],
-   "minute": "3'"
+   "minute": "3'",
+   "board": "CAMP NOU",
+   "boardColor": "#a50044"
   },
   {
    "text": "Own goal! 2-0!",
@@ -335,7 +336,7 @@
    ],
    "stamp": "OWN GOAL!",
    "stamp_on": "Own",
-   "stampY": 300,
+   "stampY": 440,
    "mood": "hype",
    "score3d": "2-0",
    "score3d_on": "2-0",
@@ -401,7 +402,9 @@
     "barca",
     "psg"
    ],
-   "minute": "50'"
+   "minute": "50'",
+   "board": "CAMP NOU",
+   "boardColor": "#a50044"
   },
   {
    "text": "But then... Cavani scores for PSG.",
@@ -433,7 +436,7 @@
    "stamp": "3-1",
    "stamp_on": "Cavani",
    "stampColor": "#ffd21f",
-   "stampY": 300,
+   "stampY": 640,
    "mood": "hype",
    "score": [
     "BARÇA",
@@ -586,7 +589,9 @@
     "barca",
     "psg"
    ],
-   "minute": "90+1'"
+   "minute": "90+1'",
+   "board": "CAMP NOU",
+   "boardColor": "#a50044"
   },
   {
    "text": "95 minutes. Last kick...",
@@ -675,7 +680,9 @@
    "minute": "90+5'",
    "confetti": true,
    "ball3d": true,
-   "ball3d_on": "6-1"
+   "ball3d_on": "6-1",
+   "board": "CAMP NOU",
+   "boardColor": "#a50044"
   },
   {
    "text": "The greatest comeback EVER!",
@@ -738,8 +745,7 @@
    "screenSub": "PSG v BARÇA · 1ST LEG",
    "screenSize": 230,
    "cams": [
-    "p0",
-    "push"
+    "wide"
    ],
    "players": [
     {
