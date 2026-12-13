@@ -4,3 +4,6 @@ out/
 *.mp4
 *.wav
 *.mp3
+videos/*/liam_raw.mp3
+videos/*/voice48.wav
+videos/*/v16.*
