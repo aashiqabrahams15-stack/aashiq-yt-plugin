@@ -7,3 +7,4 @@ out/
 videos/*/liam_raw.mp3
 videos/*/voice48.wav
 videos/*/v16.*
+**/videos/*/v16.*
