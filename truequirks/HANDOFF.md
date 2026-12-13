@@ -33,3 +33,6 @@ GTA 6 GOTY 4.5k | Sonic 1.2k | Mario Kart blue shell 1.2k (both flops used the s
 - Blender test scene (Ghast hook, 1 s, EEVEE, 1080x1920): truequirks/blender/ghast_test.py + run_ghast_test.bat.
   Written 13 Dec but NOT yet rendered (Blender not installed on the owner's PC yet). Renders go to videos/ghast/blender_test/ (not in git).
 - Next: build Mon Ghast video (Nether, Ghast, composer's room, cat, ocelot), run the checklist, send to owner.
+- Voice speed per video (checked 13 Dec with whisper, target 3.85 words/s like Creeper): run make_voice.py with
+  ghast 1.24, roblox2 1.36, herobrine 1.29, ut 1.28, cavegame 1.16 (NOT the default 1.35: these takes are already fast).
+- Pronunciation watch: "DynaBlocks" may sound like "Dino-blocks" (Tue); owner to listen and say if it needs a re-take.
