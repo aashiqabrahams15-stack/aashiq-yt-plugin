@@ -10,7 +10,7 @@ Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after 
 6. Triple hook: context (line 1) + lean + SNAPBACK in line 2
 7. Every line answers the last question and opens a new one (open/close loops)
 8. Comment prompt (CTA) at about 60%
-9. Ending = a two-sided "be honest" question that loops back into line 1
+9. Seamless loop (owner rule 13 Dec 2026, like FIFA): the last line runs straight into line 1, the last frame matches frame 1 (same shot, no jump), the sound ends with the video (no silence, music level the same at both ends). Check it by watching the end-to-start join after the render.
 10. Length 20-30 s
 11. Voice: ElevenLabs Liam, about 3.8-4 words per second, no mistakes, no pause longer than 0.6 s
 12. Series line: "Gaming myth #N — follow for #N+1"
