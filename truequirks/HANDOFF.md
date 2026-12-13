@@ -26,7 +26,7 @@ GTA 6 GOTY 4.5k | Sonic 1.2k | Mario Kart blue shell 1.2k (both flops used the s
 ## Where we stopped (13 Dec 2026, evening)
 - Roblox oof (#11) live since 13 Dec 16:30.
 - Week 14-18 Dec: scripts approved. Liam voices recorded for Mon Ghast (videos/ghast), Tue Roblox-school (videos/roblox2),
-  Thu Ultimate Team (videos/ut). Wed Herobrine + Fri Cave Game were still generating at ElevenLabs (check the ElevenLabs history).
+  Thu Ultimate Team (videos/ut), Wed Herobrine (videos/herobrine), Fri Cave Game (videos/cavegame): ALL 5 DONE, also sent to the owner in chat.
   liam_raw.mp3 files are NOT in git (too big): if missing, re-download from ElevenLabs history or regenerate.
 - Voice timing: python3 truequirks/engine/make_voice.py <name>  (needs videos/<name>/script.txt + liam_raw.mp3).
 - Engine: truequirks/engine/app (Remotion + three.js). Roblox.tsx is the best example of a finished video. Ink now has `glow`.
