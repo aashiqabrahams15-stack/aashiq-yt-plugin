@@ -22,3 +22,11 @@ default (override with `"subscribe": [a, b]`, or `false` for none). Put `ask` on
 
 ## 4. Ending
 Last line flows straight back into the first line (loop), never "thanks for watching".
+
+## 5. Lesson from our own numbers (Dec 2026)
+Stayed to watch: Liverpool 7-0 and Messi/Yamal 61%, Kanté 38%.
+Kanté opened on a calm "name + achievement" line ("N'Golo Kanté won the World Cup...") and only hit the
+twist ~2.5s in, on a smaller name, over a calm first frame. People swiped before the twist.
+- The SHOCK goes in the first second, in words AND in the first frame ("7-0!", a baby and Messi).
+- Context (name) can ride along with the shock; it must not come before it.
+- Prefer the biggest names and rivalries; a smaller name needs an even harder first second.
