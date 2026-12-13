@@ -396,7 +396,7 @@ def out_dir():
     here = os.path.dirname(os.path.abspath(__file__)) if "__file__" in globals() else ""
     root = os.path.normpath(os.path.join(here, "..")) if here and os.path.isdir(os.path.join(here, "..", "videos")) \
         else os.path.expanduser("~")
-    d = os.path.join(root, "videos", "ghast", "blender_test")
+    d = os.environ.get("TQ_OUT") or os.path.join(root, "videos", "ghast", "blender_test")  # TQ_OUT: render to another drive
     os.makedirs(d, exist_ok=True)
     return d
 
