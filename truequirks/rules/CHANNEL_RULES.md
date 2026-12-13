@@ -101,3 +101,4 @@ lacedmedia "Never place your CTAs at the end" (56k views).
 - Owner will install Blender (free) on their PC (GTX 1650, 4 GB) and connect Remote Control -> build ONE EEVEE test scene first, compare with the current engine.
 - Waiting on: "stayed to watch" screenshots for FIFA and Mario Kart.
 - 13 Dec: Roblox oof hit 8,000 views in its first 2 hours (still 'finding its audience'). Famous in-game SOUND + 'it wasn't Roblox's' twist + wow hook (smash at 1 s) works. Make more like this.
+- 13 Dec: CORRECTION - FIFA (1.1k on day 1) is now the most viewed Short. Shorts can take off days later; never judge a video in its first 24 hours. Business stories CAN work when the game is huge (football).
