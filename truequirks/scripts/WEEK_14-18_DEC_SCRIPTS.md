@@ -18,21 +18,23 @@ So be honest… did you ever run from a sleepy cat?
 VISUAL HOOK (frame 1): dark red Nether, a giant white Ghast screams straight at the camera, a fireball shoots past; at 1 s smash-cut to a tiny cat yawning.
 CTA at ~60%: COMMENT: SCARY OR CUTE? 😱🐱
 
-## Tue 15 - Roblox Tix (myth #13) - v2 sharpened
-What if Roblox once gave you free money… then deleted it?
-Every single Tix. Gone in one day.
-You see, back then, you didn't need Robux. You logged in, you played… and Roblox paid you. In Tix.
-Free money, just for playing.
-You could even trade your Tix for Robux.
-Then, on April 14th, 2016, Roblox switched Tix off. For good.
-The Tix players had saved? Gone.
-A lot of players were furious.
-But here's the twist. Tix never came back. Not even once.
-So be honest… should Roblox bring back the free money?
-(loop: "...the free money?" -> "What if Roblox once gave you free money…")
-VISUAL HOOK (frame 1): golden Tix tickets rain on a cheering blocky player; at 1 s a giant red DELETE button slams down and every ticket vanishes.
-CTA at ~60%: COMMENT: BRING BACK TIX? ✅ or ❌
-VERIFY before voice: "Tix never came back" (still true in Dec 2026?).
+## Tue 15 - Roblox started as a school physics program (myth #13) - v3, replaces Tix
+Why replaced: Tix's twist ("never came back") was weak and its sources were low quality.
+What if Roblox started as a school science program?
+And kids turned it into something nobody planned.
+You see, in 1989, David Baszucki made a program called Interactive Physics. Built for school. Physics lessons. Experiments.
+But lots of kids didn't just do experiments.
+They used it to build fun stuff.
+Baszucki noticed. And it gave him an idea.
+A world where kids build the fun… for each other.
+Years later, he and Erik Cassel built it.
+But here's the twist. Its first name wasn't even Roblox. It was DynaBlocks.
+So be honest… did you know Roblox started as a school science program?
+(loop: "...a school science program?" -> "What if Roblox started as a school science program?")
+VISUAL HOOK (frame 1): a boring classroom blackboard full of physics formulas EXPLODES into bright Roblox-style blocks that fly at the camera.
+CTA at ~60%: COMMENT: SCHOOL OR ROBLOX? 📚🟥
+Facts + sources: Interactive Physics, Knowledge Revolution 1989 (Wikipedia: David Baszucki); "lots of kids were trying to build fun stuff" (Baszucki, Gamasutra 2010 interview);
+Erik Cassel led engineering at Interactive Physics, co-founded Roblox; beta name DynaBlocks (Wikipedia: Roblox). Never say a year for the rename.
 
 ## Wed 16 - Minecraft Herobrine (myth #14) - v2 sharpened
 What if Minecraft's scariest mob was never in the game?
@@ -40,6 +42,7 @@ And players everywhere swore they saw him.
 You see, it's late. Your world is foggy. Something's standing in the distance. Steve's body… white eyes. Herobrine.
 Sound familiar?
 People said he was Notch's dead brother, haunting the game.
+It all started with one post online.
 Players searched everywhere. Nobody ever found him.
 Because he was never coded in.
 Notch said it himself. "I don't have a dead brother. Not real. Never was."
@@ -55,8 +58,8 @@ What if Ultimate Team started as a cheap ten-dollar extra?
 And it turned into a money machine worth hundreds of millions.
 You see, you open a pack. The lights go dark. The flag drops. The club drops… and it's a bronze.
 Sound familiar?
-But FIFA 09 came out with none of this. No packs. No cards.
-Then EA dropped Ultimate Team as a download. About ten dollars. Extra.
+But FIFA 09 came out with none of this.
+Then EA dropped it as a download. Ten bucks. Extra.
 Players opened one pack… then another… then another.
 By 2016, EA's Ultimate Team modes made about 800 million dollars. In one year.
 But here's the twist. Now the mode is free. The packs aren't.
