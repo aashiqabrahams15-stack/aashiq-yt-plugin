@@ -102,3 +102,13 @@ lacedmedia "Never place your CTAs at the end" (56k views).
 - Waiting on: "stayed to watch" screenshots for FIFA and Mario Kart.
 - 13 Dec: Roblox oof hit 8,000 views in its first 2 hours (still 'finding its audience'). Famous in-game SOUND + 'it wasn't Roblox's' twist + wow hook (smash at 1 s) works. Make more like this.
 - 13 Dec: CORRECTION - FIFA (1.1k on day 1) is now the most viewed Short. Shorts can take off days later; never judge a video in its first 24 hours. Business stories CAN work when the game is huge (football).
+
+## WHAT MAKES OUR VIDEOS BOOM (from our own numbers, 13 Dec 2026) - follow this first
+Hits: FIFA 26k, Creeper 22k, Mario mustache 13.8k, Roblox oof 8k in 2 h. Flops: Sonic 1.2k, Mario Kart 1.2k.
+1. GAMES: only the 3 biggest Shorts audiences: Minecraft, Roblox, football (EA FC). No more Sonic/Mario Kart-style older games.
+2. STORY: something every player sees or hears all the time, with a "wait, really?" truth: a mistake, borrowed, deleted, or huge money.
+3. VOICE: always ElevenLabs Liam at Creeper pace (3.8 words/s). Both flops used the slow free voice (Sonic stayed-to-watch 53%).
+4. HOOK: the famous thing big in frame 1 + something dramatic within 1 second.
+5. EDIT: a new picture every second, bright colours, seamless loop.
+6. PATIENCE: never judge a video before 3 days (FIFA went from 1.1k to 26k).
+Only 7 videos of data: this is a strong pattern, not proof. Re-check every Sunday.
