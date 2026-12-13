@@ -30,4 +30,6 @@ GTA 6 GOTY 4.5k | Sonic 1.2k | Mario Kart blue shell 1.2k (both flops used the s
   liam_raw.mp3 files are NOT in git (too big): if missing, re-download from ElevenLabs history or regenerate.
 - Voice timing: python3 truequirks/engine/make_voice.py <name>  (needs videos/<name>/script.txt + liam_raw.mp3).
 - Engine: truequirks/engine/app (Remotion + three.js). Roblox.tsx is the best example of a finished video. Ink now has `glow`.
+- Blender test scene (Ghast hook, 1 s, EEVEE, 1080x1920): truequirks/blender/ghast_test.py + run_ghast_test.bat.
+  Written 13 Dec but NOT yet rendered (Blender not installed on the owner's PC yet). Renders go to videos/ghast/blender_test/ (not in git).
 - Next: build Mon Ghast video (Nether, Ghast, composer's room, cat, ocelot), run the checklist, send to owner.
