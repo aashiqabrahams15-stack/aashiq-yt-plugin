@@ -45,19 +45,21 @@ As a joke.
 So be honest… did you ever go looking for Minecraft's scariest mob?
 CTA at ~60%: COMMENT: DID YOU BELIEVE IT? 👀
 
-## Thu 17 - Ultimate Team (myth #15)
-What if Ultimate Team started as a cheap little add-on?
-Because it wasn't even in the game.
-You see, FIFA 09 came out without it. No packs. No cards. No dream team.
-Then in March 2009, EA released Ultimate Team as a download. About ten dollars. Extra.
-Open packs. Collect players. Build your team.
-And players couldn't stop.
-Every year, it came back bigger.
-Then in 2016, EA's Ultimate Team modes made about 800 million dollars. In one year.
-But here's the twist. That cheap little add-on is now built into every new game.
-So be honest… how much have you spent on packs?
-CTA at ~60%: COMMENT: HOW MANY PACKS? 💸
-Wording rule: always "Ultimate Team modes" for the $800M (FIFA + Madden + NHL).
+## Thu 17 - Ultimate Team (myth #15) - v2, more interesting (owner 13 Dec)
+What if Ultimate Team started as a cheap ten-dollar extra?
+And it turned into a money machine worth hundreds of millions.
+You see, you open a pack. The lights go dark. The flag drops. The club drops… and it's a bronze.
+Sound familiar?
+But FIFA 09 came out with none of this. No packs. No cards.
+Then EA dropped Ultimate Team as a download. About ten dollars. Extra.
+Players opened one pack… then another… then another.
+By 2016, EA's Ultimate Team modes made about 800 million dollars. In one year.
+But here's the twist. Now the mode is free. The packs aren't.
+So be honest… how much have you spent on a cheap ten-dollar extra?
+(loop: "...a cheap ten-dollar extra?" -> "What if Ultimate Team started as a cheap ten-dollar extra?")
+VISUAL HOOK (frame 1): a glowing pack bursts open, lights go dark, flag + club badge slam down, then a sad bronze card.
+CTA at ~60%: COMMENT: YOUR BEST PACK? 💸
+Wording rule: "$800M" is always "EA's Ultimate Team modes" (FIFA + Madden + NHL). Walkout = generic flag/club, never real club badges or real players.
 
 ## Fri 18 - Minecraft Cave Game (myth #16)
 What if Minecraft was almost called Cave Game?
