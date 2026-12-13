@@ -21,3 +21,4 @@ The cloud computer is wiped between sessions. On 11 Dec 2026 a whole project was
 11. Memory = this repo (rules, scripts, checklists). No extra memory plugins needed.
 12. The owner's PC: C: drive is FULL. Put everything on E: (repo in E:\TrueQuirks, renders, installs, temp files). Never ask, never use C:.
     Blender 5.3.1 portable: E:\fl studio\adlibs\blender-5.3.1-windows-x64\blender-5.3.1-windows-x64\blender.exe (run with TEMP, TMP and TQ_OUT set to E: folders).
+13. MODEL: questions, post kits, comment replies, checklists and finishing renders = Sonnet. Switch the session to Opus only to BUILD or FIX a video (set_session_model), and back to Sonnet after.
