@@ -10,3 +10,12 @@ The cloud computer is wiped between sessions. On 11 Dec 2026 a whole project was
 6. NO VIDEO IS SENT OR POSTED until every item in `truequirks/rules/PREFLIGHT_CHECKLIST.md` is ticked ✅ in
    `truequirks/videos/<name>/CHECKLIST.md` (hook, voice speed and pauses, bright colours, a new picture every second,
    0 glitches, coin, Quirk, badge, sound level, thumbnail, post kit). Show the owner the ticked list with the video.
+
+## Save usage (owner asked 13 Dec 2026; the weekly limit runs out fast)
+7. Short answers in plain, simple English: answer first, no greeting, no recap, no filler. (Not caveman grammar: the owner is a beginner.)
+   `/caveman` is installed in `.claude/skills/caveman` if the owner wants even shorter replies.
+8. Keep tool output small: always pipe long commands through `tail`/`head`/`grep`, never print whole files, logs or JSON. Render stills only for frames you will look at.
+9. One video per session: when a video is finished and saved, tell the owner to start a NEW session for the next one
+   ("Read my aashiq-yt-plugin repo rules and make <day>'s video"). Long chats re-read everything on every message.
+10. Tell the owner to use `/model` Sonnet for small jobs (comment replies, post kits, questions) and Opus only for building and fixing videos.
+11. Memory = this repo (rules, scripts, checklists). No extra memory plugins needed.
