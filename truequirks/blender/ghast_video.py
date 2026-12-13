@@ -474,7 +474,23 @@ def build():
     keys(sign, "location", [(599, (J - 1.0, 0.0, 1.9)), (606, (J - 1.0, 0.0, 2.6)), (618, (J + 1.0, 0.0, 2.6)), (624, (J + 1.0, 0.0, 1.9))])
     # ocelot bobs happily after getting the job
     keys(ocel, "location", [(1, (J + 1.0, 0, 0)), (624, (J + 1.0, 0, 0)), (628, (J + 1.0, 0, 0.25)), (632, (J + 1.0, 0, 0))])
+    # people + Quirk are drawn by the old engine as flat cartoon stickmen (channel look), not in Blender
+    for ob in bpy.data.objects:
+        if ob.name.startswith(("Runner", "Hero", "Quirk", "BangQuirk", "PlayerFill")):
+            ob.hide_render = True
     return sc
+
+def export_cam(sc, path):
+    """camera per frame for the engine, in three.js axes (x, z, -y), vertical fov in degrees."""
+    import json
+    cam = sc.camera; out = []
+    for f in range(1, END + 1):
+        sc.frame_set(f); m = cam.matrix_world; p = m.translation; d = -m.col[2].xyz
+        look = p + d * 10
+        out.append([round(v, 4) for v in (p.x, p.z, -p.y, look.x, look.z, -look.y)])
+    fov = math.degrees(2 * math.atan(18 / cam.data.lens))
+    json.dump({"fov": round(fov, 3), "frames": out}, open(path, "w"))
+    print("TQ: camera saved", path)
 
 # ---------------------------------------------------------------- run
 if __name__ == "__main__":
@@ -485,6 +501,8 @@ if __name__ == "__main__":
     if "--half" in args: sc.render.resolution_percentage = 50
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(d, "ghast_video.blend"))
     sc.render.image_settings.file_format = 'PNG'
+    if "--cam" in args:
+        export_cam(sc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "engine", "app", "public", "ghast", "cam.json"))
     if "--stills" in args:
         for f in [int(x) for x in args[args.index("--stills") + 1].split(",")]:
             sc.frame_set(f); sc.render.filepath = os.path.join(d, "check", f"f{f:03d}.png")
