@@ -67,7 +67,7 @@ def noise_rows(chars, weights):
 PAL = {
     'W': (0.95, 0.95, 0.95), 'w': (0.84, 0.84, 0.86), 'k': (0.07, 0.05, 0.05), 'g': (0.42, 0.42, 0.46),
     'r': (0.80, 0.06, 0.04), 'R': (0.45, 0.02, 0.02),
-    'n': (0.42, 0.11, 0.11), 'N': (0.30, 0.07, 0.08), 'm': (0.55, 0.19, 0.17), 'M': (0.22, 0.04, 0.05),
+    'n': (0.80, 0.12, 0.08), 'N': (0.62, 0.05, 0.06), 'm': (0.95, 0.28, 0.15), 'M': (0.48, 0.02, 0.05),
     'y': (1.0, 0.85, 0.45), 'Y': (0.95, 0.65, 0.25), 'o': (0.75, 0.45, 0.15),
     'f': (1.0, 0.95, 0.5), 'F': (1.0, 0.55, 0.05), 'h': (0.9, 0.2, 0.02),
     'p': (0.08, 0.04, 0.12), 'P': (0.15, 0.08, 0.22), 'q': (0.04, 0.02, 0.06),
@@ -185,30 +185,28 @@ def build():
     sset(ee, "volumetric_start", 0.5); sset(ee, "volumetric_end", 90.0)
     sset(ee, "use_gtao", True); sset(ee, "use_bloom", True)  # bloom only exists before 4.2
     sset(ee, "use_shadows", True); sset(ee, "shadow_ray_count", 1)
-    sset(sc.view_settings, "view_transform", 'AgX')
-    if not sset(sc.view_settings, "look", 'AgX - Punchy'):
-        sset(sc.view_settings, "look", 'Punchy')
+    sset(sc.view_settings, "view_transform", "Standard")  # Standard = bright, saturated colours (AgX washes them out)
 
     # world: very dark red, red fog that hides the far walls
     w = bpy.data.worlds.new("Nether"); sc.world = w; w.use_nodes = True
     wn = w.node_tree
-    wn.nodes["Background"].inputs["Color"].default_value = (0.035, 0.006, 0.004, 1)
+    wn.nodes["Background"].inputs["Color"].default_value = (0.14, 0.012, 0.004, 1)
     wn.nodes["Background"].inputs["Strength"].default_value = 1.0
     vol = wn.nodes.new("ShaderNodeVolumePrincipled")
-    sinput(vol, ["Color"], (1.0, 0.28, 0.16, 1)); sinput(vol, ["Density"], 0.018)
+    sinput(vol, ["Color"], (1.0, 0.22, 0.04, 1)); sinput(vol, ["Density"], 0.006)
     wn.links.new(vol.outputs["Volume"], wn.nodes["World Output"].inputs["Volume"])
 
     # textures + materials
     img = lambda n, ch, wt: pix_image(n, noise_rows(ch, wt), PAL)
     m_rack = mat_pixel("Netherrack", img("netherrack", "nNmM", [5, 4, 2, 2]), 0.9)
     m_glow = mat_emit("Glowstone", (1, 0.8, 0.4), 6.0, img("glowstone", "yYo", [4, 4, 2]))
-    m_lava = mat_emit("Lava", (1.0, 0.35, 0.03), 7.0, noise_w=True)
-    m_ghast = mat_pixel("GhastBody", img("ghast_body", "Ww", [9, 1]), 0.6, emit=0.15)
-    m_face = mat_pixel("GhastFace", pix_image("ghast_closed", GHAST_CLOSED, PAL), 0.6, emit=0.15,
+    m_lava = mat_emit("Lava", (1.0, 0.42, 0.0), 9.0, noise_w=True)
+    m_ghast = mat_pixel("GhastBody", img("ghast_body", "Ww", [9, 1]), 0.6)
+    m_face = mat_pixel("GhastFace", pix_image("ghast_closed", GHAST_CLOSED, PAL), 0.6,
                        img_b=pix_image("ghast_scream", GHAST_SCREAM, PAL))
     m_fire = mat_emit("Fireball", (1, 0.6, 0.1), 18.0, img("fireball", "fFh", [3, 4, 2]))
     m_obsid = mat_pixel("Obsidian", img("obsidian", "pPq", [5, 2, 3]), 0.25)
-    m_portal = mat_emit("Portal", (0.55, 0.1, 1.0), 5.0, noise_w=True)
+    m_portal = mat_emit("Portal", (0.7, 0.15, 1.0), 9.0, noise_w=True)
     m_stem = mat_pixel("CrimsonStem", img("crimson_stem", "sS", [1, 1]), 0.8)
     m_wart = mat_pixel("WartBlock", img("wart", "xX", [3, 1]), 0.8)
     m_shroom = mat_emit("Shroomlight", (1, 0.55, 0.2), 8.0, img("shroomlight", "FYo", [2, 3, 1]))
@@ -239,7 +237,7 @@ def build():
             ox, oy, oz = RNG.randint(-1, 1), RNG.randint(-1, 1), RNG.randint(0, 2)
             glow.append(box(gx + ox, gy + oy, 21 - oz, 22.5 - oz))
         glow.append(box(gx, gy, 21, 25))  # stalk up into the ceiling
-        L = bpy.data.lights.new("GlowLight", 'POINT'); L.energy = 2500; L.color = (1, 0.75, 0.4); L.shadow_soft_size = 1.5
+        L = bpy.data.lights.new("GlowLight", 'POINT'); L.energy = 1500; L.color = (1, 0.75, 0.4); L.shadow_soft_size = 1.5; L.use_shadow = False
         lo = bpy.data.objects.new("GlowLight", L); lo.location = (gx, gy, 19.5); sc.collection.objects.link(lo)
     boxes_object("Ceiling", ceil, [m_rack])
     boxes_object("Glowstone", glow, [m_glow])
@@ -262,7 +260,7 @@ def build():
 
     # ---- lava light from below (orange underglow on everything)
     for x, y in [(-2, 12), (-6, 8), (3, 16)]:
-        L = bpy.data.lights.new("LavaGlow", 'AREA'); L.energy = 6000; L.color = (1, 0.38, 0.08); L.size = 8
+        L = bpy.data.lights.new("LavaGlow", 'AREA'); L.energy = 6000; L.color = (1, 0.38, 0.08); L.size = 8; L.use_shadow = False
         lo = bpy.data.objects.new("LavaGlow", L); lo.location = (x, y, -0.6); sc.collection.objects.link(lo)
         lo.rotation_euler = (math.pi, 0, 0)  # area lights shine down -Z; flip to shine up
 
@@ -277,10 +275,10 @@ def build():
         tentacles.append((t, RNG.uniform(0, 6.28)))
 
     # key light: cool white from camera side so the white Ghast pops against the red
-    K = bpy.data.lights.new("Key", 'AREA'); K.energy = 9000; K.color = (0.85, 0.9, 1.0); K.size = 6
+    K = bpy.data.lights.new("Key", 'AREA'); K.energy = 2200; K.color = (0.85, 0.9, 1.0); K.size = 6
     ko = bpy.data.objects.new("Key", K); ko.location = (-6, -8, 12); sc.collection.objects.link(ko)
     tr = ko.constraints.new('TRACK_TO'); tr.target = ghast
-    R = bpy.data.lights.new("Rim", 'AREA'); R.energy = 12000; R.color = (1, 0.35, 0.1); R.size = 5
+    R = bpy.data.lights.new("Rim", 'AREA'); R.energy = 3500; R.color = (1, 0.35, 0.1); R.size = 5
     ro = bpy.data.objects.new("Rim", R); ro.location = (4, 12, 14); sc.collection.objects.link(ro)
     tr = ro.constraints.new('TRACK_TO'); tr.target = ghast
 
@@ -290,18 +288,18 @@ def build():
     flo = bpy.data.objects.new("FireLight", FL); flo.parent = fire; sc.collection.objects.link(flo)
 
     # ---- hidden TQ coin (small, on a block in the lower left of the frame)
-    boxes_object("CoinBlock", [box(-1.5, -4.0, -2, 1)], [m_rack])
-    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.26, depth=0.06, location=(-1.5, -4.0, 1.3),
+    boxes_object("CoinBlock", [box(-0.9, -4.0, -2, 1)], [m_rack])
+    bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.15, depth=0.04, location=(-0.9, -4.0, 1.18),
                                         rotation=(math.pi / 2, 0, 0))
     coin = bpy.context.object; coin.name = "TQCoin"
     gold = bpy.data.materials.new("Gold"); gold.use_nodes = True
     gb = gold.node_tree.nodes["Principled BSDF"]
     sinput(gb, ["Base Color"], (1.0, 0.72, 0.15, 1)); sinput(gb, ["Metallic"], 1.0); sinput(gb, ["Roughness"], 0.25)
     coin.data.materials.append(gold)
-    cu = bpy.data.curves.new("TQ", 'FONT'); cu.body = "TQ"; cu.size = 0.26; cu.extrude = 0.012
+    cu = bpy.data.curves.new("TQ", 'FONT'); cu.body = "TQ"; cu.size = 0.15; cu.extrude = 0.008
     cu.align_x, cu.align_y = 'CENTER', 'CENTER'
     txt = bpy.data.objects.new("TQText", cu); txt.parent = coin; sc.collection.objects.link(txt)
-    txt.location = (0, 0, 0.035); txt.rotation_euler = (0, 0, 0)  # coin's local +Z faces the camera
+    txt.location = (0, 0, 0.022); txt.rotation_euler = (0, 0, 0)  # coin's local +Z faces the camera
     dark = bpy.data.materials.new("DarkGold"); dark.use_nodes = True
     sinput(dark.node_tree.nodes["Principled BSDF"], ["Base Color"], (0.45, 0.25, 0.02, 1))
     cu.materials.append(dark)
@@ -338,7 +336,7 @@ def build():
         face.default_value = v; face.keyframe_insert("default_value", frame=f)
     for t, ph in tentacles:  # tentacles sway every frame
         for f in range(1, FRAMES + 1):
-            a = 0.18 + (0.25 if 3 <= f <= 12 else 0.0)  # thrash while screaming
+            a = 0.12 + (0.12 if 3 <= f <= 12 else 0.0)  # thrash while screaming
             key(t, "rotation_euler", f, (a * math.sin(f * 0.35 + ph), a * math.cos(f * 0.28 + ph), 0))
 
     # fireball: out of the mouth at frame 5, past the camera's right shoulder by frame 16
