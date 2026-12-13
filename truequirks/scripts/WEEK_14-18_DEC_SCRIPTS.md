@@ -2,6 +2,8 @@
 Rules: What-if hook <=12 words, snapback line 2, "You see," setup, every line opens a new question,
 twist, "be honest" ending that loops into line 1, ~100-115 words = 27-30 s with Liam at 3.8 words/s.
 On-screen CTA at ~60% (not spoken). Only facts from WEEK_14-18_DEC_STORIES.md.
+LOOP FRAME RULE (owner, like FIFA): the last 1 s glides the camera back to the exact frame-1 shot (same place, same characters, same pose),
+so the end frame = frame 1 and the video restarts with no jump. Checked frame-by-frame after render (checklist item 9).
 
 ## Mon 14 - Minecraft Ghast (myth #12) - v2 sharpened
 What if the scariest sound in Minecraft is just a sleepy cat?
@@ -16,6 +18,7 @@ So it lost the ocelot job… and became the Ghast.
 So be honest… did you ever run from a sleepy cat?
 (loop: "...a sleepy cat?" -> "What if the scariest sound in Minecraft is just a sleepy cat?")
 VISUAL HOOK (frame 1): dark red Nether, a giant white Ghast screams straight at the camera, a fireball shoots past; at 1 s smash-cut to a tiny cat yawning.
+END FRAME: glide back into the dark Nether, Ghast facing camera, mouth closed, about to scream = frame 1.
 CTA at ~60%: COMMENT: SCARY OR CUTE? 😱🐱
 
 ## Tue 15 - Roblox started as a school physics program (myth #13) - v3, replaces Tix
@@ -32,6 +35,7 @@ But here's the twist. Its first name wasn't even Roblox. It was DynaBlocks.
 So be honest… did you know Roblox started as a school science program?
 (loop: "...a school science program?" -> "What if Roblox started as a school science program?")
 VISUAL HOOK (frame 1): a boring classroom blackboard full of physics formulas EXPLODES into bright Roblox-style blocks that fly at the camera.
+END FRAME: glide back to the classroom blackboard full of formulas, blocks not yet exploded = frame 1.
 CTA at ~60%: COMMENT: SCHOOL OR ROBLOX? 📚🟥
 Facts + sources: Interactive Physics, Knowledge Revolution 1989 (Wikipedia: David Baszucki); "lots of kids were trying to build fun stuff" (Baszucki, Gamasutra 2010 interview);
 Erik Cassel led engineering at Interactive Physics, co-founded Roblox; beta name DynaBlocks (Wikipedia: Roblox). Never say a year for the rename.
@@ -50,6 +54,7 @@ But here's the twist. Mojang still jokes "Removed Herobrine" in their update not
 So be honest… did you ever look for Minecraft's scariest mob?
 (loop: "...Minecraft's scariest mob?" -> "What if Minecraft's scariest mob was never in the game?")
 VISUAL HOOK (frame 1): foggy blocky forest at night, the camera turns, two glowing white eyes snap open right at the lens; at 1 s a big "NOT REAL" stamp slams on them.
+END FRAME: glide back into the foggy night forest, eyes still closed = frame 1.
 CTA at ~60%: COMMENT: DID YOU BELIEVE IT? 👀
 Kids/halal check: spooky, not gory; it ends as "fake".
 
@@ -66,6 +71,7 @@ But here's the twist. Now the mode is free. The packs aren't.
 So be honest… how much have you spent on a cheap ten-dollar extra?
 (loop: "...a cheap ten-dollar extra?" -> "What if Ultimate Team started as a cheap ten-dollar extra?")
 VISUAL HOOK (frame 1): a glowing pack bursts open, lights go dark, flag + club badge slam down, then a sad bronze card.
+END FRAME: glide back to the closed glowing pack, lights still on = frame 1.
 CTA at ~60%: COMMENT: YOUR BEST PACK? 💸
 Wording rule: "$800M" is always "EA's Ultimate Team modes" (FIFA + Madden + NHL). Walkout = generic flag/club, never real club badges or real players.
 
@@ -82,4 +88,5 @@ But here's the twist. That tiny cave game became the best-selling video game of 
 So be honest… would you still play it if it was called Cave Game?
 (loop: "...called Cave Game?" -> "What if Minecraft was almost called Cave Game?")
 VISUAL HOOK (frame 1): the giant MINECRAFT logo in the sky cracks, its letters crash to the ground, leaving sad grey letters: CAVE GAME.
+END FRAME: glide up to the whole MINECRAFT logo in the sky, not yet cracked = frame 1.
 CTA at ~60%: COMMENT: CAVE GAME OR MINECRAFT? ⛏️
