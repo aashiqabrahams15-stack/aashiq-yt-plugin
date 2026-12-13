@@ -32,6 +32,13 @@ GTA 6 GOTY 4.5k | Sonic 1.2k | Mario Kart blue shell 1.2k (both flops used the s
 - Engine: truequirks/engine/app (Remotion + three.js). Roblox.tsx is the best example of a finished video. Ink now has `glow`.
 - Blender test scene (Ghast hook, 1 s, EEVEE, 1080x1920): truequirks/blender/ghast_test.py + run_ghast_test.bat.
   Written 13 Dec but NOT yet rendered (Blender not installed on the owner's PC yet). Renders go to videos/ghast/blender_test/ (not in git).
+- GHAST VIDEO (13 Dec, late): built on the owner's PC (repo at E:\TrueQuirks\aashiq-yt-plugin, C: is full, use E: only).
+  Blender plate: truequirks/blender/ghast_video.py renders 750 frames to E:\TrueQuirks\ghast_video\frames (people hidden in Blender).
+  Engine layer: engine/app/src/videos/ghast/Ghast.tsx (stickmen + Quirk via cam.json = Blender camera, labels, captions, CTA, badge #12).
+  Voice: E:\TrueQuirks\voices\Voice_1_Mon_Ghast.mp3 (24.9 s, already fast; NOT the cloud liam_raw take), timings by engine/sentence_times.js.
+  Music: engine/chiptune.js (Node port of music.py chiptune). Mix: E:\TrueQuirks\ghast_video\mix.wav (-15.6 LUFS).
+  TO FINISH: double-click truequirks/blender/finish_ghast.bat -> E:\TrueQuirks\ghast_video\GHAST_FINAL.mp4.
+  Then: glitch check, every-10th-frame sheet, thumbnail, fill videos/ghast/CHECKLIST.md, send to owner. Post kit: posts/ghast_POST.md.
 - Next: build Mon Ghast video (Nether, Ghast, composer's room, cat, ocelot), run the checklist, send to owner.
 - Voice speed per video (checked 13 Dec with whisper, target 3.85 words/s like Creeper): run make_voice.py with
   ghast 1.24, roblox2 1.36, herobrine 1.29, ut 1.28, cavegame 1.16 (NOT the default 1.35: these takes are already fast).
