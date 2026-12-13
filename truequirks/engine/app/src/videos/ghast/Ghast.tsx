@@ -62,11 +62,11 @@ export const Ghast: React.FC = () => {
           {/* ending "So be honest...": Quirk rides on top of the Ghast, then slides off sideways before the loop frame */}
           {f >= 673 && f < 712 && (() => {
             const u = (f - 673) / 76, gx = 0, gy = 2 + u, gz = 7.3 + 0.3 * u, slide = f >= 702 ? ((f - 702) / 9) ** 2 * 6 : 0;
-            return <Toon3D look={QUIRK} expr={f < 690 ? "smug" : "laugh"} pose="point" seed={11} height={1.4} at={B(gx + slide, gy, gz + 2.0 - slide * 0.4)} />; })()}
+            return <Toon3D look={QUIRK} expr={f < 690 ? "smug" : "laugh"} pose="point" seed={11} height={2.6} at={B(gx + slide, gy, gz + 2.0 - slide * 0.4)} />; })()}
         </Scene3D>
       </AbsoluteFill>
-      {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "THE GHAST'S SCREAM", "IS A SLEEPY CAT?"]} hookUntil={30} series={12}
-        cta={{ at: 440, until: 515, text: "COMMENT: SCARY OR CUTE? 😱🐱" }} highlight={["GHAST", "CAT", "C418", "OCELOT", "NETHER", "SCREAM"]} />}
+      {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "THE GHAST'S SCREAM", "IS A SLEEPY CAT?"]} hookUntil={30} series={12} captionTop={1220}
+        cta={{ at: 410, until: 489, text: "COMMENT: SCARY OR CUTE? 😱🐱" }} highlight={["GHAST", "CAT", "C418", "OCELOT", "NETHER", "SCREAM"]} />}
       {!getInputProps().silent && <Audio src={staticFile("ghast/mix.wav")} />}
     </AbsoluteFill>
   );

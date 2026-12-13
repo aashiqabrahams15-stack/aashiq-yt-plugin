@@ -15,7 +15,7 @@ export type Label = { at: number; until: number; title: string; joke?: string; c
 const stroke = (px: number) => `-${px}px -${px}px 0 #101828, ${px}px -${px}px 0 #101828, -${px}px ${px}px 0 #101828, ${px}px ${px}px 0 #101828, 0 ${px * 2}px ${px * 2}px rgba(0,0,0,.45)`;
 const pop = (f: number, at: number, fps: number) => spring({ frame: f - at, fps, config: { damping: 11, stiffness: 180, mass: 0.6 } });
 export type Cta = { at: number; until: number; text: string };
-export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string, string?]; hookUntil: number; highlight?: string[]; cta?: Cta; series?: number; voted?: string }> = ({ words, labels, hook, hookUntil, highlight = [], cta, series, voted }) => {
+export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string, string?]; hookUntil: number; highlight?: string[]; cta?: Cta; series?: number; voted?: string; captionTop?: number }> = ({ words, labels, hook, hookUntil, highlight = [], cta, series, voted, captionTop = 1020 }) => {
   const { durationInFrames } = useVideoConfig();
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps; // eslint-disable-line
   // captions: show the current line's words in a 3-word window, current word yellow
@@ -40,7 +40,7 @@ export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, 
         </div>
       )}
       {group.length > 0 && (
-        <div style={{ position: "absolute", top: 1020, width: "100%", textAlign: "center", padding: "0 60px" }}>
+        <div style={{ position: "absolute", top: captionTop, width: "100%", textAlign: "center", padding: "0 60px" }}>
           {group.map((w, k) => { const on = w === cur, hi = highlight.some((h) => w.w.toUpperCase().includes(h));
             return <span key={k} style={{ display: "inline-block", margin: "0 14px", fontWeight: 900, fontSize: on ? 96 : 90, color: on || hi ? "#ffd23a" : "#ffffff", textShadow: stroke(6),
               transform: on ? `scale(${1 + 0.12 * (1 - pop(f, Math.round(w.s * fps), fps))})` : undefined }}>{w.w.toUpperCase()}</span>; })}

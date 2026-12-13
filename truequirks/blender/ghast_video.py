@@ -355,6 +355,8 @@ def build():
             b = boxes_object(f"{name}{k}", [((-s, -0.05, -s * 0.15), (s, 0.05, s * 0.15), 0, 'tile', None)], [redx_m], parent=e)
             b.rotation_euler = (0, ang, 0)
         return e
+    for o in [sign] + list(sign.children):
+        if o is sign: show(o, [(518, 561), (599, 750)])
     xcat = red_x("CatX", (J - 1.0, -0.6, 0.6), 0.75)
     xghast = red_x("GhastX", (0, -1.6, 7.0), 3.2)
     show(xcat, [(630, 644)])
