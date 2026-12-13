@@ -7,7 +7,7 @@ Order mixes Minecraft (Creeper 22k) and Roblox (oof 8k in 2 hours), the two audi
 | Mon 14 | Minecraft | Ghast sounds = C418's sleepy cat | ✅ | ⚠️ not checked | ✅ scary sound is a cat | ✅ strong | ✅ |
 | Tue 15 | Roblox | Tix: the free currency Roblox deleted | ✅ | ⚠️ not checked | ✅ deleted thing (like oof) | ✅ date solid, reason unclear | ✅ |
 | Wed 16 | Minecraft | Herobrine was never in the game | ✅ | ⚠️ not checked | ✅ famous mob never existed | ✅ strong | ✅ |
-| Thu 17 | Roblox | Roblox was almost called DynaBlocks | ✅ | ⚠️ not checked | 🟡 name origin, no accident | 🟡 year disputed (say "before launch") | ✅ |
+| Thu 17 | EA FC | Ultimate Team started as a ~$10 add-on | ✅ | ⚠️ not checked | ✅ small extra became the giant | ✅ EA press release | ✅ |
 | Fri 18 | Minecraft | Minecraft was first called "Cave Game" | ✅ | ⚠️ not checked | 🟡 name origin, no accident | ✅ strong (Xbox, minecraft.net) | ✅ |
 
 Item 2 can't be checked here: YouTube search is blocked, TubeAlfred is disconnected and vidIQ has 0 credits.
@@ -39,14 +39,16 @@ Facts:
 Sources: https://en.wikipedia.org/wiki/Herobrine , https://www.pcgamer.com/minecraft-herobrine-story-creepypasta-explained
 Halal/kids check: a ghost story told as "it's fake", no horror visuals beyond white eyes. OK.
 
-## 4. Thu 17 - Roblox DynaBlocks
-Hook: "What if Roblox was almost called DynaBlocks?"
+## 4. Thu 17 - Ultimate Team (swapped in by owner, 13 Dec: FIFA is now the most viewed Short, 26k)
+Hook: "What if Ultimate Team started as a cheap little add-on?"
 Facts:
-- Roblox's first name was DynaBlocks (founders David Baszucki and Erik Cassel).
-- It was renamed Roblox before launch, a blend of "robots" and "blocks". Full release 2006.
-- Do NOT give the rename year (sources say 2004 or 2005).
-Sources: https://roblox.fandom.com/wiki/DynaBlocks , https://beebom.com/when-was-roblox-made/
-Weakness: no "mistake" twist. Swap for a stronger Roblox story if the owner finds one.
+- Ultimate Team was NOT in FIFA 09 at launch. It came out later, on 19 March 2009, as a paid download for FIFA 09. (EA press release)
+- It cost about $10 (FourFourTwo: £7.99 / 800 Microsoft Points). Say "about ten dollars", never an exact price.
+- In 2016, EA's Ultimate Team modes (FIFA, Madden and NHL together) made about $800 million. Always say "Ultimate Team modes", never "FIFA alone".
+Sources: https://ir.ea.com/press-releases/press-release-details/2009/EA-SPORTS-Creates-FIFA-09-Ultimate-Team-for-Record-Number-of-FIFA-09-Online-Gamers/default.aspx ,
+https://fourfourtwo.com/features/10-years-fifa-ultimate-team-how-mammoth-game-mode-started-out-small-time , https://gamesbeat.com/eas-ultimate-team-has-remade-the-sports-game-landscape/
+World: reuse the FIFA stadium/office world.
+Spare (not used): Roblox DynaBlocks name origin (rename year disputed).
 
 ## 5. Fri 18 - Minecraft Cave Game
 Hook: "What if Minecraft was almost called Cave Game?"
