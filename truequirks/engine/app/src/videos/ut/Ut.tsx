@@ -259,11 +259,11 @@ export const Ut: React.FC = () => {
           <Toon3D look={GAMER} expr="nervous" pose="hold" at={P(0.8, 0.25, 2.6)} seed={4} />
           <Pack at={P(0.0, 0.62, -0.4)} rx={-Math.PI / 2} s={0.8} glow={0.4} /></>}
         {/* double payoff: Quirk finally packs a gold card... of himself */}
-        {f >= T - 55 && f < T - 25 && <><Card k={"qb" + Math.round((f - (T - 55)) / 2)} px={[500, 500]} draw={burst(Math.min(1, (f - (T - 55)) / 14))} at={P(-0.8, 2.3, 2.4)} w={1.6} face="cam" />
-          <Card k="quirk99" px={[300, 420]} draw={quirkCard} at={P(-0.8, 2.3, 2.6)} w={0.7 * pop(f, T - 55, 0.5)} face="cam" /></>}
+        {f >= T - 55 && f < T - 25 && <><Card k={"qb" + Math.round((f - (T - 55)) / 2)} px={[500, 500]} draw={burst(Math.min(1, (f - (T - 55)) / 14))} at={P(-0.55, 1.5, 1.4)} w={0.9} face="cam" />
+          <Card k="quirk99" px={[300, 420]} draw={quirkCard} at={P(-0.55, 1.5, 1.2)} w={0.42 * pop(f, T - 55, 0.5)} face="cam" /></>}
       </Scene3D>
       {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "ULTIMATE TEAM", "WAS A $10 EXTRA?"]} hookUntil={S(1)} series={15}
-        cta={{ at: W("then", 2), until: S(13), text: "COMMENT: YOUR BEST PACK? 💸" }} highlight={["ULTIMATE", "TEAM", "PACK", "BRONZE", "FIFA", "EA", "DOLLARS", "MILLION", "FREE", "EXTRA", "TENDOLLAR", "2016", "800"]} />}
+        cta={{ at: W("then", 2), until: S(13), text: "COMMENT: YOUR BEST PACK? 💸" }} highlight={["ULTIMATE", "TEAM", "PACK", "BRONZE", "FIFA", "EA", "DOLLARS", "MILLION", "FREE", "EXTRA", "TEN-DOLLAR", "2016", "800"]} />}
       {!getInputProps().silent && <Audio src={staticFile("ut/mix.wav")} />}
     </AbsoluteFill>
   );
