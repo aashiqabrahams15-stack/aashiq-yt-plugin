@@ -124,3 +124,13 @@ The add-ons (friend test, timing, double payoff, stats review) are a TEST, not p
 - Judge after 3 days each (never sooner): compare views + stayed-to-watch + average viewed with our hits (FIFA 26k, Creeper 22k, Mario 13.8k, Roblox oof).
 - If they do WORSE than our usual (under ~5k views after 3 days AND stayed-to-watch under 70%): switch the add-ons OFF and go back to the old formula.
 - If they do as well or better: keep them. Write the result here on the Sunday review.
+
+## Stats review 14 Dec 2026 (owner's Studio screenshots)
+- Channel: 147.7k views / 90 days, 45.4k monthly audience, 119 subs, stayed-to-watch 69.1% (target 70%+). 95.2% of views come from the Shorts feed, 3.5% search.
+- First 24 h: Roblox oof 27.2k (stayed 80.2%, avg viewed 99.4%), FIFA 21.7k (76.8%, 87.7%), Creeper 15.7k (99.5%), Mario mustache 7.4k (113.9% = people rewatch), GTA GOTY 4.0k (83.3%).
+- SUBSCRIBERS per video: Creeper 28, Roblox oof 27, Mario 18, FIFA only 1 (from 27k views). Football business story = views but no subs. Minecraft/Roblox/Mario = subs.
+- FIFA retention slides slowly through the middle (business facts) and drops in the last second. Hits stay ~flat: keep every middle line a NEW surprise, no explaining.
+- Average viewed 100%+ (Mario) comes from the loop: the loop rule works.
+- Audience: 99.5% new viewers, 0.1% watch time from subscribers. Age 25-44 = 55%, 13-17 = 18.5%. 36% watch on TV: keep text big and centred.
+- Niche outliers in Studio Research: "Only one ghost in Pac-Man is really chasing you" (What If Arcade, 27M views, >100x), "Why straight mountain roads don't work" (435k). GAME-MECHANIC SECRETS ("only X really does Y") are the biggest topic type in our niche.
+- Ghast: 917 views in its first hour (on track).
