@@ -2,6 +2,12 @@
 Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after the render. Any ❌ = fix it, never post it.
 
 ## A. Before building (topic, script, voice)
+## 0. BIG NAME GATE (owner rule 14 Dec 2026) - a topic that fails ANY of these is NOT made
+- The game AND the character/sound/item are known by almost every gamer (Creeper, Mario, Roblox oof, Ultimate Team, Pac-Man ghosts). NOT side mobs (Ghast 63% stayed), NOT old/forgotten games.
+- It is a hidden SECRET or MISTAKE about that famous thing ("only X really does Y", "X was an accident"), not a business or naming story.
+- Frame 1 shows that famous thing big, doing something dramatic.
+- Our proof: Creeper 22k, FIFA 26k, Mario 13.8k, Roblox oof 27k (all famous). Ghast 1k, Sonic 1.2k, Mario Kart 1.2k (failed the gate).
+
 1. Famous game everyone knows, named in the first 2-3 words
 2. Topic demand: other channels' videos on it have 100k+ views (search YouTube, sort by views)
 3. "Mistake / accident / hidden secret" shape (like Creeper 22k, Mario 13.8k)
