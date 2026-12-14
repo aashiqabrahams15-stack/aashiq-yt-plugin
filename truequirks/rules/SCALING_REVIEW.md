@@ -5,7 +5,7 @@ Plan: on/after 27 Dec, list 10-15 gaming-facts Shorts channels (vidIQ similar_ch
 Free now: owner checks socialblade.com for each competitor ("Monthly views" and the trend).
 ## Already matching (no change needed)
 What-if hook / curiosity gap; famous games only; loop; mute-safe captions; Easter eggs (coin + spot the mistake); own mascot + own scripts; question titles.
-## Suggested changes (pending owner's yes)
+## Owner chose 14 Dec: ADDED 1, 4, 5, 6 (checklist 12b, 12c, 28 + stats rules). 2 and 3 = keep in mind. 7 = already our rule.
 1. Checklist A: "friend test" - say "Did you know that...?" If a friend would ask "how?", make it.
 2. Checklist A: skip stories most players already know (Herobrine and Cave Game are a risk).
 3. Script: add a "doubt/mockery/blocking rule" beat when it is true (someone laughed, a rule stopped it).

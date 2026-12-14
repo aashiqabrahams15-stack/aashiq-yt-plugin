@@ -14,6 +14,8 @@ Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after 
 10. Length 20-30 s
 11. Voice: ElevenLabs Liam, about 3.8-4 words per second, no mistakes, no pause longer than 0.6 s
 12. Series line: "Gaming myth #N — follow for #N+1"
+12b. Friend test: say "Did you know that...?" - a friend would ask "how?" (owner rule 14 Dec, scaling brief)
+12c. Timing: check for a holiday, game update or launch the topic can ride (only if the story is true)
 
 ## B. After the render (picture, sound, engagement)
 13. 1080x1920, 30 frames per second
@@ -31,3 +33,4 @@ Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after 
 25. Every-10th-frame sheet looked at by eye: no cut-off text, no text over faces
 26. Thumbnail: big face/object + 3-4 words, readable small
 27. Post kit: title, description with sources, tags, pinned comment (coin + vote + Gold Quirker), post time 16:30
+28. Double payoff: a surprise picture in the last 1-2 s before the loop glide (owner rule 14 Dec, scaling brief)

@@ -112,3 +112,8 @@ Hits: FIFA 26k, Creeper 22k, Mario mustache 13.8k, Roblox oof 8k in 2 h. Flops: 
 5. EDIT: a new picture every second, bright colours, seamless loop.
 6. PATIENCE: never judge a video before 3 days (FIFA went from 1.1k to 26k).
 Only 7 videos of data: this is a strong pattern, not proof. Re-check every Sunday.
+
+## Stats targets + Sunday review (owner rule 14 Dec 2026, from the scaling brief)
+- Targets: stayed-to-watch 70%+, average percentage viewed 100%+. Fix or cut where the retention graph drops.
+- Every Sunday: compare our 3 best and 3 worst videos (first second, topic, title, length, twist) and write what we learned here.
+- Keep in mind: skip stories most players already know. Add a "someone doubted it" beat only when it is true.
