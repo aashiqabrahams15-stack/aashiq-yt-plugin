@@ -3,7 +3,7 @@ Video: engine/out/ut/final.mp4 (sent as WhatIf_Ultimate_Team_FINAL.mp4). NOT app
 ✅ 1 Famous game named first: "Ultimate Team" (FIFA / EA FC, our proven football audience)
 ⚠️ 2 Topic demand: not checked (YouTube blocked here, vidIQ 0 credits)
 ✅ 3 Hidden-origin shape: a cheap $10 extra became a money machine
-✅ 4 Facts sourced (posts/ut_POST.md); generic clubs, no real badges or players
+✅ 4 Facts sourced (posts/ut_POST.md); real player + club NAMES on cartoon cards (Salah, Yamal, Mbappé, Bellingham, Kane, Haaland; Liverpool banner), no badges, no EA card design, bronze card stays made-up
 ✅ 5-6 Hook "What if Ultimate Team started as a cheap ten-dollar extra?" + snapback "And it turned into a money machine..."
 ✅ 7 Every line opens a new question (pack -> bronze -> no packs in FIFA 09 -> $10 download -> $800M -> free mode, paid packs)
 ✅ 8 CTA "COMMENT: YOUR BEST PACK? 💸" at about 60%

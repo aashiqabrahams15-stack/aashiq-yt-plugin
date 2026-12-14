@@ -21,6 +21,17 @@ const W = (w: string, n = 1) => { let k = 0; for (const x of words) if (x.w.repl
 const P = (x: number, y: number, z: number): V3 => [-200 + x, y, z]; // the living room
 const add = (a: V3, b: V3): V3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
 type G = CanvasRenderingContext2D;
+// real player + club NAMES only (owner ok 14 Dec): cartoon faces, no badges, no EA card design
+const STARS: [string, string, string][] = [["SALAH", "LIVERPOOL", "#d8262e"], ["YAMAL", "BARCELONA", "#a50044"], ["MBAPPÉ", "REAL MADRID", "#f4f4f4"],
+  ["BELLINGHAM", "REAL MADRID", "#f4f4f4"], ["KANE", "BAYERN", "#dc052d"], ["HAALAND", "MAN CITY", "#6cabdd"]];
+const starCard = (k: number) => (g: G) => { const [name, club, shirt] = STARS[k % 6];
+  g.beginPath(); g.moveTo(20, 40); g.lineTo(150, 10); g.lineTo(280, 40); g.lineTo(280, 330); g.lineTo(150, 410); g.lineTo(20, 330); g.closePath();
+  g.fillStyle = ["#f2c230", "#e8b020", "#ffd84a"][k % 3]; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke();
+  txt(g, String(99 - (k % 6)), 82, 100, 64, "#4a3410", 0); g.fillStyle = "#f6c294"; g.beginPath(); g.arc(165, 175, 52, 0, Math.PI * 2); g.fill(); g.lineWidth = 6; g.stroke();
+  g.fillStyle = shirt; g.beginPath(); g.ellipse(165, 290, 82, 52, 0, Math.PI, 0); g.fill(); g.stroke();
+  txt(g, club, 165, 268, Math.min(20, 118 / (0.72 * club.length)), shirt === "#f4f4f4" ? "#2a2a2a" : "#ffffff", 0);
+  txt(g, name, 150, 352, Math.min(36, 150 / (0.74 * name.length)), "#4a3410", 0); };
+const liverpool = (g: G) => { rect(g, 10, 10, 380, 240, "#d8262e", 10); g.fillStyle = "#ffffff"; g.fillRect(14, 96, 372, 70); txt(g, "LIVERPOOL", 200, 132, 58, "#d8262e", 10, "#ffffff"); };
 const GAMER: Look = { shirt: "#1f6ae0", hair: "#2a1a10", number: "10" };
 const MATES: Look[] = [{ shirt: "#e8423a", hair: "#141218" }, { shirt: "#36b856", hair: "#7a4a20", glasses: true }];
 const CASH_COL = ["#e8423a", "#2f7de0", "#f2c230", "#36b856", "#a05ad8", "#f08a2c"];
@@ -197,7 +208,7 @@ export const Ut: React.FC = () => {
         {(f < S(1) || f >= T - 25) && <>
           <Pack at={add(PACK0, [0, OPEN(f) ? 0.15 + Math.sin(f * 0.6) * 0.02 : Math.sin(f * 0.25) * 0.03, 0])} ry={f * 0.03} glow={OPEN(f) ? 2.5 : 0.8} rx={OPEN(f) ? -0.4 : 0} />
           <Toon3D look={GAMER} expr={OPEN(f) ? "shock" : "nervous"} pose={OPEN(f) ? "armsUp" : "sit"} at={P(0, 0.25, 2.5)} seed={4} /></>}
-        {OPEN(f) && <><Rays at={add(PACK0, [0, 0.2, 0])} f={f - EX} /><Spray f={f - EX} at={add(PACK0, [0, 0.3, 0])} draw={goldCard} n={16} w={0.32} up={0.05} />
+        {OPEN(f) && <><Rays at={add(PACK0, [0, 0.2, 0])} f={f - EX} /><Spray f={f - EX} at={add(PACK0, [0, 0.3, 0])} draw={starCard} n={16} w={0.32} up={0.05} />
           <Card k={"hb" + Math.round((f - EX) / 2)} px={[500, 500]} draw={burst(Math.min(1, (f - EX) / 18))} at={add(PACK0, [0, 0.2, 0.3])} w={3} face="full" /></>}
         {/* money machine in the stadium */}
         {f >= S(1) && f < S(2) && <>
@@ -214,7 +225,7 @@ export const Ut: React.FC = () => {
         {walkout && <>
           <Beam at={SPOT} /><spotLight position={[0, 14, 2]} target-position={[0, 0, 0]} angle={0.3} penumbra={0.6} intensity={600} color="#fff2c0" />
           <Card k="wflag" px={[600, 400]} draw={flag} at={[0, drop(f, W("flag"), 2.4), 0]} w={2.6 * (f >= S(5) ? 0.8 : 1)} face="cam" />
-          {f >= W("club") && <Card k="wclub" px={[400, 260]} draw={banner(3)} at={[f >= S(6) ? -2.2 : 0, drop(f, W("club"), f >= S(6) ? 3.4 : 2.4), f >= S(6) ? -0.6 : 0.4]} w={2.2} face="cam" />}
+          {f >= W("club") && <Card k="wclub" px={[400, 260]} draw={liverpool} at={[f >= S(6) ? -2.2 : 0, drop(f, W("club"), f >= S(6) ? 3.4 : 2.4), f >= S(6) ? -0.6 : 0.4]} w={2.2} face="cam" />}
           {f >= W("bronze") && <><Card k="bronzec" px={[300, 420]} draw={bronze} at={[0, 2.2, 0.8]} w={1.6 * pop(f, W("bronze"))} face="cam" />
             <Card k="sadburst" px={[500, 500]} draw={burst(Math.min(1, (f - W("bronze")) / 14))} at={[0, 2.2, 0.6]} w={4} face="cam" /></>}
           {f >= S(6) && f < W("bronze") && <Card k="q6" px={[300, 300]} draw={qmark} at={[0, 2.4, 0.6]} w={1.0} face="cam" />}</>}
@@ -237,7 +248,7 @@ export const Ut: React.FC = () => {
         {f >= S(11) && f < S(12) && <>
           {[GAMER, ...MATES].map((L, i) => <Toon3D key={i} look={L} expr={i === 0 ? "grin" : "happy"} pose={(f + i * 9) % 30 < 15 ? "armsUp" : "hold"} at={P(-1.5 + i * 1.5, 0.25, 2.6)} seed={i + 4} />)}
           {Array.from({ length: Math.min(14, Math.floor((f - S(11)) / 5)) }, (_, i) => <Pack key={i} at={P(-0.9 + (i % 5) * 0.45, 0.52 + Math.floor(i / 5) * 0.08, -0.6 + (i % 2) * 0.3)} rx={-Math.PI / 2} ry={i * 0.7} s={0.7} glow={0.3} />)}
-          <Spray f={(f - S(11)) % 24} at={P(0, 1.9, 2.8)} draw={goldCard} n={5} w={0.22} /></>}
+          <Spray f={(f - S(11)) % 24} at={P(0, 1.9, 2.8)} draw={starCard} n={5} w={0.22} /></>}
         {/* 2016 */}
         {f >= S(12) && f < S(13) && <Card k="cal2016" px={[400, 400]} draw={calendar("YEAR", "2016")} at={[-20, 6, 0]} w={4 * pop(f, W("2016"), 0.3)} face="cam" />}
         {/* $800 million: the big screen counts up, cash rains, Quirk shocked */}
