@@ -31,4 +31,4 @@ PC Gamer / Twenty Thousand Hertz on Minecraft's sound effects (https://pcgamer.c
 The cat was first meant for the ocelot but never meowed clearly, so ocelots got other cat recordings: Minecraft Wiki.
 
 ## Status
-Not posted. Waiting for the owner's approval.
+Approved by the owner; scheduled via vidIQ 14 Dec: postId f07c15ee-c38c-4357-8288-b8bb91011c2a, public 16:30 SAST. https://www.youtube.com/watch?v=4jRwGbzOods
