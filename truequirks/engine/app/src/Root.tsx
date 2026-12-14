@@ -5,10 +5,12 @@ import { Office } from "./videos/test/Office";
 import { Fifa, FIFA_FRAMES } from "./videos/fifa/Fifa";
 import { Roblox, ROBLOX_FRAMES } from "./videos/roblox/Roblox";
 import { Ghast, GHAST_FRAMES } from "./videos/ghast/Ghast";
+import { Roblox2, ROBLOX2_FRAMES } from "./videos/roblox2/Roblox2";
 export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="Office" component={Office} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="Fifa" component={Fifa} durationInFrames={FIFA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Roblox" component={Roblox} durationInFrames={ROBLOX_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Ghast" component={Ghast} durationInFrames={GHAST_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Roblox2" component={Roblox2} durationInFrames={ROBLOX2_FRAMES} fps={30} width={1080} height={1920} />
 </>);

@@ -24,7 +24,7 @@ const Tree: React.FC<{ p: [number, number, number]; k?: number }> = ({ p, k = 0 
   <group position={p}><Box p={[0, 0.8, 0]} s={[0.4, 1.6, 0.4]} c="#7a4a26" />
     <Box p={[0, 2.0, 0]} s={[1.5, 1.1, 1.5]} c={k % 2 ? "#3aa84a" : "#2e9a44"} /><Box p={[0, 2.8, 0]} s={[0.9, 0.7, 0.9]} c="#4cc05a" /></group>);
 /** the obby: start pad at the origin, platforms leading off toward -z, lava-glow void far below, blocky clouds */
-export const Obby: React.FC<{ t: number }> = ({ t }) => {
+export const Obby: React.FC<{ t: number; sign?: string }> = ({ t, sign = "SPWAN" }) => {
   const cols = ["#e8423a", "#2f7de0", "#f2c230", "#36b856", "#a05ad8", "#f08a2c"];
   return (
     <group>
@@ -38,7 +38,7 @@ export const Obby: React.FC<{ t: number }> = ({ t }) => {
       {/* the void: glowing "lava" sheet far below */}
       <mesh position={[0, -14, -15]} rotation={[-Math.PI / 2, 0, 0]}><planeGeometry args={[400, 400]} /><meshBasicMaterial color="#ff6a2a" toneMapped={false} /></mesh>
       <Tree p={[-3.6, 0, -3.4]} /><Tree p={[3.8, 0, 2.6]} k={1} /><Tree p={[-4, 0, 3.6]} k={1} /><Tree p={[-4.4, -0.4, -37]} /><Tree p={[4.6, -0.4, -40]} k={1} />
-      <Sign p={[-3.2, 0, -1.2]} s="SPWAN" c="#2f7de0" ry={0.35} />{/* spot the mistake: SPAWN spelt wrong */}
+      <Sign p={[-3.2, 0, -1.2]} s={sign} c="#2f7de0" ry={0.35} />{/* spot the mistake: SPAWN spelt wrong */}
       <Sign p={[-2.2, -0.4, -35]} s="FINISH" c="#36b856" ry={0.2} />
       <Box p={[2.8, 0.4, 3.2]} s={[0.8, 0.8, 0.8]} c="#c08a40" /><Box p={[3.5, 0.3, 3.4]} s={[0.6, 0.6, 0.6]} c="#a8743a" />
       <Box p={[-3.0, 0.25, 0.8]} s={[0.5, 0.5, 0.5]} c="#e8423a" /><Box p={[-2.5, 0.2, 1.4]} s={[0.4, 0.4, 0.4]} c="#2f7de0" />
@@ -80,9 +80,9 @@ export const Blocky: React.FC<{ L: BlockLook; at: [number, number, number]; ry?:
     </group>);
 };
 /** year-2000 PC room at OFF: desk, beige tower, CRT, speakers, posters, shelf with a dusty box, lamp, window */
-export const PcRoom: React.FC<{ screen: THREE.Texture; t: number }> = ({ screen, t }) => {
-  const poster = (k: number) => canvasTex("pst" + k, 300, 420, (g) => { rect(g, 6, 6, 288, 408, ["#2a2a5a", "#5a2a2a", "#1f4a3a"][k], 8);
-    txt(g, ["GAME", "LAN", "2000"][k], 150, 120, 80, ["#f2c230", "#ffffff", "#3aff6a"][k], 10); txt(g, ["NIGHT", "PARTY", "Y2K!"][k], 150, 260, 64, "#ffffff", 8); });
+export const PcRoom: React.FC<{ screen: THREE.Texture; t: number; words?: string[][] }> = ({ screen, t, words = [["GAME", "LAN", "2000"], ["NIGHT", "PARTY", "Y2K!"]] }) => {
+  const poster = (k: number) => canvasTex("pst" + words[0][k] + k, 300, 420, (g) => { rect(g, 6, 6, 288, 408, ["#2a2a5a", "#5a2a2a", "#1f4a3a"][k], 8);
+    txt(g, words[0][k], 150, 120, 80, ["#f2c230", "#ffffff", "#3aff6a"][k], 10); txt(g, words[1][k], 150, 260, 64, "#ffffff", 8); });
   const O = (x: number, y: number, z: number): [number, number, number] => [OFF[0] + x, y, OFF[2] + z];
   return (
     <group>
