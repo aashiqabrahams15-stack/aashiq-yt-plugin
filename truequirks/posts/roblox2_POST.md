@@ -20,7 +20,7 @@ Also… one sign in this video is spelt WRONG 👀 Did you catch it?
 Find the coin in 10 videos to become a 🪙 GOLD QUIRKER!
 
 ## Coin + mistake answers (do NOT post)
-Coin: on the floor between the front desks, at 0:08 to 0:09 ("built for school" shot). Mistake: the red "SCEINCE LAB" sign (should be SCIENCE), seen at 0:06 and 0:14 and 0:17.
+Coin: on the floor between the front desks, at 0:08 to 0:09 ("built for school" shot). Mistake: the red "SCEINCE LAB" sign (should be SCIENCE), seen at about 0:06 and 0:15.
 
 ## Suggested post time
 Tue 15 Dec 2026, 16:30 SAST, after the owner says "approve".
