@@ -190,6 +190,7 @@ const drop = (f: number, at: number, y: number) => y + Math.max(0, 6 - (f - at) 
 
 export const Ut: React.FC = () => {
   const f = useCurrentFrame();
+  const lf = f >= T - 25 ? f - (T - 1) : f; // loop end: animation time runs back to 0 so the last frame = frame 0
   const shot = shotAt(SHOTS, f), cam = shot.cam(f);
   const inStadium = (f >= S(1) && f < S(2)) || (f >= S(4) && f < S(7)) || (f >= S(12) && f < S(15));
   const walkout = f >= S(4) && f < S(7);
@@ -206,7 +207,7 @@ export const Ut: React.FC = () => {
         {inStadium ? <Stadium screen={big} /> : <Room t={f} tv={tvTex} dark={dark} />}
         {/* hook + loop end: the glowing pack on the table, bursting open */}
         {(f < S(1) || f >= T - 25) && <>
-          <Pack at={add(PACK0, [0, OPEN(f) ? 0.15 + Math.sin(f * 0.6) * 0.02 : Math.sin(f * 0.25) * 0.03, 0])} ry={f * 0.03} glow={OPEN(f) ? 2.5 : 0.8} rx={OPEN(f) ? -0.4 : 0} />
+          <Pack at={add(PACK0, [0, OPEN(f) ? 0.15 + Math.sin(f * 0.6) * 0.02 : Math.sin(lf * 0.25) * 0.03, 0])} ry={lf * 0.03} glow={OPEN(f) ? 2.5 : 0.8} rx={OPEN(f) ? -0.4 : 0} />
           <Toon3D look={GAMER} expr={OPEN(f) ? "shock" : "nervous"} pose={OPEN(f) ? "armsUp" : "sit"} at={P(0, 0.25, 2.5)} seed={4} /></>}
         {OPEN(f) && <><Rays at={add(PACK0, [0, 0.2, 0])} f={f - EX} /><Spray f={f - EX} at={add(PACK0, [0, 0.3, 0])} draw={starCard} n={16} w={0.32} up={0.05} />
           <Card k={"hb" + Math.round((f - EX) / 2)} px={[500, 500]} draw={burst(Math.min(1, (f - EX) / 18))} at={add(PACK0, [0, 0.2, 0.3])} w={3} face="full" /></>}

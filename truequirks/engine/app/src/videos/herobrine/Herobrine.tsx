@@ -174,7 +174,7 @@ export const Herobrine: React.FC = () => {
   const shot = shotAt(SHOTS, f), cam = shot.cam(f);
   const legend = f < S(1) || (f >= S(4) && f < S(8)) || f >= T - 25; // the figure on the hill
   const eyesOpen = (f >= EX && f < S(1)) || (f >= W("white") && f < S(8));
-  const fogFar = f >= S(3) && f < S(8) ? 26 : f < S(1) ? 34 : 60;
+  const fogFar = f >= T - 25 ? 60 - 26 * ((f - (T - 25)) / 24) : f >= S(3) && f < S(8) ? 26 : f < S(1) ? 34 : 60; // last 25 frames fade back to the frame-0 fog so the loop matches
   const screen = f >= S(10) && f < S(11) ? "forum" : f >= S(13) && f < S(14) ? "code" : f >= S(16) && f < S(17) ? "notes" : null;
   return (
     <AbsoluteFill>
@@ -185,7 +185,7 @@ export const Herobrine: React.FC = () => {
         <directionalLight position={[-20, 30, -30]} intensity={0.8} color="#bcd0ff" />
         <Terrain />
         <Card k="moon" px={[300, 300]} draw={moon} at={[10, 24, -60]} w={7} face="cam" />
-        {!((f >= S(10) && f < S(11)) || (f >= S(13) && f < S(15)) || (f >= S(16) && f < S(17))) && <Campfire at={[0, 0, 1.0]} t={f} />}
+        {!((f >= S(10) && f < S(11)) || (f >= S(13) && f < S(15)) || (f >= S(16) && f < S(17))) && <Campfire at={[0, 0, 1.0]} t={f >= T - 25 ? f - (T - 1) : f} />}
         {/* the legend on the hill: eyes snap open (hook), then "NOT REAL" stamps on him */}
         {legend && <MinerFig L={STEVE} at={HB} eyes={eyesOpen ? "white" : "closed"} ghost={eyesOpen ? 1 : 0.85} />}
         {f >= EX && f < S(1) && <Card k={"hb" + Math.round((f - EX) / 2)} px={[500, 500]} draw={burst(Math.min(1, (f - EX) / 14))} at={add(HB, [0, 1.75, 1.2])} w={1.6} face="cam" opacity={0.8} />}
