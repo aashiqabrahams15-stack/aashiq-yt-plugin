@@ -134,3 +134,4 @@ The add-ons (friend test, timing, double payoff, stats review) are a TEST, not p
 - Audience: 99.5% new viewers, 0.1% watch time from subscribers. Age 25-44 = 55%, 13-17 = 18.5%. 36% watch on TV: keep text big and centred.
 - Niche outliers in Studio Research: "Only one ghost in Pac-Man is really chasing you" (What If Arcade, 27M views, >100x), "Why straight mountain roads don't work" (435k). GAME-MECHANIC SECRETS ("only X really does Y") are the biggest topic type in our niche.
 - Ghast: 917 views in its first hour (on track).
+- 14 Dec: Ghast (sleepy cat) stayed-to-watch 63.2% (hits are 77-80%), ~1k views in 3 h then flat. Less-famous mob + slower hook = weak first second. Prefer the most famous characters/sounds; judge views again on 17 Dec.
