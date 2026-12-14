@@ -47,6 +47,7 @@ const download = (u: number) => (g: G) => { g.fillStyle = "#0c1428"; g.fillRect(
 const tvMenu = (g: G) => { g.fillStyle = "#101a3a"; g.fillRect(0, 0, 1024, 576); txt(g, "OPEN PAKC?", 512, 160, 96, "#ffd23a", 12); // spot the mistake: PACK spelt wrong
   for (let i = 0; i < 3; i++) { rect(g, 160 + i * 250, 260, 200, 240, ["#f2c230", "#d8945a", "#cfd4dc"][i], 8); txt(g, ["GOLD", "BRONZE", "SILVER"][i], 260 + i * 250, 380, 40, INK, 0); } };
 const poster = (a: string, b: string, bg: string) => (g: G) => { rect(g, 6, 6, 288, 408, bg, 8); txt(g, a, 150, 150, a.length > 6 ? 50 : 70, "#ffd23a", 10); txt(g, b, 150, 290, 60, "#ffffff", 8); };
+const quirkCard = (g: G) => { goldCard(3)(g); g.fillStyle = "#f2c230"; g.fillRect(100, 120, 130, 120); txt(g, "TQ", 165, 185, 80, "#ffffff", 10, "#8a5a10"); txt(g, "QUIRK", 150, 350, 40, "#4a3410", 0); };
 const qmark = (g: G) => { txt(g, "?!", 150, 150, 220, "#ffd23a", 22); };
 
 // ---- a 3D pack: gold slab with a painted face; glow when lit
@@ -257,6 +258,9 @@ export const Ut: React.FC = () => {
           <Toon3D look={QUIRK} expr={f >= W("spent") ? "laugh" : "smug"} pose="shrug" at={P(-0.8, 0.25, 2.5)} seed={11} />
           <Toon3D look={GAMER} expr="nervous" pose="hold" at={P(0.8, 0.25, 2.6)} seed={4} />
           <Pack at={P(0.0, 0.62, -0.4)} rx={-Math.PI / 2} s={0.8} glow={0.4} /></>}
+        {/* double payoff: Quirk finally packs a gold card... of himself */}
+        {f >= T - 55 && f < T - 25 && <><Card k={"qb" + Math.round((f - (T - 55)) / 2)} px={[500, 500]} draw={burst(Math.min(1, (f - (T - 55)) / 14))} at={P(-0.8, 2.3, 2.4)} w={1.6} face="cam" />
+          <Card k="quirk99" px={[300, 420]} draw={quirkCard} at={P(-0.8, 2.3, 2.6)} w={0.7 * pop(f, T - 55, 0.5)} face="cam" /></>}
       </Scene3D>
       {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "ULTIMATE TEAM", "WAS A $10 EXTRA?"]} hookUntil={S(1)} series={15}
         cta={{ at: W("then", 2), until: S(13), text: "COMMENT: YOUR BEST PACK? 💸" }} highlight={["ULTIMATE", "TEAM", "PACK", "BRONZE", "FIFA", "EA", "DOLLARS", "MILLION", "FREE", "EXTRA", "TENDOLLAR", "2016", "800"]} />}

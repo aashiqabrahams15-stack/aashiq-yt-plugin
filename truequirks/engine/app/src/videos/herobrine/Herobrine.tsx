@@ -225,6 +225,8 @@ export const Herobrine: React.FC = () => {
         {f >= S(17) && f < T - 25 && <>
           <Toon3D look={QUIRK} expr={f >= W("look") ? "laugh" : "smug"} pose="shrug" at={[-1.2, 0, 1.8]} seed={11} />
           <MinerFig L={FRIENDS[2]} at={[1.2, 0, 1.6]} ry={-0.5} eyes="normal" /></>}
+        {/* double payoff: in the last second before the loop, white eyes blink open in the trees behind them... */}
+        {f >= T - 55 && f < T - 25 && ((f - (T - 55)) % 14) > 2 && [0, 1].map((i) => <group key={i} position={[2.2 + i * 2.6, 1.75 + i * 0.3, -6 - i * 2]}>{[-0.13, 0.13].map((x) => <mesh key={x} layers={1} position={[x, 0, 0]}><planeGeometry args={[0.16, 0.07]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>)}</group>)}
       </Scene3D>
       {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "HEROBRINE", "WAS NEVER REAL?"]} hookUntil={S(1)} series={14}
         cta={{ at: W("searched"), until: S(14), text: "COMMENT: DID YOU BELIEVE IT? 👀" }} highlight={["HEROBRINE", "MINECRAFT'S", "NOTCH", "MOJANG", "EYES", "WHITE", "BROTHER", "NEVER", "REAL", "REMOVED"]} />}
