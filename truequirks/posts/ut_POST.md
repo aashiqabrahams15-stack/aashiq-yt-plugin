@@ -30,4 +30,4 @@ FIFA 09 Ultimate Team launched as downloadable content in March 2009: EA press r
 About $800 million a year from EA's Ultimate Team modes (FIFA + Madden + NHL), 2016: GamesBeat (https://gamesbeat.com/eas-ultimate-team-has-remade-the-sports-game-landscape/).
 
 ## Status
-Not posted. Waiting for the owner's approval.
+Approved 14 Dec. Draft postId 9af2598b-9003-4463-aa77-dc4723da0562 (rev f97fbeb5) waits for vidIQ daily limit; publish after 15 Dec 10:00 SAST (reminder set). Public Thu 17 Dec 16:30 SAST.

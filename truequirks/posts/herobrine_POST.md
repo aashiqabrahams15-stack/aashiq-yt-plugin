@@ -29,4 +29,4 @@ Wed 16 Dec 2026, 16:30 SAST, after the owner says "approve".
 Herobrine began as a 2010 creepypasta post, was never in the game, Notch said he has no brother, and "Removed Herobrine" is a running joke in Minecraft update notes: Wikipedia (https://en.wikipedia.org/wiki/Herobrine), PC Gamer (https://www.pcgamer.com/minecraft-herobrine-story-creepypasta-explained).
 
 ## Status
-Not posted. Waiting for the owner's approval.
+Scheduled via vidIQ 14 Dec: postId a6557fc8-5bb7-4072-9b9c-614a69796dd5, https://www.youtube.com/watch?v=ln_be5MuuM4, private until Wed 16 Dec 16:30 SAST.
