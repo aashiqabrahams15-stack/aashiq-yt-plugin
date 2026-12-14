@@ -31,4 +31,4 @@ Interactive Physics, Knowledge Revolution, 1989: Wikipedia, David Baszucki (http
 Erik Cassel worked at Interactive Physics and co-founded Roblox; the beta name was DynaBlocks: Wikipedia, Roblox (https://en.wikipedia.org/wiki/Roblox).
 
 ## Status
-Not posted. Waiting for the owner's approval.
+Scheduled via vidIQ 14 Dec: postId 5df62d0a-6fb3-4f4d-be12-e4ba4bfa2494, public Tue 15 Dec 16:30 SAST.
