@@ -117,3 +117,10 @@ Only 7 videos of data: this is a strong pattern, not proof. Re-check every Sunda
 - Targets: stayed-to-watch 70%+, average percentage viewed 100%+. Fix or cut where the retention graph drops.
 - Every Sunday: compare our 3 best and 3 worst videos (first second, topic, title, length, twist) and write what we learned here.
 - Keep in mind: skip stories most players already know. Add a "someone doubted it" beat only when it is true.
+
+## TEST RULE for the scaling-brief add-ons (owner rule 14 Dec 2026)
+The add-ons (friend test, timing, double payoff, stats review) are a TEST, not permanent.
+- First test videos: Herobrine (Wed 16 Dec) and Ultimate Team (Thu 17 Dec), both with the double payoff.
+- Judge after 3 days each (never sooner): compare views + stayed-to-watch + average viewed with our hits (FIFA 26k, Creeper 22k, Mario 13.8k, Roblox oof).
+- If they do WORSE than our usual (under ~5k views after 3 days AND stayed-to-watch under 70%): switch the add-ons OFF and go back to the old formula.
+- If they do as well or better: keep them. Write the result here on the Sunday review.
