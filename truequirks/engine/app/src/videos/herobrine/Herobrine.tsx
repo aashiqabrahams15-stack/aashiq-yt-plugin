@@ -135,7 +135,7 @@ const PLAN: [number, (t: number, d: number) => Cam, ((t: number, d: number) => C
   [W("but"), (t) => push({ pos: [0.2, 1.5, 4.4], look: [0, 1.3, 0.6], fov: 44, roll: 0.04 }, t, 0, 0.007)],
   [W("mojang"), (t) => push({ pos: [0, 1.6, 5.4], look: [0, 1.6, 0], fov: 46, roll: -0.03 }, t, 0, 0.004),
     (t) => push({ pos: [1.4, 1.5, 4.8], look: [0, 1.5, 0], fov: 44, roll: 0.03 }, t, 0, 0.004)],
-  [W("so"), (t) => push({ pos: [0.3, 1.6, 5.2], look: [0, 1.2, 1.0], fov: 50, roll: -0.03 }, t, 0, 0.004),
+  [W("so"), (t) => push({ pos: [0.3, 1.9, 7.2], look: [0, 1.1, 1.0], fov: 56, roll: -0.03 }, t, 0, 0.004),
     (t) => push({ pos: [-2.0, 1.5, 4.6], look: [0, 1.2, 1.0], fov: 50, roll: 0.03 }, t, 0, 0.004)],
   [T - 25, (t, d) => glide({ pos: [-2.0, 1.5, 4.6], look: [0, 1.2, 1.0], fov: 50, roll: 0.03 }, HOOKCAM(0), t, 0, d - 1)],
 ];
@@ -208,7 +208,7 @@ export const Herobrine: React.FC = () => {
         {screen === "forum" && <Card k="forum" px={[1024, 640]} draw={forum} at={[0, 1.6, 0]} w={2.0 * pop(f, W("post"), 0.1)} face="cam" />}
         {screen === "code" && <Card k="code" px={[1024, 640]} draw={code} at={[0, 1.6, 0]} w={2.0} face="cam" />}
         {screen === "code" && f >= W("never", 2) && <Card k="nocode" px={[600, 250]} draw={stamp("NOT IN CODE")} at={[0, 1.3, 0.3]} w={1.2 * pop(f, W("never", 2), 0.4)} face={[0, 0, -0.15]} />}
-        {screen === "notes" && [0, 1, 2].map((k) => <Card key={k} k={"notes" + k} px={[600, 800]} draw={notes(["1.6.6", "1.8", "1.20"][k], k)} at={[-0.65 + k * 0.65, 1.6 - k * 0.05, -0.3 + k * 0.3]} w={0.72 * (f >= W("removed") + k * 6 ? 1 : 0.001)} face={[0, 0, (k - 1) * 0.12]} />)}
+        {screen === "notes" && [0, 1, 2].map((k) => <Card key={k} k={"notes" + k} px={[600, 800]} draw={notes(["1.6.6", "1.8", "1.20"][k], k)} at={[-0.65 + k * 0.65, 1.6 - k * 0.05, -0.3 + k * 0.3]} w={0.72 * (f >= S(16) + k * 5 ? 1 : 0.001)} face={[0, 0, (k - 1) * 0.12]} />)}
         {/* the search: players with torches everywhere, a magnifying glass; the coin hides in the grass */}
         {f >= S(11) && f < S(12) && <>
           {Array.from({ length: 8 }, (_, i) => { const a = i * 0.8 + f * 0.01; return <MinerFig key={i} L={i % 2 ? FRIENDS[i % 4] : STEVE} at={[Math.sin(a) * (3 + i % 3), 0, Math.cos(a) * (3 + i % 3)]} ry={a + Math.PI / 2} walk={f * 0.3 + i} torch eyes="normal" />; })}
@@ -226,7 +226,7 @@ export const Herobrine: React.FC = () => {
           <Toon3D look={QUIRK} expr={f >= W("look") ? "laugh" : "smug"} pose="shrug" at={[-1.2, 0, 1.8]} seed={11} />
           <MinerFig L={FRIENDS[2]} at={[1.2, 0, 1.6]} ry={-0.5} eyes="normal" /></>}
         {/* double payoff: in the last second before the loop, white eyes blink open in the trees behind them... */}
-        {f >= T - 55 && f < T - 25 && ((f - (T - 55)) % 14) > 2 && [0, 1].map((i) => <group key={i} position={[2.2 + i * 2.6, 1.75 + i * 0.3, -6 - i * 2]}>{[-0.13, 0.13].map((x) => <mesh key={x} layers={1} position={[x, 0, 0]}><planeGeometry args={[0.16, 0.07]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>)}</group>)}
+        {f >= T - 55 && f < T - 25 && ((f - (T - 55)) % 14) > 2 && [0, 1].map((i) => <group key={i} position={[1.6 + i * 1.8, 1.6 + i * 0.3, -4 - i * 1.5]}>{[-0.22, 0.22].map((x) => <mesh key={x} layers={1} position={[x, 0, 0]}><planeGeometry args={[0.3, 0.12]} /><meshBasicMaterial color="#ffffff" toneMapped={false} /></mesh>)}</group>)}
       </Scene3D>
       {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "HEROBRINE", "WAS NEVER REAL?"]} hookUntil={S(1)} series={14}
         cta={{ at: W("searched"), until: S(14), text: "COMMENT: DID YOU BELIEVE IT? 👀" }} highlight={["HEROBRINE", "MINECRAFT'S", "NOTCH", "MOJANG", "EYES", "WHITE", "BROTHER", "NEVER", "REAL", "REMOVED"]} />}
