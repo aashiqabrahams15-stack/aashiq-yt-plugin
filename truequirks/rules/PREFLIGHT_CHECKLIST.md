@@ -15,6 +15,7 @@ Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after 
 5. Hook: starts "What if", 12 words or fewer, makes you need the answer
 6. Triple hook: context (line 1) + lean + SNAPBACK in line 2
 7. Every line answers the last question and opens a new one (open/close loops)
+7b. Story ladder (owner rule 14 Dec 2026): has a STAKES line for the viewer by ~6 s, at least 2 lean-then-snap hooks, tension goes up and down (a release beat between peaks, never flat), and one mini loop opened and closed inside (coin / spot-the-mistake / a question answered later)
 8. Comment prompt (CTA) at about 60%
 9. Seamless loop (owner rule 13 Dec 2026, like FIFA): the last line runs straight into line 1, the last frame matches frame 1 (same shot, no jump), the sound ends with the video (no silence, music level the same at both ends). Check it by watching the end-to-start join after the render.
 10. Length 20-30 s

@@ -135,3 +135,11 @@ The add-ons (friend test, timing, double payoff, stats review) are a TEST, not p
 - Niche outliers in Studio Research: "Only one ghost in Pac-Man is really chasing you" (What If Arcade, 27M views, >100x), "Why straight mountain roads don't work" (435k). GAME-MECHANIC SECRETS ("only X really does Y") are the biggest topic type in our niche.
 - Ghast: 917 views in its first hour (on track).
 - 14 Dec: Ghast (sleepy cat) stayed-to-watch 63.2% (hits are 77-80%), ~1k views in 3 h then flat. Less-famous mob + slower hook = weak first second. Prefer the most famous characters/sounds; judge views again on 17 Dec.
+
+## STORY LADDER (owner sent a creator video 14 Dec 2026; every script must reach level 4)
+1 Reporter: facts in a predictable order ("this happened, then this"). Never stop here.
+2 Magician: add hooks = misdirection: lean the viewer one way, SNAP back another way. At least 2 per script (our line-2 snapback + the twist).
+3 Fortune teller: add STAKES = something that makes the viewer personally involved (a problem, a desire, "you"). Needed by about second 6, e.g. "you open a pack... it's a bronze", "sound familiar?". No stakes = story falls flat, viewer swipes.
+4 Architect: add ARCS (tension up, then a release beat like a joke/label, then up again, like waves, never flat) and LOOPS (a mini question opened and closed inside the story, e.g. the hidden coin, the spot-the-mistake, "who is it?" answered 3 lines later).
+5 Maestro: our own signature look (ink, Quirk, TQ coin, badge). Already ours.
+FIFA's flat middle (facts only, no stakes/release) = 1 subscriber. Hits (Creeper, oof, Mario) had stakes + surprises every line.
