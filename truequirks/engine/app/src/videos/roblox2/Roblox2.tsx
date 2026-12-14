@@ -181,7 +181,7 @@ export const Roblox2: React.FC = () => {
         <ambientLight intensity={0.6} />
         <Obby t={f} sign="SPAWN" />
         {inClass && <Classroom t={f} full={!exploded} scr={f >= S(7) ? 2 : f >= S(4) ? 1 : 0} u={(f % 40) / 40} />}
-        {inPc && <PcRoom screen={screen} t={f} words={[["PHYSICS", "SCIENCE", "1989"], ["F = MA", "LAB", "FAIR"]]} />}
+        {inPc && <PcRoom screen={screen} t={f} words={[["PHYSICS", "SCEINCE", "1989"], ["F = MA", "LAB", "FAIR"]]} />}
         {/* hook + loop end: a student at the board, then the formulas burst into blocks */}
         {(f < S(1) || f >= T - 25) && <Blocky L={HERO} at={C(0.6, 0, -4.9)} ry={-0.25} pose={exploded ? "ears" : "stand"} mood={exploded ? "shock" : "smile"} ph={f * 0.4} />}
         {f >= EX && f < S(1) && <><Blocks f={f} /><Card k={"hb" + Math.round((f - EX) / 2)} px={[500, 500]} draw={burst(Math.min(1, (f - EX) / 18))} at={C(0, 2.3, -5.6)} w={5} face="full" /></>}
@@ -198,7 +198,7 @@ export const Roblox2: React.FC = () => {
           {f >= W("idea") && <Card k="bulb" px={[300, 300]} draw={bulb} at={OF(-1.0, 2.5 + Math.sin(f * 0.2) * 0.04, -2.2)} w={0.7 * Math.min(1, (f - W("idea") + 2) / 5)} face="cam" />}</>}
         {/* the classroom kids: at their desks, then building fun stuff */}
         {((f >= S(4) && f < S(6)) || (f >= S(7) && f < S(9))) && [-3, 0, 3].map((x, i) => <Blocky key={i} L={KIDS[i + 1]} at={C(x + 0.3, 0, -2.4)} ry={0} pose={f >= W("fun") ? "cheer" : "stand"} ph={f * 0.4 + i} mood={f >= W("didn't") && f < S(8) ? "shock" : "smile"} />)}
-        {((f >= S(4) && f < S(5)) || (f >= S(7) && f < S(7) + 30)) && <Card k="coin" px={[200, 200]} draw={coin} at={C(3.55, 0.9, 1.35)} w={0.2} face="cam" />}
+        {((f >= S(4) && f < S(5)) || (f >= S(7) && f < S(7) + 30)) && <Card k="coin" px={[200, 200]} draw={coin} at={C(2.0, 0.95, 2.2)} w={0.2} face="cam" />}
         {f >= S(8) && f < S(9) && <><Tower at={C(1.2, 0, 3.4)} n={tower} /><Car at={C(-2.5 + ((f - S(8)) * 0.07) % 5, 0, 4.4)} />
           {f >= W("fun") && <Confetti f={f - W("fun")} at={C(1.2, 1.5, 3.4)} />}</>}
         {/* a world where kids build for each other */}
