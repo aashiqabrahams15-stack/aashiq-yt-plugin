@@ -17,8 +17,8 @@ The cloud computer is wiped between sessions. On 11 Dec 2026 a whole project was
 8. Keep tool output small: always pipe long commands through `tail`/`head`/`grep`, never print whole files, logs or JSON. Render stills only for frames you will look at.
 9. One video per session: when a video is finished and saved, tell the owner to start a NEW session for the next one
    ("Read my aashiq-yt-plugin repo rules and make <day>'s video"). Long chats re-read everything on every message.
-10. Tell the owner to use `/model` Sonnet for small jobs (comment replies, post kits, questions) and Opus only for building and fixing videos.
+10. Never tell the owner to switch models mid-session: it re-reads the whole chat without cache (expensive). Small jobs = a NEW short session; long session = /compact between videos.
 11. Memory = this repo (rules, scripts, checklists). No extra memory plugins needed.
 12. The owner's PC: C: drive is FULL. Put everything on E: (repo in E:\TrueQuirks, renders, installs, temp files). Never ask, never use C:.
     Blender 5.3.1 portable: E:\fl studio\adlibs\blender-5.3.1-windows-x64\blender-5.3.1-windows-x64\blender.exe (run with TEMP, TMP and TQ_OUT set to E: folders).
-13. MODEL: questions, post kits, comment replies, checklists and finishing renders = Sonnet. Switch the session to Opus only to BUILD or FIX a video (set_session_model), and back to Sonnet after.
+13. MODEL: pick the model when a session STARTS (Sonnet for small jobs, Opus to build/fix videos). Never switch mid-session.
