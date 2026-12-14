@@ -118,7 +118,7 @@ const PLAN: [number, (t: number, d: number) => Cam, ((t: number, d: number) => C
     (t) => push({ pos: [-4.5, 1.8, 6.0], look: [0, 1.3, 0], fov: 44, roll: -0.04 }, t, 0, 0.005)],
   [W("you"), (t, d) => glide({ pos: [6, 4, 10], look: [0, 6, -20], fov: 50 }, { pos: [4, 3, 8], look: [0, 4, -20], fov: 48, roll: 0.03 }, t, 0, d)],
   [W("your"), (t, d) => glide({ pos: [-2, 1.7, 5], look: [0, 1.6, -10], fov: 50 }, { pos: [-1, 1.7, 2], look: [0, 1.7, -10], fov: 48, roll: -0.03 }, t, 0, d)],
-  [W("something's"), (t) => push({ pos: [0.4, 1.7, -1], look: add(HB, [0, 1.2, 0]), fov: 46, roll: 0.02 }, t, 0, 0.004)],
+  [W("something's"), (t) => push({ pos: [1.5, 1.9, 1.2], look: add(HB, [0, 1.2, 0]), fov: 46, roll: 0.02 }, t, 0, 0.004)],
   [W("steve's"), (t) => push({ pos: [0.8, 2.0, -11], look: add(HB, [0, 1.2, 0]), fov: 44, roll: -0.03 }, t, 0, 0.008)],
   [W("white"), (t) => push({ pos: [0, 1.76, -13.4], look: add(HB, [0, 1.74, 0]), fov: 40 }, t, 0, 0.015)],
   [W("herobrine"), (t) => push({ pos: [1.2, 1.4, -12.6], look: add(HB, [0, 1.6, 0]), fov: 46, roll: 0.05 }, t, 0, 0.008)],
