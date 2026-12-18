@@ -43,3 +43,4 @@ GTA 6 GOTY 4.5k | Sonic 1.2k | Mario Kart blue shell 1.2k (both flops used the s
 - Voice speed per video (checked 13 Dec with whisper, target 3.85 words/s like Creeper): run make_voice.py with
   ghast 1.24, roblox2 1.36, herobrine 1.29, ut 1.28, cavegame 1.16 (NOT the default 1.35: these takes are already fast).
 - Pronunciation watch: "DynaBlocks" may sound like "Dino-blocks" (Tue); owner to listen and say if it needs a re-take.
+- 18 Dec: DROP-OFF REVIEW is now a rule (CHANNEL_RULES.md + DROPOFF_LOG.md). Herobrine and Ultimate Team got under 4k views early; first job of the next session is to read their retention graphs.

@@ -143,3 +143,11 @@ The add-ons (friend test, timing, double payoff, stats review) are a TEST, not p
 4 Architect: add ARCS (tension up, then a release beat like a joke/label, then up again, like waves, never flat) and LOOPS (a mini question opened and closed inside the story, e.g. the hidden coin, the spot-the-mistake, "who is it?" answered 3 lines later).
 5 Maestro: our own signature look (ink, Quirk, TQ coin, badge). Already ours.
 FIFA's flat middle (facts only, no stakes/release) = 1 subscriber. Hits (Creeper, oof, Mario) had stakes + surprises every line.
+
+## DROP-OFF REVIEW (from an Instagram reel the owner sent, 18 Dec 2026): do this for every video, 3 days after it goes up
+1. Open YouTube Studio -> video -> Analytics -> Engagement. Read "Stayed to watch" (target 70%+) and the retention graph.
+2. Find the EXACT second where the line drops most. Look at what was on screen and what the voice said at that second.
+3. Write one line in truequirks/rules/DROPOFF_LOG.md: video, second, what was on screen, guess why they left, fix.
+4. Apply the fix in the next script (e.g. bigger stakes earlier, a new surprise at that second, shorter explanation).
+5. Needs the data: owner sends the Engagement screenshots, OR a session on the owner's PC with the Claude in Chrome connector reads Studio (read only: never change, post or delete). The cloud session cannot reach Chrome.
+6. Every Sunday, compare the 3 best and 3 worst videos' drop-off seconds and update the rules.
