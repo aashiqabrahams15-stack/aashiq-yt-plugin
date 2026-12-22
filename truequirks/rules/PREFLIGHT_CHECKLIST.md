@@ -53,7 +53,7 @@ Read it aloud: Liam, 3.8 words a second, 75-82 words, 20-22 s, short lines, no p
 19. Quirk the raccoon reacts at the snapback and at the ending
 20. Series badge "MYTH #N / 100 · FOLLOW FOR #N+1" in the last 2 s
 21. Hidden TQ coin (1-2 s, easy to miss)
-22. One small visual "spot the mistake" (never a wrong fact)
+22. THREE spelling mistakes on signs inside the scenes (never in hook, captions, title or a fact)
 23. Original music + sound effects, -14 LUFS, voice clear over music; NO whoosh/swoosh sounds at all (owner rule)
 24. Glitch check (qa.py): 0 black/white frames, 0 jumps, 0 frozen, sound and picture same length
 25. Every-10th-frame sheet looked at by eye: no cut-off text, no text over faces

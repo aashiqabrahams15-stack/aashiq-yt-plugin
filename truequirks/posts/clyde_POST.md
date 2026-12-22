@@ -9,8 +9,8 @@ Gaming myth #19. Follow for #20.
 ## Tags
 pac-man, pacman ghosts, clyde pac-man, pac-man secrets, pac-man ghost ai, retro gaming, gaming facts, video game secrets, shorts
 ## Pinned comment
-Which ghost got YOU the most: 🔴 🩷 🔵 or 🟠? 👇 Find the hidden TQ coin and the spelling mistake to be a Gold Quirker 🪙
+Which ghost got YOU the most: 🔴 🩷 🔵 or 🟠? 👇 There are 3 spelling mistakes and 1 hidden TQ coin in this video. Can you find all 4? 🪙
 ## Answers (do NOT post)
-Coin: on the poker table, about 0:17. Mistake: "GAME OEVR" on the tombstone, about 0:10.
+Coin: on the poker table, about 0:17. Mistakes (3): "GAME OEVR" on the tombstone, "ABUOT 8 TILES" on the chalkboard, "MY NAEM IS" on the name tag.
 ## Post time
 16:30 SAST

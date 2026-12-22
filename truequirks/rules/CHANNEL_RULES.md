@@ -180,3 +180,16 @@ These are one creator's tips, not proven on our channel. Test on the Creeper and
 ## Look rule, 22 Dec 2026 (owner: "why can't it make the Creeper look like the Creeper")
 - Minecraft videos use engine/app/src/videos/cat/blocky.tsx: blocky green Creeper, blocky cat, pixel grass, block trees and house (look of the 22k hit). Our own drawn textures. NEVER replace a famous character with an invented one (Fizzbo was wrong). People stay stickmen.
 - ElevenLabs free credits: 204 left until 11 Jan 2027. No new Liam voice before then unless the owner upgrades.
+
+## HITS vs WEAK VIDEOS, measured 23 Dec 2026 (oof 79.8%, FIFA 76.5% stayed; school 65.2%, Herobrine 63.5%, Ultimate Team 56.9%). Never repeat these
+Not the cause (same in both groups): number of cuts (25-30), length (27-29 s), voice speed (3.7-3.8; only Ultimate Team was faster, 4.1).
+1. FIRST FRAME: hits show ONE famous thing, big, whole and clear (the Roblox avatar, the FIFA box). Weak: Herobrine a tiny face in the dark, school a chalkboard with the avatar in the corner, Ultimate Team a washed-out glare you cannot read. Rule: frame 1 passes if a stranger can name it in half a second. Effects never cover it.
+2. DARK: Herobrine average light 45 (seconds 0-6: 34) against 103-117 in the hits.
+3. FAMOUS THING LEAVES: oof shows the avatar again and again. School swapped it at second 4 for a 1989 calendar and an unknown man. Rule: the famous thing is on screen at least every 4 seconds, and in second 4-6.
+4. SECOND 4-6 WORDS: hits say something the viewer LIVED ("every time you died in Roblox, you heard it", "you didn't play football, you played FIFA"). Weak ones start a lesson or a mood ("in 1989, David Baszucki made...", "it's late, your world is foggy"). Rule: no dates, no unknown names before second 8.
+5. STORY SHAPE: hits are about something TAKEN or LOST with two sides fighting (the oof was not theirs, then deleted; EA lost the name). Weak ones are origin facts with no fight. Rule: who loses what?
+6. CHOPPY LINES (weak signal, test it): hits average 7-10 words a line, weak ones 5.5-6.4. Mix longer spoken lines with one or two short punches.
+Five videos is a small sample: re-check after every new batch.
+
+## TYPOS (owner idea, 23 Dec 2026)
+3 spelling mistakes per video, on signs INSIDE the scenes, big enough to spot. Never in the hook, captions, title, thumbnail or a fact. Pinned comment: "There are 3 spelling mistakes. Can you find all 3?"

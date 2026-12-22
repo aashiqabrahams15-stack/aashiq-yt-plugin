@@ -9,8 +9,8 @@ Gaming myth #18. Follow for #19.
 ## Tags
 flappy bird, why flappy bird was deleted, flappy bird creator, dong nguyen, flappy bird story, mobile games, gaming facts, gaming history, shorts
 ## Pinned comment
-What's your Flappy Bird high score? Be honest 🐤👇 Find the hidden TQ coin and the spelling mistake to be a Gold Quirker 🪙
+What's your Flappy Bird high score? Be honest 🐤👇 There are 3 spelling mistakes and 1 hidden TQ coin in this video. Can you find all 4? 🪙
 ## Answers (do NOT post)
-Coin: floor left of the phone in the red auction room, about 0:12. Mistake: "HIGH SCROE" on the arcade sign, about 0:11.
+Coin: floor left of the phone in the red auction room, about 0:12. Mistakes (3): "LAWSIUT" on the paper, "22 HUORS" under the clock, "HIGH SCROE" on the arcade sign.
 ## Post time
 16:30 SAST
