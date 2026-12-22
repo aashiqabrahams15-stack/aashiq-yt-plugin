@@ -1,0 +1,27 @@
+# Batch 23 Dec 2026 (use the usage before the 25 Dec reset). 5 scripts, each about 75-85 words = 20-22 s
+Rules used: demand first, Big Name Gate, new surprise at second 4-5 (no "You see" set-up), stakes, payoff near the end, loop word "Because..." into line 1.
+Demand = best Shorts found on vidIQ, 22 Dec 2026.
+
+## 1. Flappy Bird (myth #18) - demand 4.9M and 2.9M
+What if the biggest game in the world was deleted by its own creator? While it was making fifty thousand dollars. Every. Single. Day! One guy. One bird. Number one on the App Store. Then, he posts this. "I cannot take this anymore." Twenty-two hours later... gone. So was he sued? Hacked? Nope. He said people were too addicted. And he couldn't sleep. Fifty thousand a day, thrown away. Would you press delete? Because...
+Facts: en.wikipedia.org/wiki/Flappy_Bird (most downloaded free iOS game Jan 2014; $50,000 a day said to The Verge; tweet of 8 Feb 2014 "22 hours from now... I cannot take this anymore"; removal not legal). Gizmodo quoting Forbes: "an addictive product", "I couldn't sleep".
+Say "biggest free phone game" on the label. Frame 1: our own round bird smashes into a giant DELETE button. Own bird and pipes, not the game's art.
+
+## 2. Enderman and the pumpkin (myth #19) - Enderman Shorts 17M, 172k
+What if you could stare at an Enderman, and live? Normally, one look gets you hunted. From sixty-four blocks away! And it only takes a quarter of a second. So you run? Nope. You hide? Nope. You put this... on your head. A pumpkin! Now stare all you want. It does nothing. But don't get cocky! Hit it once, and the pumpkin won't save you. The scariest stare in Minecraft, beaten by a vegetable. Wait, is it a fruit? Because...
+Facts: minecraft.wiki/w/Enderman (64 blocks, 5 ticks = 1/4 s, carved pumpkin stops the stare trigger; damage still angers it). A pumpkin is botanically a fruit.
+
+## 3. Do Endermen speak English? (myth #20) - same shape as Roblox oof (famous sound), our 27k hit
+What if Endermen have been speaking English this whole time? You just couldn't understand it. Because it's backwards! At least, that's what Minecraft says. It's in the loading screen. "The Enderman language is actually English in reverse." One sound even seems to say... look for the eye. Creepy, right? So, mystery solved? Nope! The developers said that's just speculation. So the game says yes. The people who made it say no. Who do you believe? Because...
+Facts: minecraft.wiki/w/Enderman Trivia (Bedrock loading tip, exact words; developers call it speculation; 4th ambient sound seems like "Look for the eye").
+
+## 4. The lightning Creeper (myth #21) - builds on our 22k Creeper hit
+What if lightning made the Creeper even deadlier? It hits one, and it doesn't die. It starts glowing! Blue. Electric. And now, its explosion is twice as powerful. Stronger than TNT! Your house? Gone. Your friend's house? Also gone. But here's the crazy part. You want one! Because if it blows up a zombie, you get the zombie's head. So, would you risk your house, for a hat? Because...
+Facts: minecraft.wiki/w/Creeper and /w/Explosion (lightning within 4 blocks charges it; power 6, normal creeper 3, TNT 4; mobs killed by it drop heads).
+
+## 5. The coward ghost (myth #22) - Pac-Man ghost Short 27M
+What if one Pac-Man ghost is secretly scared of you? Four ghosts. One job. Catch you. The red one never stops chasing. The pink one tries to cut you off. But the orange one? He runs right at you. Closer... closer... then he turns around, and leaves! Every single time. It's in his code. Get too close, and he goes home to his corner. He's not hunting you. He's bluffing! His name? Clyde. So, are you a Clyde? Because...
+Facts: Mental Floss "Up Your Pac-Man Game", Wikipedia Ghosts (Pac-Man) (Blinky chases, Pinky aims ahead, Clyde retreats to the bottom-left corner when close, about 8 tiles). In "scatter" moments all ghosts go home, so the label says "WHEN HE CHASES".
+
+## Dropped
+GTA police bug: best Short found 44k = fails the 100k demand rule.
