@@ -25,3 +25,13 @@ Facts: Mental Floss "Up Your Pac-Man Game", Wikipedia Ghosts (Pac-Man) (Blinky c
 
 ## Dropped
 GTA police bug: best Short found 44k = fails the 100k demand rule.
+
+# REVIEW 23 Dec 2026 (owner asked for a strict check before recording). USE THESE, not the versions above.
+STRONG: 1 Flappy Bird, 5 Pac-Man coward. MAYBE: 3 Endermen English (check demand on the exact story first).
+OUT: 2 pumpkin (most Minecraft players know it; exact "Enderman secret" Short only 24k, the 17M one is gameplay), 4 lightning Creeper (weak hook, known fact, demand never checked).
+## Flappy Bird v2
+What if Flappy Bird was deleted by its own creator? While it was making him fifty thousand dollars. A day! No ban. No lawsuit. He just posted this. "I cannot take this anymore." Twenty-two hours later... gone. Then people lost their minds. Phones with the game went on eBay, for over a thousand dollars! So why did he kill it? He said you were too addicted. And he couldn't sleep. So, fifty thousand a day... or sleep? Because...
+Changes: game named in the first 3 words; "biggest game in the world" removed (not proven); the WHY is held back until the end; eBay added as the middle surprise (listings of $1,499 and more, Wikipedia).
+## Pac-Man v2
+What if one Pac-Man ghost is scared of you? Not the red one. He never stops chasing. Not the pink one. She cuts you off! It's the orange one. He runs straight at you. Closer... closer... you're dead! Wait. He turned around? Every time he gets close, he gives up and heads for his corner. It's in his code! He was never hunting you. He was bluffing. His name is Clyde. So, which ghost got you the most? Because...
+Changes: faster start, fake-out in the middle ("you're dead! Wait."), name saved for the end, easier comment question.
