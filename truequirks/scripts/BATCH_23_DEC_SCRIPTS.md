@@ -41,3 +41,7 @@ A. Space cheated for Mario: in 2013 a Super Mario 64 speedrunner (DOTA_Teabag) s
 B. The kid who beat an unbeatable game: Tetris (NES) had no ending. 21 Dec 2023, Willis Gibson, 13, reached level 157 in 38 minutes and the game crashed. pbs.org, fortune.com
 C. The fake plague real scientists studied: World of Warcraft, Sept 2005, Corrupted Blood escaped a boss fight through a pet bug; disease researchers studied it; ended with server resets. gamesradar.com, pcgamer.com, Wikipedia
 D. The Pokemon Nintendo warned you about: MissingNo. Nintendo Power May 1999: contact "could easily erase your game file". Players hunted it anyway. Wikipedia
+
+# SCRIPT GATE SCORES (23 Dec 2026)
+Flappy Bird v2: hook 2, snap 2, sec 4-6 1 ("No ban. No lawsuit." is a tease, not a big surprise), relate 2 (everyone raged at it), feeling 2, no filler 2, twist 2 (eBay), payoff 2, comment 2, demand 2 (4.9M) = 19/20 PASS
+Pac-Man v2: hook 2, snap 1 ("Not the red one" is slower), sec 4-6 1, relate 1 (younger viewers may not have played it), feeling 2 (funny), no filler 2, twist 2 (you're dead / wait), payoff 2, comment 2, demand 2 (27M similar) = 17/20 PASS

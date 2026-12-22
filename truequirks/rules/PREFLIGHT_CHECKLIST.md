@@ -2,6 +2,20 @@
 Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after the render. Any ❌ = fix it, never post it.
 
 ## A. Before building (topic, script, voice)
+## 00. SCRIPT GATE (owner rule, 23 Dec 2026): no voice, no pictures, nothing is made until the script passes
+Score each line 0, 1 or 2 with a one-line reason, written in the scripts file, and show the owner the score. Needs 16 of 20, and no 0 anywhere. Below that: rewrite or drop it. Never round up to be nice.
+1. Hook: famous name in the first 3-5 words, and you NEED the answer
+2. Snap in line 2: a second surprise, not an explanation
+3. Seconds 4-6: a new surprise (this is where our weak videos lost people)
+4. Relate: the viewer has done, felt or argued about this ("you")
+5. Feeling: it makes them laugh, gasp, feel nostalgic or pick a side
+6. Every line earns the next one: remove any line that can go without loss
+7. Middle twist or fake-out, tension goes up AND down
+8. Payoff: the answer is held back until the end and is worth the wait
+9. Comment: a question anyone can answer in 3 words
+10. Demand: the EXACT story has a Short with 100k+ views (checked, not guessed)
+Read it aloud: Liam, 3.8 words a second, 75-82 words, 20-22 s, short lines, no pause over 0.6 s except one beat before the payoff, changes of tone (fast, stop, fast), last word flows into line 1.
+
 ## 0. BIG NAME GATE (owner rule 14 Dec 2026) - a topic that fails ANY of these is NOT made
 - The game AND the character/sound/item are known by almost every gamer (Creeper, Mario, Roblox oof, Ultimate Team, Pac-Man ghosts). NOT side mobs (Ghast 63% stayed), NOT old/forgotten games.
 - It is a hidden SECRET or MISTAKE about that famous thing ("only X really does Y", "X was an accident"), not a business or naming story.
