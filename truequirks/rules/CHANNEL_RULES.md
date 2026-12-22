@@ -176,3 +176,7 @@ These are one creator's tips, not proven on our channel. Test on the Creeper and
 - NO stock "corporate" sounds: overused effects make a video feel cheap. Make our own.
 - ONE FOCUS per shot: the eye must know where to look at once. Put the main thing in the middle area and use one helper: a highlight, big bold text or an arrow. Not all three.
 - DROP THE MUSIC just before the payoff: cut the music for about 0.3 to 0.5 seconds so the voice stands out, then bring it back on the reveal. The voice never stops for long, and the loop ending stays full (no silence there).
+
+## Look rule, 22 Dec 2026 (owner: "why can't it make the Creeper look like the Creeper")
+- Minecraft videos use engine/app/src/videos/cat/blocky.tsx: blocky green Creeper, blocky cat, pixel grass, block trees and house (look of the 22k hit). Our own drawn textures. NEVER replace a famous character with an invented one (Fizzbo was wrong). People stay stickmen.
+- ElevenLabs free credits: 204 left until 11 Jan 2027. No new Liam voice before then unless the owner upgrades.

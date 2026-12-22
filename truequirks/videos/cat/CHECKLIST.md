@@ -1,5 +1,5 @@
 # Creeper and cat (myth 17) - pre-flight, 22 Dec 2026. Not posted: owner must watch and say yes.
-The monster (Fizzbo) and the cat (Biscuit) are our own designs, not the game's art.
+Version 2 (cloud chat): real blocky Creeper + blocky cat + block world (blocky.tsx), our own drawn textures.
 ✅ 0-1 Famous name in the first words, monster big in frame 1, jumps in fright at 0.3 s
 ✅ 2 Demand: 6 of 25 Shorts found have 100k+ views, middle one 36K, best 2.9M
 ✅ 3 Hidden-secret shape
