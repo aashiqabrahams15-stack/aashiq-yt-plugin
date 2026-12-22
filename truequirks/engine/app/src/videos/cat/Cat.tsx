@@ -20,48 +20,48 @@ export const CAT_FRAMES = Math.ceil((words[words.length - 1].e + 0.3) * 30);
 const T = CAT_FRAMES, LOOP = T - 22, HIT = 9;
 const W = (w: string, n = 1) => { let k = 0; for (const x of words) if (x.w.replace(/[^\w']/g, "").toLowerCase() === w && ++k === n) return Math.round(x.s * 30); throw new Error("word not in voice: " + w + " #" + n); };
 type G = CanvasRenderingContext2D;
-type D = (g: G) => void;
+export type D = (g: G) => void;
 
 // ---- drawings
-const rays = (a: string, b: string): D => (g) => { g.fillStyle = a; g.fillRect(0, 0, 1024, 1024); g.fillStyle = b; for (let i = 0; i < 16; i++) { const u = i / 8 * Math.PI; g.beginPath(); g.moveTo(512, 512); g.lineTo(512 + Math.cos(u) * 900, 512 + Math.sin(u) * 900); g.lineTo(512 + Math.cos(u + 0.2) * 900, 512 + Math.sin(u + 0.2) * 900); g.fill(); } };
-const star = (a: string, b: string, n = 14): D => (g) => { for (const [k, c] of [[1, a], [0.62, b], [0.3, "#ffffff"]] as [number, string][]) { g.beginPath(); for (let i = 0; i < n * 2; i++) { const u = i / n * Math.PI, r = (i % 2 ? 150 : 240) * k; g.lineTo(250 + Math.cos(u) * r, 250 + Math.sin(u) * r); } g.closePath(); g.fillStyle = c; g.fill(); if (k === 1) { g.lineWidth = 10; g.lineJoin = "round"; g.strokeStyle = INK; g.stroke(); } } };
-const plate = (s: string, c: string, px: number, ink = "#ffffff"): D => (g) => { rect(g, 10, 10, 780, 230, c, 18); txt(g, s, 400, 130, px, ink, ink === "#ffffff" ? 16 : 0); };
-const plain = (s: string, c: string, px: number): D => (g) => txt(g, s, 200, 200, px, c, 26);
-const puff: D = (g) => { for (const [x, y, r] of [[90, 120, 70], [180, 90, 80], [250, 130, 62]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = "#fff4e0"; g.fill(); } };
-const coinT: D = (g) => { g.beginPath(); g.arc(100, 100, 90, 0, 7); g.fillStyle = "#ffd23a"; g.fill(); g.lineWidth = 12; g.strokeStyle = "#8a5a10"; g.stroke(); txt(g, "TQ", 100, 106, 80, "#ffffff", 10, "#8a5a10"); };
+export const rays = (a: string, b: string): D => (g) => { g.fillStyle = a; g.fillRect(0, 0, 1024, 1024); g.fillStyle = b; for (let i = 0; i < 16; i++) { const u = i / 8 * Math.PI; g.beginPath(); g.moveTo(512, 512); g.lineTo(512 + Math.cos(u) * 900, 512 + Math.sin(u) * 900); g.lineTo(512 + Math.cos(u + 0.2) * 900, 512 + Math.sin(u + 0.2) * 900); g.fill(); } };
+export const star = (a: string, b: string, n = 14): D => (g) => { for (const [k, c] of [[1, a], [0.62, b], [0.3, "#ffffff"]] as [number, string][]) { g.beginPath(); for (let i = 0; i < n * 2; i++) { const u = i / n * Math.PI, r = (i % 2 ? 150 : 240) * k; g.lineTo(250 + Math.cos(u) * r, 250 + Math.sin(u) * r); } g.closePath(); g.fillStyle = c; g.fill(); if (k === 1) { g.lineWidth = 10; g.lineJoin = "round"; g.strokeStyle = INK; g.stroke(); } } };
+export const plate = (s: string, c: string, px: number, ink = "#ffffff"): D => (g) => { rect(g, 10, 10, 780, 230, c, 18); txt(g, s, 400, 130, px, ink, ink === "#ffffff" ? 16 : 0); };
+export const plain = (s: string, c: string, px: number): D => (g) => txt(g, s, 200, 200, px, c, 26);
+export const puff: D = (g) => { for (const [x, y, r] of [[90, 120, 70], [180, 90, 80], [250, 130, 62]]) { g.beginPath(); g.arc(x, y, r, 0, 7); g.fillStyle = "#fff4e0"; g.fill(); } };
+export const coinT: D = (g) => { g.beginPath(); g.arc(100, 100, 90, 0, 7); g.fillStyle = "#ffd23a"; g.fill(); g.lineWidth = 12; g.strokeStyle = "#8a5a10"; g.stroke(); txt(g, "TQ", 100, 106, 80, "#ffffff", 10, "#8a5a10"); };
 const stop: D = (g) => { rect(g, 236, 380, 30, 420, "#cfd4dc", 10); g.beginPath(); for (let i = 0; i < 8; i++) { const a = Math.PI / 8 + i * Math.PI / 4; g.lineTo(250 + Math.cos(a) * 230, 240 + Math.sin(a) * 230); } g.closePath(); g.fillStyle = "#e52521"; g.fill(); g.lineWidth = 18; g.strokeStyle = "#ffffff"; g.stroke(); txt(g, "STOP", 250, 248, 138, "#ffffff", 0); };
 const catShadow: D = (g) => { g.fillStyle = "#140a38"; g.beginPath(); g.ellipse(400, 420, 270, 230, 0, 0, 7); g.fill(); for (const s of [-1, 1]) { g.beginPath(); g.moveTo(400 + s * 70, 230); g.lineTo(400 + s * 230, 40); g.lineTo(400 + s * 262, 380); g.fill(); } g.beginPath(); g.ellipse(400, 820, 330, 300, 0, 0, 7); g.fill(); g.fillStyle = "#ffe81a"; for (const s of [-1, 1]) { g.beginPath(); g.ellipse(400 + s * 105, 410, 52, 34, s * 0.25, 0, 7); g.fill(); } };
-const city: D = (g) => { const s = g.createLinearGradient(0, 0, 0, 900); s.addColorStop(0, "#ff5a8a"); s.addColorStop(1, "#ffd88a"); g.fillStyle = s; g.fillRect(0, 0, 1200, 900); const C = ["#5a3a8a", "#7a4aa8", "#4a2a7a"]; for (let i = 0; i < 9; i++) { const h = 330 + (i * 97) % 340; rect(g, i * 140 - 20, 900 - h, 150, h, C[i % 3], 8); g.fillStyle = "#ffe88a"; for (let y = 0; y < h / 60 - 1; y++) for (let x = 0; x < 3; x++) if ((x + y * 3 + i) % 4) g.fillRect(i * 140 + 2 + x * 42, 924 - h + y * 60, 24, 32); } };
+export const city: D = (g) => { const s = g.createLinearGradient(0, 0, 0, 900); s.addColorStop(0, "#ff5a8a"); s.addColorStop(1, "#ffd88a"); g.fillStyle = s; g.fillRect(0, 0, 1200, 900); const C = ["#5a3a8a", "#7a4aa8", "#4a2a7a"]; for (let i = 0; i < 9; i++) { const h = 330 + (i * 97) % 340; rect(g, i * 140 - 20, 900 - h, 150, h, C[i % 3], 8); g.fillStyle = "#ffe88a"; for (let y = 0; y < h / 60 - 1; y++) for (let x = 0; x < 3; x++) if ((x + y * 3 + i) % 4) g.fillRect(i * 140 + 2 + x * 42, 924 - h + y * 60, 24, 32); } };
 const gauge: D = (g) => { g.beginPath(); g.arc(300, 300, 270, Math.PI, 0); g.closePath(); g.fillStyle = "#101a3a"; g.fill(); g.lineWidth = 20; g.strokeStyle = "#ffffff"; g.stroke(); ["#2ab84a", "#ffd23a", "#ff8a1e", "#ff2a3a"].forEach((c, i) => { g.beginPath(); g.arc(300, 300, 205, Math.PI + i * Math.PI / 4, Math.PI + (i + 1) * Math.PI / 4); g.lineWidth = 62; g.strokeStyle = c; g.stroke(); }); };
 const needle: D = (g) => { g.beginPath(); g.moveTo(200, 8); g.lineTo(216, 200); g.lineTo(184, 200); g.closePath(); g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 8; g.strokeStyle = INK; g.stroke(); };
 const score: D = (g) => { rect(g, 10, 10, 1080, 580, "#101a3a", 22); txt(g, "CATS ATTACKING IT", 550, 110, 88, "#ffffff", 0); g.fillStyle = "#000000"; g.fillRect(330, 190, 440, 360); txt(g, "0", 550, 385, 330, "#ff3a3a", 0); };
-const crowd: D = (g) => { g.fillStyle = "#3a2a7a"; g.fillRect(0, 0, 1200, 500); const C = ["#ff6f59", "#ffd23a", "#2fc4b2", "#ffffff", "#ff7ab8"]; for (let y = 0; y < 9; y++) for (let x = 0; x < 26; x++) { g.beginPath(); g.arc(x * 48 + (y % 2) * 24, 30 + y * 56, 19, 0, 7); g.fillStyle = C[(x * 7 + y * 3) % 5]; g.fill(); } };
+export const crowd: D = (g) => { g.fillStyle = "#3a2a7a"; g.fillRect(0, 0, 1200, 500); const C = ["#ff6f59", "#ffd23a", "#2fc4b2", "#ffffff", "#ff7ab8"]; for (let y = 0; y < 9; y++) for (let x = 0; x < 26; x++) { g.beginPath(); g.arc(x * 48 + (y % 2) * 24, 30 + y * 56, 19, 0, 7); g.fillStyle = C[(x * 7 + y * 3) % 5]; g.fill(); } };
 const mat: D = (g) => { rect(g, 10, 10, 580, 230, "#c8743a", 18); txt(g, "WELCOEM", 300, 130, 104, "#fff4c0", 12); }; // spot the mistake
 const badge: D = (g) => { g.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 45 : 92; g.lineTo(100 + Math.cos(a) * r, 100 + Math.sin(a) * r); } g.closePath(); g.fillStyle = "#ffd23a"; g.fill(); g.lineWidth = 11; g.lineJoin = "round"; g.strokeStyle = INK; g.stroke(); };
 const blade: D = (g) => { g.beginPath(); g.moveTo(100, 10); g.quadraticCurveTo(170, 120, 140, 560); g.lineTo(60, 560); g.quadraticCurveTo(30, 120, 100, 10); g.closePath(); g.fillStyle = "#dff0ff"; g.fill(); g.lineWidth = 12; g.lineJoin = "round"; g.strokeStyle = INK; g.stroke(); rect(g, 12, 560, 176, 46, "#ffd23a", 11); rect(g, 74, 606, 52, 130, "#8a5ae0", 11); g.beginPath(); g.arc(100, 755, 32, 0, 7); g.fillStyle = "#ff6f59"; g.fill(); g.stroke(); };
-const sun: D = (g) => { g.beginPath(); g.arc(150, 150, 130, 0, 7); g.fillStyle = "#ffe81a"; g.fill(); };
+export const sun: D = (g) => { g.beginPath(); g.arc(150, 150, 130, 0, 7); g.fillStyle = "#ffe81a"; g.fill(); };
 
-const arrow: D = (g) => { g.beginPath(); for (const [x, y] of [[70, 12], [130, 12], [130, 130], [186, 130], [100, 246], [14, 130], [70, 130]]) g.lineTo(x, y); g.closePath(); g.fillStyle = "#ffe81a"; g.fill(); g.lineWidth = 14; g.lineJoin = "round"; g.strokeStyle = INK; g.stroke(); };
+export const arrow: D = (g) => { g.beginPath(); for (const [x, y] of [[70, 12], [130, 12], [130, 130], [186, 130], [100, 246], [14, 130], [70, 130]]) g.lineTo(x, y); g.closePath(); g.fillStyle = "#ffe81a"; g.fill(); g.lineWidth = 14; g.lineJoin = "round"; g.strokeStyle = INK; g.stroke(); };
 
 // ---- set pieces
-const C: React.FC<{ k: string; px: [number, number]; d: D; at: V3; w: number; r?: number; full?: boolean }> = ({ k, px, d, at, w, r, full }) => <Card k={k} px={px} draw={d} at={at} w={w} face={r !== undefined ? [0, 0, r] : full ? "full" : "cam"} />;
-const Back: React.FC<{ k: string; d: D; w?: number; px?: [number, number]; y?: number; z?: number; r?: number }> = ({ k, d, w = 20, px = [1024, 1024], y = 1.4, z = -4, r = 0 }) => <Card k={k} px={px} draw={d} at={[0, y, z]} w={w} face={[0, 0, r]} />;
-const Ground: React.FC<{ c: string }> = ({ c }) => <Box p={[0, -0.5, 0]} s={[60, 1, 40]} c={c} />;
-const Room: React.FC<{ wall: string; floor: string; z?: number }> = ({ wall, floor, z = -3 }) => <><Box p={[0, -0.5, 0]} s={[30, 1, 24]} c={floor} /><Box p={[0, 4.5, z]} s={[30, 11, 0.3]} c={wall} /><Box p={[0, 0.12, z + 0.2]} s={[30, 0.24, 0.1]} c="#fff4e0" /></>;
-const Ball: React.FC<{ p: V3; r: number; c: string; glow?: string }> = ({ p, r, c, glow }) => <mesh position={p} castShadow><sphereGeometry args={[r, 22, 16]} /><meshStandardMaterial color={c} emissive={glow ?? "#000000"} /></mesh>;
-const Cone: React.FC<{ p: V3; r: number; h: number; c: string; n?: number; ry?: number }> = ({ p, r, h, c, n = 20, ry = 0 }) => <mesh position={p} rotation={[0, ry, 0]} castShadow><coneGeometry args={[r, h, n]} /><meshStandardMaterial color={c} /></mesh>;
+export const C: React.FC<{ k: string; px: [number, number]; d: D; at: V3; w: number; r?: number; full?: boolean }> = ({ k, px, d, at, w, r, full }) => <Card k={k} px={px} draw={d} at={at} w={w} face={r !== undefined ? [0, 0, r] : full ? "full" : "cam"} />;
+export const Back: React.FC<{ k: string; d: D; w?: number; px?: [number, number]; y?: number; z?: number; r?: number }> = ({ k, d, w = 20, px = [1024, 1024], y = 1.4, z = -4, r = 0 }) => <Card k={k} px={px} draw={d} at={[0, y, z]} w={w} face={[0, 0, r]} />;
+export const Ground: React.FC<{ c: string }> = ({ c }) => <Box p={[0, -0.5, 0]} s={[60, 1, 40]} c={c} />;
+export const Room: React.FC<{ wall: string; floor: string; z?: number }> = ({ wall, floor, z = -3 }) => <><Box p={[0, -0.5, 0]} s={[30, 1, 24]} c={floor} /><Box p={[0, 4.5, z]} s={[30, 11, 0.3]} c={wall} /><Box p={[0, 0.12, z + 0.2]} s={[30, 0.24, 0.1]} c="#fff4e0" /></>;
+export const Ball: React.FC<{ p: V3; r: number; c: string; glow?: string }> = ({ p, r, c, glow }) => <mesh position={p} castShadow><sphereGeometry args={[r, 22, 16]} /><meshStandardMaterial color={c} emissive={glow ?? "#000000"} /></mesh>;
+export const Cone: React.FC<{ p: V3; r: number; h: number; c: string; n?: number; ry?: number }> = ({ p, r, h, c, n = 20, ry = 0 }) => <mesh position={p} rotation={[0, ry, 0]} castShadow><coneGeometry args={[r, h, n]} /><meshStandardMaterial color={c} /></mesh>;
 const Tree: React.FC<{ x: number; z: number; c?: string; s?: number }> = ({ x, z, s = 1 }) => <BlockTree x={x} z={z} s={s} />;
 const House: React.FC<{ at: V3; s?: number }> = ({ at, s = 1 }) => <BlockHouse at={at} s={s} />;
-const Bits: React.FC<{ f: number; at: V3; n?: number; cs?: string[] }> = ({ f, at, n = 24, cs = ["#c89a5a", "#6a4a2a", "#8a8a92", "#5cc03a"] }) => f < 0 || f > 45 ? null : <>{Array.from({ length: n }, (_, i) => { const a = i * 2.39, v = 0.05 + (i % 4) * 0.022; return <mesh key={i} position={[at[0] + Math.cos(a) * v * f, Math.max(0.1, at[1] + f * (0.07 + (i % 3) * 0.05) - f * f * 0.006), at[2] + Math.sin(a) * v * f]} rotation={[f * 0.3 + i, f * 0.2, i]}><boxGeometry args={[0.24, 0.16, 0.2]} /><meshStandardMaterial color={cs[i % cs.length]} /></mesh>; })}</>;
-const Dust: React.FC<{ t: number; x: number; dir: number }> = ({ t, x, dir }) => <>{[0, 1, 2, 3].map((i) => { const u = ((t * 0.09 + i * 0.25) % 1); return <C key={i} k="puff" px={[320, 220]} d={puff} at={[x + dir * u * 1.4, 0.15 + u * 0.35, -0.1]} w={0.3 + u * 0.55} />; })}</>;
-const pop = (t: number, k = 0.5, n = 6) => t < 0 ? 0 : 1 + k * Math.max(0, 1 - t / n);
-const rise = (t: number, n = 6) => { const u = Math.max(0, Math.min(1, t / n)); return 1 - (1 - u) * (1 - u); };
-const YOU: Look = { shirt: "#f08a2c", hair: "#141218" };
-const FANS: Look[] = [{ shirt: "#2ab84a", hair: "#7a4a20" }, { shirt: "#a05ad8", hair: "#3a2a20" }, { shirt: "#f2c230", hair: "#c8862a" }];
-const You: React.FC<{ at: V3; e?: React.ComponentProps<typeof Toon3D>["expr"]; p?: React.ComponentProps<typeof Toon3D>["pose"]; h?: number; ph?: number }> = ({ at, e = "smile", p = "stand", h = 1.6, ph = 0 }) => <Toon3D look={YOU} expr={e} pose={p} at={at} height={h} phase={ph} seed={2} />;
-const Q: React.FC<{ at: V3; e?: React.ComponentProps<typeof Toon3D>["expr"]; p?: React.ComponentProps<typeof Toon3D>["pose"]; h?: number }> = ({ at, e = "neutral", p = "stand", h = 1.2 }) => <Toon3D look={QUIRK} expr={e} pose={p} at={at} height={h} seed={11} />;
+export const Bits: React.FC<{ f: number; at: V3; n?: number; cs?: string[] }> = ({ f, at, n = 24, cs = ["#c89a5a", "#6a4a2a", "#8a8a92", "#5cc03a"] }) => f < 0 || f > 45 ? null : <>{Array.from({ length: n }, (_, i) => { const a = i * 2.39, v = 0.05 + (i % 4) * 0.022; return <mesh key={i} position={[at[0] + Math.cos(a) * v * f, Math.max(0.1, at[1] + f * (0.07 + (i % 3) * 0.05) - f * f * 0.006), at[2] + Math.sin(a) * v * f]} rotation={[f * 0.3 + i, f * 0.2, i]}><boxGeometry args={[0.24, 0.16, 0.2]} /><meshStandardMaterial color={cs[i % cs.length]} /></mesh>; })}</>;
+export const Dust: React.FC<{ t: number; x: number; dir: number }> = ({ t, x, dir }) => <>{[0, 1, 2, 3].map((i) => { const u = ((t * 0.09 + i * 0.25) % 1); return <C key={i} k="puff" px={[320, 220]} d={puff} at={[x + dir * u * 1.4, 0.15 + u * 0.35, -0.1]} w={0.3 + u * 0.55} />; })}</>;
+export const pop = (t: number, k = 0.5, n = 6) => t < 0 ? 0 : 1 + k * Math.max(0, 1 - t / n);
+export const rise = (t: number, n = 6) => { const u = Math.max(0, Math.min(1, t / n)); return 1 - (1 - u) * (1 - u); };
+export const YOU: Look = { shirt: "#f08a2c", hair: "#141218" };
+export const FANS: Look[] = [{ shirt: "#2ab84a", hair: "#7a4a20" }, { shirt: "#a05ad8", hair: "#3a2a20" }, { shirt: "#f2c230", hair: "#c8862a" }];
+export const You: React.FC<{ at: V3; e?: React.ComponentProps<typeof Toon3D>["expr"]; p?: React.ComponentProps<typeof Toon3D>["pose"]; h?: number; ph?: number }> = ({ at, e = "smile", p = "stand", h = 1.6, ph = 0 }) => <Toon3D look={YOU} expr={e} pose={p} at={at} height={h} phase={ph} seed={2} />;
+export const Q: React.FC<{ at: V3; e?: React.ComponentProps<typeof Toon3D>["expr"]; p?: React.ComponentProps<typeof Toon3D>["pose"]; h?: number }> = ({ at, e = "neutral", p = "stand", h = 1.2 }) => <Toon3D look={QUIRK} expr={e} pose={p} at={at} height={h} seed={11} />;
 
-const cam = (pos: V3, look: V3, roll = 0, rate = 0.006, fov = 46) => (t: number): Cam => push({ pos, look, fov, roll }, t, 0, rate);
+export const cam = (pos: V3, look: V3, roll = 0, rate = 0.006, fov = 46) => (t: number): Cam => push({ pos, look, fov, roll }, t, 0, rate);
 const Meadow: React.FC<{ t: number }> = ({ t }) => <><PixelGround /><Clouds t={t} />{Array.from({ length: 22 }, (_, i) => { const x = (i % 11) * 1.6 - 8, h = 1 + ((i * 7) % 3) + (i > 10 ? 1 : 0); return <Block key={i} p={[x, h / 2, -9 - Math.floor(i / 11) * 1.6]} s={[1.6, h, 1.6]} />; })}
   <House at={[-1.5, 0, -3.4]} s={0.95} /><Tree x={2.2} z={-3.6} /><Tree x={-4} z={-5} /><Tree x={4.2} z={-6} />{Array.from({ length: 9 }, (_, i) => <Block key={"f" + i} p={[((i * 37) % 60) / 10 - 3, 0.12, -((i * 23) % 30) / 12 - 0.4]} s={[0.1, 0.24, 0.1]} t="leaf" />)}</>;
 // the hook: the monster stomps in, sees the cat at HIT and shoots into the air
@@ -70,7 +70,7 @@ const Hook: React.FC<{ t: number }> = ({ t }) => { const u = t - HIT, up = u < 0
   {u >= 0 && u < 16 && <C k="bang" px={[400, 400]} d={plain("!", "#ff2a3a", 330)} at={[-0.72, 2.45, 0.3]} w={1.1 * pop(u, 0.7)} />}<Kitty at={[-0.72, 0, 0.9]} mood="smug" height={0.72} phase={t * 0.03} /></>; };
 const HOOKCAM = cam([0.1, 1.25, 5.9], [0, 1.45, 0], 0.03, 0.004);
 
-type Beat = [number, string, (t: number, d: number) => Cam, (t: number, d: number) => React.ReactNode];
+export type Beat = [number, string, (t: number, d: number) => Cam, (t: number, d: number) => React.ReactNode];
 const SKYC = "#5cc0ff";
 const BEATS: Beat[] = [
   [0, SKYC, HOOKCAM, (t) => <Hook t={t} />],
@@ -131,7 +131,7 @@ const LABELS: Label[] = [
   L(W("so"), W("nothing"), "WHAT DID YOU DO?", "#2f7de0"), L(W("nothing"), W("cats"), "NOTHING", "#5a5ae0"), L(W("cats"), W("but", 2), "ZERO ATTACKS", "#2ab84a"),
   L(W("if", 2), W("your", 2), "TOO LATE!", "#e8423a"), L(W("your", 2), W("run"), "NOT MY PROBLEM", "#2f9ae0"), L(W("run"), W("so", 2), "RUUUN!", "#e8423a"), L(W("trust"), LOOP, "CAT SECURITY", "#8a5ae0"),
 ];
-const dist = (c: Cam) => Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
+export const dist = (c: Cam) => Math.hypot(c.pos[0] - c.look[0], c.pos[1] - c.look[1], c.pos[2] - c.look[2]);
 const SKY = canvasTex("catSky", 64, 512, (g) => { const s = g.createLinearGradient(0, 0, 0, 512); s.addColorStop(0, "#2a8af0"); s.addColorStop(0.65, "#7ad0ff"); s.addColorStop(1, "#e0f6ff"); g.fillStyle = s; g.fillRect(0, 0, 64, 512); });
 export const CatVideo: React.FC = () => {
   const f = useCurrentFrame();
