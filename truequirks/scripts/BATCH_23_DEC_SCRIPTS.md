@@ -45,3 +45,9 @@ D. The Pokemon Nintendo warned you about: MissingNo. Nintendo Power May 1999: co
 # SCRIPT GATE SCORES (23 Dec 2026)
 Flappy Bird v2: hook 2, snap 2, sec 4-6 1 ("No ban. No lawsuit." is a tease, not a big surprise), relate 2 (everyone raged at it), feeling 2, no filler 2, twist 2 (eBay), payoff 2, comment 2, demand 2 (4.9M) = 19/20 PASS
 Pac-Man v2: hook 2, snap 1 ("Not the red one" is slower), sec 4-6 1, relate 1 (younger viewers may not have played it), feeling 2 (funny), no filler 2, twist 2 (you're dead / wait), payoff 2, comment 2, demand 2 (27M similar) = 17/20 PASS
+
+# NEXT: Mario and the space particle (myth #20) - DRAFT, not recorded
+What if Mario got help from outer space? A guy is speedrunning Super Mario 64, when Mario suddenly shoots up to a higher floor. He didn't cheat. And nobody could ever make it happen again. Not even for a thousand dollars! Then a fan changed one tiny number in the game's memory... and Mario flew. But who changed it the first time? The best theory is a tiny particle from space, that hit his Nintendo at the perfect second. So when your game glitches, are you sure it's the game? Because...
+Facts: thegamer.com, hackaday.com, knowyourmeme.com, nintendolife.com (2013, DOTA_Teabag, Tick Tock Clock; pannenkoek2012's $1,000 offer, 2015; flipping one bit with a script reproduced it; a cosmic ray is the leading THEORY, never state it as proven).
+Score: hook 2, snap 1, sec 4-6 2, relate 2 (every player has had a weird glitch), feeling 2, no filler 2, twist 2, payoff 2, comment 1, demand NOT CHECKED = 16 + demand. Needs the vidIQ check (100k+ Shorts on this story) before recording.
+Hook audit (viral-hooks): Flappy v2 delay pass, confusion pass, irrelevance pass ("you were too addicted" comes late, fine), disinterest pass. Pac-Man v2 all pass ("scared of you").
