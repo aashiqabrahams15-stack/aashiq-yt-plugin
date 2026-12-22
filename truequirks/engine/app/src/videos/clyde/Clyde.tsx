@@ -110,7 +110,7 @@ export const Clyde: React.FC = () => {
         <Ink focus={dist(c)} blur={2.5} glow={0.15} /><ambientLight intensity={0.8} />
         <React.Fragment key={i}>{draw(t, d)}</React.Fragment>
       </Scene3D>
-      {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "PAC-MAN GHOST", "FEARS YOU?!"]} hookUntil={W("not")} series={19} captionTop={1180}
+      {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "PAC-MAN GHOST", "FEARS YOU?!"]} hookUntil={W("not")} captionTop={1180}
         cta={{ at: W("corner"), until: W("bluffing"), text: "COMMENT YOUR WORST GHOST 👻" }} highlight={["PAC-MAN", "PACMAN", "GHOST", "SCARED", "RED", "PINK", "ORANGE", "CLOSER", "DEAD", "WAIT", "CODE", "BLUFFING", "CLYDE"]} />}
       {!getInputProps().silent && <Audio src={staticFile("clyde/mix.wav")} />}
     </AbsoluteFill>

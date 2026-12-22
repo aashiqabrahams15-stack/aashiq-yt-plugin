@@ -205,4 +205,4 @@ Five videos is a small sample: re-check after every new batch.
 - oof (80% stayed): "What if <famous thing>'s <thing you know> was never <theirs>?" / "Because it wasn't. It came from <surprise>." Frame 1: the famous character whole and big, then smashed at 1 s.
 - FIFA (77% stayed): "What if <famous owner> lost <famous thing> over <huge number>?" / "And the crazy part? They chose to." Frame 1: the famous box, big, cracking.
 Reading a graph: many leave at 0-3 s = hook lands too late, start on the strongest line. Few leave, then a cliff = the video repeats the hook, show something new by second 3-5. Cliff at the end = the closing question + follow banner says "it is over".
-TO TEST (owner must OK, one change per video): one Short with no follow banner, compared with the others.
+TESTING (owner OK 23 Dec 2026): Pac-Man (#19) has NO follow banner; Flappy (#18) and Creeper cat (#17) keep it. Compare the last 3 seconds of the graphs 3 days after each goes up, then keep or drop the banner.
