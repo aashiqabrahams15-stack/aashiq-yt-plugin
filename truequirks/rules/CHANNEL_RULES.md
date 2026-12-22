@@ -200,3 +200,9 @@ Five videos is a small sample: re-check after every new batch.
 - He says small channels should untick "Publish to subscriptions feed and notify subscribers" on upload. One creator's opinion, not proven: owner decides in Studio; vidIQ cannot set it.
 - PLAYLIST: add every video to the "Gaming Myths" playlist (same TikTok): the next video plays by itself. Owner does it in Studio.
 - vidIQ: draft_update with only ONE field resets publishAt, so always resend the full destination and check scheduledFor before publishing (23 Dec 2026).
+
+## OPENINGS TO REUSE (from our two best "stayed to watch", 23 Dec 2026; graph patterns from an Instagram post by marketing.shekhar)
+- oof (80% stayed): "What if <famous thing>'s <thing you know> was never <theirs>?" / "Because it wasn't. It came from <surprise>." Frame 1: the famous character whole and big, then smashed at 1 s.
+- FIFA (77% stayed): "What if <famous owner> lost <famous thing> over <huge number>?" / "And the crazy part? They chose to." Frame 1: the famous box, big, cracking.
+Reading a graph: many leave at 0-3 s = hook lands too late, start on the strongest line. Few leave, then a cliff = the video repeats the hook, show something new by second 3-5. Cliff at the end = the closing question + follow banner says "it is over".
+TO TEST (owner must OK, one change per video): one Short with no follow banner, compared with the others.
