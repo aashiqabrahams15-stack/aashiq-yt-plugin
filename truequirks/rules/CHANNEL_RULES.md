@@ -165,3 +165,7 @@ FIFA's flat middle (facts only, no stakes/release) = 1 subscriber. Hits (Creeper
 ## Owner rule, 22 Dec 2026: look and pictures
 - Characters are ALWAYS the flat True Quirks stickmen (engine/toon.ts), like FIFA and Roblox. Never 3D-model people. No Blender.
 - A new picture means a NEW PLACE and a NEW ACTION that fits the words, not the same scene from another angle. Example: videos/fist (27 beats in 20 s).
+
+## Added 22 Dec 2026
+- DEMAND FIRST (owner angry about the Mario topic): read real Shorts view counts BEFORE writing a script. No 100k+ Shorts on the topic = do not write it.
+- HOOK RULES (from an Instagram post the owner sent): use curiosity, contrast, challenge a belief ("you don't need a sword"), one exact number ("six blocks"), a question, urgency. Use at least 3 in the first 10 seconds, only with true facts.
