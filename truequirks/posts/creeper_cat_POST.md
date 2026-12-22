@@ -1,4 +1,4 @@
-# Creeper vs cat: post kit (draft, video not finished)
+# Creeper vs cat: post kit (video finished 22 Dec 2026, not posted yet)
 ## Title
 Creepers Are TERRIFIED of This?! 🐱💥
 ## Description

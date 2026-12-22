@@ -1,0 +1,16 @@
+# Creeper and cat (myth 17) - pre-flight, 22 Dec 2026. Not posted: owner must watch and say yes.
+The monster (Fizzbo) and the cat (Biscuit) are our own designs, not the game's art.
+✅ 0-1 Famous name in the first words, monster big in frame 1, jumps in fright at 0.3 s
+✅ 2 Demand: 6 of 25 Shorts found have 100k+ views, middle one 36K, best 2.9M
+✅ 3 Hidden-secret shape
+✅ 4 Facts: minecraft.wiki/w/Creeper (flees cats within 6 blocks, faster than when chasing; cats do not attack it; no fleeing once detonation starts unless you leave the blast area)
+✅ 5-8 Hook 10 words, open loops, stakes ("There goes your house"), comment prompt at about 60%
+✅ 9 Loop: last frame matches frame 1, no frozen frames
+✅ 10-11 20.8 s, Liam, 3.81 words/s, pauses under 0.6 s. ⚠ Claude cannot hear it: owner to listen
+✅ 12 Myth #17   (12b, 12c, 28: add-ons off)
+✅ 13-19 1080x1920, 30 fps, 23 places, moving camera, bright, labels, captions, Quirk
+✅ 20-22 Series badge, TQ coin (under the table, about second 11-12), "WELCOEM" sign (end)
+✅ 23 -14.0 LUFS, own chiptune, rising notes, music drop before "Nothing", no whoosh
+⚠ 24 0 black and 0 frozen frames (ffmpeg). qa.py not run (no Python on this PC)
+✅ 25 Every-10th-frame sheet looked at
+✅ 26-27 Thumbnail and post kit
