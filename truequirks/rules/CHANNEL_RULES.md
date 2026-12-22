@@ -169,3 +169,10 @@ FIFA's flat middle (facts only, no stakes/release) = 1 subscriber. Hits (Creeper
 ## Added 22 Dec 2026
 - DEMAND FIRST (owner angry about the Mario topic): read real Shorts view counts BEFORE writing a script. No 100k+ Shorts on the topic = do not write it.
 - HOOK RULES (from an Instagram post the owner sent): use curiosity, contrast, challenge a belief ("you don't need a sword"), one exact number ("six blocks"), a question, urgency. Use at least 3 in the first 10 seconds, only with true facts.
+
+## Sound and focus lessons from a reel the owner sent, 22 Dec 2026 (itsruiz.jr; read from frames and captions, no sound)
+These are one creator's tips, not proven on our channel. Test on the Creeper and cat video, then compare its retention graph.
+- RISING NOTES before the reveal: about 1 second of climbing musical notes that ends exactly on the big moment. It tells people something important is coming. Use 1 or 2 per video. Make it from chiptune notes, NEVER a whoosh or swoosh (owner rule).
+- NO stock "corporate" sounds: overused effects make a video feel cheap. Make our own.
+- ONE FOCUS per shot: the eye must know where to look at once. Put the main thing in the middle area and use one helper: a highlight, big bold text or an arrow. Not all three.
+- DROP THE MUSIC just before the payoff: cut the music for about 0.3 to 0.5 seconds so the voice stands out, then bring it back on the reveal. The voice never stops for long, and the loop ending stays full (no silence there).

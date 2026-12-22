@@ -13,3 +13,8 @@ Stickmen, 23 places. Monster = our own Fizzbo (coral fuzzball, horns, fuse tail)
 1. Liam voice (eleven_multilingual_v2, one take, 415 characters; 619 left on 22 Dec). ElevenLabs gave server error 411 five times on 22 Dec, nothing charged.
 2. Replace engine/app/public/cat/voice.json (now only ESTIMATED timings) and make public/cat/mix.wav. Copy videos/fist/voice_fit.js and mix.js, change the paths and cue words.
 3. Render composition "Cat", glitch and sound checks, thumbnail, CHECKLIST.md, send to the owner.
+
+## Sound plan (from the 22 Dec 2026 reel)
+- Rising notes into "boom!" and again under "So what does the cat do to it?".
+- Music drops out just before "Nothing.", then comes back on "Cats never attack Creepers."
+- One arrow or highlight only, on the cat at "One tiny cat".
