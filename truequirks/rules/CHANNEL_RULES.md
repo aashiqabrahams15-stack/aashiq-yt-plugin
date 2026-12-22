@@ -124,6 +124,7 @@ The add-ons (friend test, timing, double payoff, stats review) are a TEST, not p
 - Judge after 3 days each (never sooner): compare views + stayed-to-watch + average viewed with our hits (FIFA 26k, Creeper 22k, Mario 13.8k, Roblox oof).
 - If they do WORSE than our usual (under ~5k views after 3 days AND stayed-to-watch under 70%): switch the add-ons OFF and go back to the old formula.
 - If they do as well or better: keep them. Write the result here on the Sunday review.
+- RESULT 22 Dec 2026: Herobrine 1.1K views, stayed 63.5%; Ultimate Team 1K views, stayed 56.9%. Both under 5k AND under 70%, so the add-ons (friend test, timing, double payoff, stats targets) are OFF. Use the old formula. The drop-off review stays on.
 
 ## Stats review 14 Dec 2026 (owner's Studio screenshots)
 - Channel: 147.7k views / 90 days, 45.4k monthly audience, 119 subs, stayed-to-watch 69.1% (target 70%+). 95.2% of views come from the Shorts feed, 3.5% search.
