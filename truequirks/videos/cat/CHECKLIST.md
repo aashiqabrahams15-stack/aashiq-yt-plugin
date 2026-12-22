@@ -14,3 +14,8 @@ Version 2 (cloud chat): real blocky Creeper + blocky cat + block world (blocky.t
 ⚠ 24 0 black and 0 frozen frames (ffmpeg). qa.py not run (no Python on this PC)
 ✅ 25 Every-10th-frame sheet looked at
 ✅ 26-27 Thumbnail and post kit
+
+## v2 (cloud, 23 Dec 2026): out/cat/final.mp4, 20.8 s
+✅ Real blocky Creeper, cat and world, like the 22k hit   ✅ LOOP check 2.7 (limit 9)   ✅ BRIGHT check: every second passes
+✅ qa.py: 0 black, 0 frozen, 0 jumps, -14.1 LUFS, sound and picture end together   ✅ Every-10th sheet looked at
+⚠ 1 typo only ("WELCOEM"): it was rendered before the 3-typo rule   ⚠ 4.9 words a line (choppy)   ⚠ Claude cannot hear tone: owner listens once

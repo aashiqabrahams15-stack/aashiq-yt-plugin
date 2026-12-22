@@ -1,13 +1,13 @@
 # Flappy Bird: post kit (myth #18). Not posted yet
 ## Title
-He Deleted a $50,000-a-Day Game?! 🐤💸
+Flappy Bird's Creator DELETED It?! 🐤💸
 ## Description
-In early 2014, Flappy Bird was the most downloaded free game on the App Store, and its creator said it was making about $50,000 a day. Then he posted "I cannot take this anymore" and took it down 22 hours later. Phones with the game still on them were listed on eBay for $1,499 and more. His reason? He said it had become an addictive product, and he couldn't sleep.
+Why was Flappy Bird deleted by its own creator? In early 2014, Flappy Bird was the most downloaded free game on the App Store, and its creator said it was making about $50,000 a day. Then he posted "I cannot take this anymore" and took it down 22 hours later. Phones with the game still on them were listed on eBay for $1,499 and more. His reason? He said it had become an addictive product, and he couldn't sleep.
 Sources: en.wikipedia.org/wiki/Flappy_Bird, gizmodo.com (quoting Forbes)
 Gaming myth #18. Follow for #19.
 #flappybird #gaming #gamingfacts #mobilegames #shorts
 ## Tags
-flappy bird, why flappy bird was deleted, flappy bird creator, dong nguyen, flappy bird story, mobile games, gaming facts, gaming history, shorts
+flappy bird, why flappy bird was deleted, flappy bird creator, flappy bird story, dong nguyen, mobile games, gaming facts, gaming history, shorts
 ## Pinned comment
 What's your Flappy Bird high score? Be honest 🐤👇 There are 3 spelling mistakes and 1 hidden TQ coin in this video. Can you find all 4? 🪙
 ## Answers (do NOT post)

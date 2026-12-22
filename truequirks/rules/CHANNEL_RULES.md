@@ -193,3 +193,8 @@ Five videos is a small sample: re-check after every new batch.
 
 ## TYPOS (owner idea, 23 Dec 2026)
 3 spelling mistakes per video, on signs INSIDE the scenes, big enough to spot. Never in the hook, captions, title, thumbnail or a fact. Pinned comment: "There are 3 spelling mistakes. Can you find all 3?"
+
+## UPLOAD TIPS from a TikTok the owner sent (matx.ytg1, 23 Dec 2026)
+- 3 KEYWORDS per video: the same 3 search phrases go in the title (at least the main one), the FIRST line of the description and the FIRST tags. Helps search only (3.5% of our views; the Shorts feed is 95%), so the title must stay curious.
+- Timestamps/automatic chapters: for long videos only, skip for Shorts.
+- He says small channels should untick "Publish to subscriptions feed and notify subscribers" on upload. One creator's opinion, not proven: owner decides in Studio; vidIQ cannot set it.
