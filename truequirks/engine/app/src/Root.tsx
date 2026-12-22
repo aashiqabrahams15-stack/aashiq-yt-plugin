@@ -8,6 +8,7 @@ import { Ghast, GHAST_FRAMES } from "./videos/ghast/Ghast";
 import { Roblox2, ROBLOX2_FRAMES } from "./videos/roblox2/Roblox2";
 import { Ut, UT_FRAMES } from "./videos/ut/Ut";
 import { Herobrine, HEROBRINE_FRAMES } from "./videos/herobrine/Herobrine";
+import { Fist, FIST_FRAMES } from "./videos/fist/Fist";
 export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="Office" component={Office} durationInFrames={90} fps={30} width={1080} height={1920} />
@@ -16,5 +17,6 @@ export const Root: React.FC = () => (<>
   <Composition id="Ghast" component={Ghast} durationInFrames={GHAST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Herobrine" component={Herobrine} durationInFrames={HEROBRINE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Ut" component={Ut} durationInFrames={UT_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Fist" component={Fist} durationInFrames={FIST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Roblox2" component={Roblox2} durationInFrames={ROBLOX2_FRAMES} fps={30} width={1080} height={1920} />
 </>);

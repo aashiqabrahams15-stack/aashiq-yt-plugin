@@ -1,4 +1,4 @@
-# Mario breaks blocks with his FIST (draft 22 Dec 2026, WAITING FOR OWNER OK)
+# Mario breaks blocks with his FIST (approved and built 22 Dec 2026, see videos/fist/CHECKLIST.md)
 
 ## Script (about 26 s at Liam pace)
 | Time | Liam says | On screen |

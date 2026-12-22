@@ -15,7 +15,7 @@ export type Label = { at: number; until: number; title: string; joke?: string; c
 const stroke = (px: number) => `-${px}px -${px}px 0 #101828, ${px}px -${px}px 0 #101828, -${px}px ${px}px 0 #101828, ${px}px ${px}px 0 #101828, 0 ${px * 2}px ${px * 2}px rgba(0,0,0,.45)`;
 const pop = (f: number, at: number, fps: number) => spring({ frame: f - at, fps, config: { damping: 11, stiffness: 180, mass: 0.6 } });
 export type Cta = { at: number; until: number; text: string };
-export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string, string?]; hookUntil: number; highlight?: string[]; cta?: Cta; series?: number; voted?: string; captionTop?: number }> = ({ words, labels, hook, hookUntil, highlight = [], cta, series, voted, captionTop = 1020 }) => {
+export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, string, string?]; hookUntil: number; highlight?: string[]; cta?: Cta; series?: number; voted?: string; captionTop?: number; ctaTop?: number }> = ({ words, labels, hook, hookUntil, highlight = [], cta, series, voted, captionTop = 1020, ctaTop = 1430 }) => {
   const { durationInFrames } = useVideoConfig();
   const f = useCurrentFrame(), { fps } = useVideoConfig(), t = f / fps; // eslint-disable-line
   // captions: show the current line's words in a 3-word window, current word yellow
@@ -55,7 +55,7 @@ export const Overlay: React.FC<{ words: Word[]; labels: Label[]; hook: [string, 
         </div>
       )}
       {cta && f >= cta.at && f < cta.until && (
-        <div style={{ position: "absolute", top: 1430, width: "100%", textAlign: "center", transform: `scale(${pop(f, cta.at, fps)})` }}>
+        <div style={{ position: "absolute", top: ctaTop, width: "100%", textAlign: "center", transform: `scale(${pop(f, cta.at, fps)})` }}>
           <span style={{ display: "inline-block", background: "#ffffff", color: "#101828", fontWeight: 900, fontSize: 50, padding: "14px 34px", borderRadius: 26, border: "7px solid #101828", boxShadow: "0 8px 0 rgba(0,0,0,.35)" }}>{cta.text}</span>
         </div>
       )}
