@@ -35,3 +35,9 @@ Changes: game named in the first 3 words; "biggest game in the world" removed (n
 ## Pac-Man v2
 What if one Pac-Man ghost is scared of you? Not the red one. He never stops chasing. Not the pink one. She cuts you off! It's the orange one. He runs straight at you. Closer... closer... you're dead! Wait. He turned around? Every time he gets close, he gives up and heads for his corner. It's in his code! He was never hunting you. He was bluffing. His name is Clyde. So, which ghost got you the most? Because...
 Changes: faster start, fake-out in the middle ("you're dead! Wait."), name saved for the end, easier comment question.
+
+# OUTSIDE-THE-BOX IDEAS (23 Dec 2026, facts found, demand NOT checked yet: check each exact story on vidIQ before writing)
+A. Space cheated for Mario: in 2013 a Super Mario 64 speedrunner (DOTA_Teabag) shot up to a higher platform for no reason. Nobody could repeat it, not even for a $1,000 bounty (pannenkoek2012, 2015). Leading THEORY (not proven): a particle from space flipped one bit in the console. nintendolife.com, thegamer.com, hackaday.com
+B. The kid who beat an unbeatable game: Tetris (NES) had no ending. 21 Dec 2023, Willis Gibson, 13, reached level 157 in 38 minutes and the game crashed. pbs.org, fortune.com
+C. The fake plague real scientists studied: World of Warcraft, Sept 2005, Corrupted Blood escaped a boss fight through a pet bug; disease researchers studied it; ended with server resets. gamesradar.com, pcgamer.com, Wikipedia
+D. The Pokemon Nintendo warned you about: MissingNo. Nintendo Power May 1999: contact "could easily erase your game file". Players hunted it anyway. Wikipedia
