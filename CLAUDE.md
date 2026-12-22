@@ -1,5 +1,7 @@
 # True Quirks video factory: rules for every session
 
+> New session? Read truequirks/EVERYTHING.md first (the full memory of the owner chat).
+
 The cloud computer is wiped between sessions. On 11 Dec 2026 a whole project was lost because it lived only on disk.
 1. All work lives in this repo under `truequirks/`. Never build anything only in /tmp, the scratchpad or another folder.
 2. After every finished step (script, set, shot pass, render, post kit), run `./save.sh "what changed"`.

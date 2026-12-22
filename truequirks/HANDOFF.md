@@ -1,3 +1,5 @@
+# START WITH truequirks/EVERYTHING.md (the full memory, 22 Dec 2026), then this file.
+
 # HANDOFF: read this first in any new session (updated 13 Dec 2026)
 The owner (True Quirks, faceless YouTube Shorts, beginner, South Africa) worked with Claude for weeks. A new session does NOT see
 that chat. Everything it needs is in this repo:
