@@ -17,4 +17,4 @@ Would you trust a cat with your house? YES or NO 👇 Find the hidden TQ coin an
 Coin: under the table, about 0:11. Mistake: "WELCOEM" sign at the end.
 
 ## Status
-vidIQ draft postId c70f3b9e-c3e5-4781-a1ac-46fa79812637 (rev dda6f283), planned Wed 23 Dec 16:30 SAST. NOT approved yet. YouTube "altered content" question not answered yet (ask owner).
+Owner approved 23 Dec. Sent through vidIQ postId c70f3b9e-c3e5-4781-a1ac-46fa79812637 (rev 2f248737), public Wed 23 Dec 16:30 SAST, altered content = No (owner).

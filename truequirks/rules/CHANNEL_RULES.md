@@ -199,3 +199,4 @@ Five videos is a small sample: re-check after every new batch.
 - Timestamps/automatic chapters: for long videos only, skip for Shorts.
 - He says small channels should untick "Publish to subscriptions feed and notify subscribers" on upload. One creator's opinion, not proven: owner decides in Studio; vidIQ cannot set it.
 - PLAYLIST: add every video to the "Gaming Myths" playlist (same TikTok): the next video plays by itself. Owner does it in Studio.
+- vidIQ: draft_update with only ONE field resets publishAt, so always resend the full destination and check scheduledFor before publishing (23 Dec 2026).
