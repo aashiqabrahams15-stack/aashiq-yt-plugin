@@ -1,18 +1,20 @@
 # Mario breaks blocks with his FIST (draft 22 Dec 2026, WAITING FOR OWNER OK)
 
-## Script (about 27 s at Liam pace)
+## Script (about 26 s at Liam pace)
 | Time | Liam says | On screen |
 |---|---|---|
-| 0-3 s | What if Mario never broke blocks with his head? | Frame 1: huge jumping plumber hits a brick, bricks already flying |
-| 3-6 s | And you've been seeing it wrong your whole life. | New surprise at 4 s: hard freeze, giant yellow circle on the fist |
-| 6-10 s | Freeze the jump. Look at his hand. It's a fist, straight up. | Bright close-up, pixel fist fills the screen |
-| 10-13 s | Every brick. Every coin. Every mushroom. One punch. | One hit per word, things burst out |
-| 13-19 s | Then in twenty fifteen, someone asked Mario's creator, Shigeru Miyamoto. Fist or head? | Creator as a cartoon figure, big FIST or HEAD signs |
-| 19-21 s | He raised his own fist and said yes. | Fist goes up, confetti. Pill: COMMENT: HEAD OR FIST? |
-| 21-25 s | But here's the twist. In the game, his head still touches the brick. | Slow zoom: head on brick, fist off to the side |
-| 25-27 s | So be honest, head or fist? Because... | Glide back to frame 1, loops into line 1 |
+| 0-3 s | What if Mario never broke bricks with his head? | Frame 1: jumping plumber hits a brick, bricks already flying |
+| 3-6 s | And his own creator says you had it wrong. | New surprise at 4 s: hard freeze, big yellow circle on the fist |
+| 6-9 s | Freeze the jump. Look. Fist, straight up. | Bright close-up of the fist |
+| 9-12 s | Every brick. Every coin. Every mushroom. | One hit per beat, things burst out |
+| 12-16 s | But wait. His head still hits the brick. | Re-hook: slow zoom on head against brick |
+| 16-18 s | So which is it? Head... or fist? | Two big signs. COMMENT: HEAD OR FIST? |
+| 18-22 s | In twenty fifteen, Nintendo asked his creator, Shigeru Miyamoto. | Creator as a cartoon figure, drum roll |
+| 22-24 s | He raised his own fist, and said yes. | PAYOFF: fist goes up, FIST sign smashes HEAD sign |
+| 24-26 s | So be honest, did you think it was his head? Because... | Glide back to frame 1, loops into line 1 |
 
-Changes from the drop-off review: no "You see" set-up, new surprise at second 4, bright seconds 4-6, no follow banner at the end (test on this one only).
+Voice: short beats and a changing tone, not rushed. Text stays in the middle area.
+No "You see" set-up, no follow banner at the end (test on this one only).
 
 Title: Mario NEVER Used His Head?! 👊🧱
 

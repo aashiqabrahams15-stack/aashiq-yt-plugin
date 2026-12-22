@@ -152,3 +152,12 @@ FIFA's flat middle (facts only, no stakes/release) = 1 subscriber. Hits (Creeper
 4. Apply the fix in the next script (e.g. bigger stakes earlier, a new surprise at that second, shorter explanation).
 5. Needs the data: owner sends the Engagement screenshots, OR a session on the owner's PC with the Claude in Chrome connector reads Studio (read only: never change, post or delete). The cloud session cannot reach Chrome.
 6. Every Sunday, compare the 3 best and 3 worst videos' drop-off seconds and update the rules.
+
+## Lessons from 7 reels the owner sent, 22 Dec 2026 (robertmckeaveney; read from frames and captions, no sound)
+- Retention graph: drop at the start = fix the hook. Slide in the middle = make the question stronger, do not drag, re-hook every few seconds. Drop at the end = fix the payoff.
+- Payoff: answer the hook's question, make them learn or feel something, and put it at the END.
+- Hook in layers: bold claim + what they get + a number or proof (credibility).
+- Voice: not rushed, not flat. Use rhythm (short beats) and change tone.
+- Text: keep captions and labels in the middle area, never at the far top, bottom or right side (app buttons cover it).
+- Ideas: put your own topic into a format that already won. Post fewer, stronger videos.
+- Old hits: repost a winner with changed parts about a month later.
