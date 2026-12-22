@@ -1,6 +1,6 @@
 // The True Quirks character: big round head, bean-shaped body with buttons, thin ink limbs (matches the Mario/Creeper videos).
 export type Expr = "neutral" | "smile" | "happy" | "grin" | "shock" | "angry" | "sad" | "laugh" | "smug" | "nervous" | "bored";
-export type Pose = "stand" | "point" | "armsUp" | "hold" | "shrug" | "walk" | "cheer" | "sit";
+export type Pose = "stand" | "point" | "armsUp" | "hold" | "shrug" | "walk" | "cheer" | "sit" | "fistUp";
 export type Look = { animal?: "fox" | "raccoon" | "cat"; cap?: string; shirt: string; skin?: string; hair?: string; tie?: string; glasses?: boolean; number?: string; beard?: string; buttons?: boolean; pants?: string };
 export const W = 512, H = 1024; // design canvas; feet at y = 990
 const INK = "#221c38"; // dark navy-plum, like the old videos
@@ -36,9 +36,9 @@ export const drawToon = (g: CanvasRenderingContext2D, L: Look, e: Expr, pose: Po
     path(g, [[cx + s * 44, hip], [cx + s * 46 + k * 30, (hip + foot) / 2], [fx, foot - 10]], 13, L.pants ?? INK); ell(g, fx + s * 12, foot - 7, 26, 12, INK); }
   const hands: Record<Pose, [P, P]> = { stand: [[cx - 150, 690], [cx + 150, 690]], walk: [[cx - 140 - 40 * sw, 670], [cx + 140 - 40 * sw, 670]], hold: [[cx - 70, 560], [cx + 70, 560]],
     point: [[cx - 150, 690], [cx + 250, 420]], armsUp: [[cx - 205, 230], [cx + 205, 230]], shrug: [[cx - 210, 450], [cx + 210, 450]],
-    cheer: [[cx - 200, 240 + 40 * sw], [cx + 200, 240 - 40 * sw]], sit: [[cx - 95, 620], [cx + 95, 620]] };
+    cheer: [[cx - 200, 240 + 40 * sw], [cx + 200, 240 - 40 * sw]], sit: [[cx - 95, 620], [cx + 95, 620]], fistUp: [[cx - 150, 690], [cx + 196, 130]] };
   const [hl, hr] = hands[pose];
-  const arm = (s: number, h: P) => { const sx = cx + s * 92, sy = top + 70; path(g, [[sx, sy], [(sx + h[0]) / 2 + s * 18, (sy + h[1]) / 2 + 6], h], 12); ell(g, h[0], h[1], 15, 15, INK); };
+  const arm = (s: number, h: P) => { const sx = cx + s * 92, sy = top + 70; path(g, [[sx, sy], [(sx + h[0]) / 2 + s * 18, (sy + h[1]) / 2 + 6], h], 12); if (pose === "fistUp" && s > 0) { ell(g, h[0], h[1], 46, 44, L.skin ?? "#f6c294", 10); for (const k of [-1, 0, 1]) path(g, [[h[0] + k * 21, h[1] - 38], [h[0] + k * 21, h[1] - 6]], 6); } else ell(g, h[0], h[1], 15, 15, INK); };
   if (L.animal) animalTail(g, L.animal, cx, hip, phase);
   // pear body
   g.beginPath(); g.moveTo(cx - 78, top + 6); g.bezierCurveTo(cx - 120, top + 120, cx - 150, hip - 40, cx - 118, hip + 6); g.quadraticCurveTo(cx, hip + 40, cx + 118, hip + 6);

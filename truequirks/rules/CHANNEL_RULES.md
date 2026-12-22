@@ -161,3 +161,7 @@ FIFA's flat middle (facts only, no stakes/release) = 1 subscriber. Hits (Creeper
 - Text: keep captions and labels in the middle area, never at the far top, bottom or right side (app buttons cover it).
 - Ideas: put your own topic into a format that already won. Post fewer, stronger videos.
 - Old hits: repost a winner with changed parts about a month later.
+
+## Owner rule, 22 Dec 2026: look and pictures
+- Characters are ALWAYS the flat True Quirks stickmen (engine/toon.ts), like FIFA and Roblox. Never 3D-model people. No Blender.
+- A new picture means a NEW PLACE and a NEW ACTION that fits the words, not the same scene from another angle. Example: videos/fist (27 beats in 20 s).
