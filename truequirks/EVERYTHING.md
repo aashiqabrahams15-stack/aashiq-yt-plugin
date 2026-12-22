@@ -1,5 +1,6 @@
 # EVERYTHING (read this first in a NEW session; written 22 Dec 2026 from the owner's long chat)
 A new session does not see the old chat. This file + CLAUDE.md + rules/*.md is the whole memory. Do not skip it.
+Full record of every message the owner typed: truequirks/OWNER_MESSAGES.md (grep it when unsure what he wanted).
 
 ## 1. The owner and the goal
 - Owner: beginner, South Africa, runs faceless YouTube Shorts channel TRUE QUIRKS (@truequirks), "What if" gaming myths. Simple English, click-by-click steps, short answers.
