@@ -3,7 +3,7 @@ Copy this into videos/<name>/CHECKLIST.md. Part A before building, Part B after 
 
 ## A. Before building (topic, script, voice)
 ## 00. SCRIPT GATE (owner rule, 23 Dec 2026): no voice, no pictures, nothing is made until the script passes
-Score each line 0, 1 or 2 with a one-line reason, written in the scripts file, and show the owner the score. Needs 16 of 20, and no 0 anywhere. Below that: rewrite or drop it. Never round up to be nice.
+Score each line 0, 1 or 2 with a one-line reason, written in the scripts file, and show the owner the score. Needs 17 of 20 (owner, 23 Dec), and no 0 anywhere. Below that: rewrite or drop it. Never round up to be nice.
 1. Hook: famous name in the first 3-5 words, and you NEED the answer
 2. Snap in line 2: a second surprise, not an explanation
 3. Seconds 4-6: a new surprise (this is where our weak videos lost people)
@@ -15,6 +15,11 @@ Score each line 0, 1 or 2 with a one-line reason, written in the scripts file, a
 9. Comment: a question anyone can answer in 3 words
 10. Demand: the EXACT story has a Short with 100k+ views (checked, not guessed)
 Read it aloud: Liam, 3.8 words a second, 75-82 words, 20-22 s, short lines, no pause over 0.6 s except one beat before the payoff, changes of tone (fast, stop, fast), last word flows into line 1.
+
+## 000. STAY, LOOP, BRIGHT (owner rule, 23 Dec 2026): run `python3 engine/loopcheck.py VIDEO.mp4` on every finished video. Any FAIL = not sent.
+- STAY: the script is judged on "stayed to watch" (target 75%+): hook in second 0-1, new surprise at 4-6, no slow set-up.
+- LOOP: the last frame is the same picture as the first (same camera, same characters, same light; only text may differ) and the last word runs into the first.
+- BRIGHT: colourful in every second, no dark scenes. Night scenes use bright blue/purple and a lit subject. Proof: Herobrine was dark and only 63.5% stayed.
 
 ## 0. BIG NAME GATE (owner rule 14 Dec 2026) - a topic that fails ANY of these is NOT made
 - The game AND the character/sound/item are known by almost every gamer (Creeper, Mario, Roblox oof, Ultimate Team, Pac-Man ghosts). NOT side mobs (Ghast 63% stayed), NOT old/forgotten games.
