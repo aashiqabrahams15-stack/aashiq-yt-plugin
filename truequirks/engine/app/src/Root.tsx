@@ -10,6 +10,7 @@ import { Ut, UT_FRAMES } from "./videos/ut/Ut";
 import { Herobrine, HEROBRINE_FRAMES } from "./videos/herobrine/Herobrine";
 import { Fist, FIST_FRAMES } from "./videos/fist/Fist";
 import { CatVideo, CAT_FRAMES } from "./videos/cat/Cat";
+import { Tetris, TETRIS_FRAMES } from "./videos/tetris/Tetris";
 import { Clyde, CLYDE_FRAMES } from "./videos/clyde/Clyde";
 import { Flappy, FLAPPY_FRAMES } from "./videos/flappy/Flappy";
 export const Root: React.FC = () => (<>
@@ -22,6 +23,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Ut" component={Ut} durationInFrames={UT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Fist" component={Fist} durationInFrames={FIST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Roblox2" component={Roblox2} durationInFrames={ROBLOX2_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Tetris" component={Tetris} durationInFrames={TETRIS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Clyde" component={Clyde} durationInFrames={CLYDE_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Flappy" component={Flappy} durationInFrames={FLAPPY_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Cat" component={CatVideo} durationInFrames={CAT_FRAMES} fps={30} width={1080} height={1920} />
