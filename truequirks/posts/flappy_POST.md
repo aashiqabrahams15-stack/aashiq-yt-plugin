@@ -16,4 +16,4 @@ Coin: floor left of the phone in the red auction room, about 0:12. Mistakes (3):
 16:30 SAST
 
 ## Status
-vidIQ draft postId a3042758-3a96-4db6-b85d-03f3f4bf1072 (rev a448bebb), planned Thu 24 Dec 16:30 SAST, altered content = No (proposed). NOT approved yet.
+Owner approved 23 Dec. On YouTube: https://www.youtube.com/watch?v=q2nSpDZu20M, public Thu 24 Dec 16:30 SAST, altered content = No.

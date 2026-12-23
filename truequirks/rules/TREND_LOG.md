@@ -1,0 +1,13 @@
+# Trend log (newest first). A story needs a Short with 100k+ views before we write or record it
+## 23 Dec 2026, vidIQ (Shorts, English)
+| Exact story | Best Short | Verdict |
+|---|---|---|
+| 13-year-old beats Tetris | **20.4M** ("How a 13-Year-Old Beat a Game Thought IMPOSSIBLE for 34 Years!", Oct 2026), others 72k, 25k | GO |
+| Mario 64 and the cosmic ray | **1.8M** from a 4.8k-subscriber channel (Oct 2026, 60x its normal) | GO |
+| Flappy Bird deleted | 4.9M | done (#18) |
+| Pac-Man ghosts | 27M (owner's Studio) | done (#19) |
+| Endermen speak English backwards | 24k | NO |
+| GTA 1 police bug | 44k | NO |
+Hot this month: GTA 6 (out now): secret endings 0.4M-1.1M, "Mandy's Dark Truth" 5.9M; list Shorts "Games Where Keeping Your Family Alive Cost Millions" 3.2M from an 18.6k channel.
+Last 3 months: "What Happens If You Three-Star Every Level in Angry Birds?" 2.4M; useless facts about Fisch (Roblox) 1.2M; Forsaken (Roblox) characters 0.4-3.1M.
+Pattern: "impossible thing + ordinary person did it", "what happens if you...", secrets in games people play NOW.
