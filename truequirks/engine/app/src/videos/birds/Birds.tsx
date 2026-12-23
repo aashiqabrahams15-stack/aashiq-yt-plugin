@@ -60,7 +60,7 @@ const Games: React.FC<{ n: number; t?: number; at?: V3 }> = ({ n, t = 99, at = [
 // hook: the bird is already inside the tower; one coin is left in the jar
 const Hook: React.FC<{ t: number }> = ({ t }) => { const u = t - HIT, k = 1 + Math.max(0, rise(u, 10)) * 0.35; return <><Back k="hills" d={hills} px={[1200, 900]} w={12} y={2.4} z={-4} /><Ground c="#6ad05a" />
   <Plank p={[-0.55 * k, 0.55, -0.2]} s={[0.22, 1.1, 0.4]} r={0.22 * k} /><Plank p={[0.72 * k, 0.55, -0.2]} s={[0.22, 1.1, 0.4]} r={-0.35 * k} c="#a8d8f0" /><Plank p={[0.15, 2.35 + (k - 1) * 0.6, -0.3]} s={[1.3, 0.2, 0.4]} r={0.45 * k} /><Plank p={[-0.8 * k, 1.75, -0.4]} s={[0.24, 0.7, 0.35]} r={-0.8 * k} c="#a8d8f0" /><Plank p={[0.9 * k, 1.75, -0.35]} s={[0.22, 0.7, 0.35]} r={0.9 * k} />
-  <C k="stb" px={[500, 500]} d={star("#ffb01e", "#ffe81a")} at={[0.12, 1.42, -0.1]} w={1.75 + (u >= 0 && u < 8 ? 0.45 : 0)} r={0.1} /><Bird at={[0.05, 1.38 + (u >= 0 && u < 6 ? 0.06 : 0), 0.25]} w={1.35} r={0.12} /><Jar n={1} at={[-0.62, 0.36, 0.95]} w={0.58} /></>; };
+  <C k="stb" px={[500, 500]} d={star("#ffb01e", "#ffe81a")} at={[0.12, 1.42, 0.12]} w={1.7 + (u >= 0 && u < 8 ? 0.45 : 0)} r={0.1} /><Bird at={[0.05, 1.38 + (u >= 0 && u < 6 ? 0.06 : 0), 0.25]} w={1.35} r={0.12} /><Jar n={1} at={[-0.62, 0.36, 0.95]} w={0.58} /></>; };
 const HOOKCAM = cam([0.1, 1.4, 5.4], [0, 1.35, 0], 0.03, 0.004);
 const BEATS: Beat[] = [
   [0, "#7adcff", HOOKCAM, (t) => <Hook t={t} />],
@@ -75,7 +75,7 @@ const BEATS: Beat[] = [
   // hundreds of birds
   [W("hundreds"), "#3ab8ff", cam([-0.3, 1.5, 5.0], [0, 1.5, 0], -0.07, 0.012), (t) => <><Back k="rs" d={rays("#3ab0ff", "#6accff")} r={t * 0.02} />{Array.from({ length: 13 }, (_, i) => <Bird key={i} at={[((i * 0.83 + t * 0.09) % 4.2) - 2.1, 0.15 + ((i * 0.77) % 2.9), -1.2 + (i % 4) * 0.45]} w={0.55 + (i % 3) * 0.14} r={t * 0.08 + i} />)}</>],
   // 51 other games
-  [W("but"), "#b07aff", cam([0.3, 1.5, 5.6], [0, 1.3, 0], 0.04, 0.01), (t) => <><Back k="rg" d={rays("#a86aff", "#bf8aff")} r={-t * 0.015} /><Ground c="#ffb04a" /><Games n={51} t={t} at={[0, 0, -0.3]} />{t > 14 && <C k="51" px={[800, 250]} d={plate("51 GAEMS", "#e8323a", 140)} at={[0, 2.65, 0.1]} w={1.75 * pop(t - 14, 0.3)} r={-0.03} />}</>],
+  [W("but"), "#b07aff", cam([0.3, 1.5, 5.6], [0, 1.3, 0], 0.04, 0.01), (t) => <><Back k="rg" d={rays("#a86aff", "#bf8aff")} r={-t * 0.015} /><Ground c="#ffb04a" /><Games n={51} t={t} at={[0, 0, -0.3]} />{t > 14 && <C k="51" px={[800, 250]} d={plate("51 GAEMS", "#e8323a", 140)} at={[0, 2.25, 0.3]} w={1.3 * pop(t - 14, 0.3)} r={-0.03} />}</>],
   // all of them forgotten, into the bin
   [W("games"), "#3ad0b0", cam([-0.2, 1.4, 4.8], [0, 1.2, 0], 0.05, 0.012), (t) => <><Room wall="#4adcbc" floor="#ffb878" />{[0, 1, 2, 3].map((i) => { const u = (t + i * 5) % 20; return <Box key={i} p={[-1.5 + u * 0.075, 1.5 + u * 0.13 - u * u * 0.0085, 0]} s={[0.42, 0.5, 0.2]} c={GB[i * 2]} ry={u * 0.2} />; })}<mesh position={[0, 0.55, 0.3]} castShadow><cylinderGeometry args={[0.6, 0.46, 1.1, 24]} /><meshStandardMaterial color="#5a6a9a" /></mesh><C k="bin" px={[800, 250]} d={plate("FORGOTTEN", "#e8323a", 110)} at={[0, 0.5, 0.95]} w={0.95} r={0} /></>],
   // never heard of one
@@ -130,7 +130,7 @@ export const Birds: React.FC = () => {
         <React.Fragment key={i}>{draw(t, d)}</React.Fragment>
       </Scene3D>
       {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "ANGRY BIRDS", "WAS THE LAST TRY?!"]} hookUntil={W("you've")} series={22} captionTop={1180}
-        cta={{ at: W("pigs"), until: W("six"), text: "COMMENT YOUR FAVOURITE BIRD 🐦" }} highlight={["ANGRY", "BIRDS", "LAST", "FIFTY", "MONEY", "ONE", "FURIOUS", "EYEBROWS", "ENEMY", "PIGS", "EGGS", "NUMBER", "QUIT"]} />}
+        cta={{ at: W("pigs"), until: W("six"), text: "COMMENT YOUR FAVE BIRD 🐦" }} highlight={["ANGRY", "BIRDS", "LAST", "FIFTY", "MONEY", "ONE", "FURIOUS", "EYEBROWS", "ENEMY", "PIGS", "EGGS", "NUMBER", "QUIT"]} />}
       {!getInputProps().silent && <Audio src={staticFile("birds/mix.wav")} />}
     </AbsoluteFill>
   );
