@@ -3,6 +3,7 @@
 PlayStation Exists Because Nintendo BETRAYED Sony?! 🎮💔
 ## Description
 Why does PlayStation exist? Sony and Nintendo were building a console together, a PlayStation that could run Super Nintendo games. In June 1991 Sony showed it to the world. The very next morning, Nintendo announced it was working with Sony's rival Philips instead. Sony was furious and went on to make its own PlayStation, the first console to ship over 100 million units.
+Photos: PlayStation by Evan-Amos (public domain); 1991 prototype by Mats Lindh (CC BY 2.0, cut out).
 Sources: en.wikipedia.org/wiki/PlayStation_(console), en.wikipedia.org/wiki/Super_NES_CD-ROM
 Gaming myth #21. Follow for #22.
 #playstation #nintendo #gaming #gamingfacts #shorts
