@@ -19,6 +19,8 @@ for (let i = 0; i < N; i++) pcm.writeInt16LE(Math.round(Math.max(-1, Math.min(1,
 const ding = dings.map((t, i) => `aevalsrc=0.4*sin(2*PI*if(lt(t\\,0.07)\\,988\\,1319)*t)*exp(-7*t):s=48000:d=0.45,adelay=${Math.round(t * 1000)}:all=1[d${i}]`).join(";");
 const f = `[1:a]volume='if(between(t,${dropFrom.toFixed(3)},${dropTo.toFixed(3)}),0,0.20)':eval=frame[m];[0:a]apad[v];${ding};[v][m][2:a]${dings.map((_, i) => `[d${i}]`).join("")}amix=inputs=${3 + dings.length}:normalize=0:duration=longest,atrim=0:${dur.toFixed(4)},loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[o]`;
 execFileSync("ffmpeg", ["-v", "error", "-y", "-i", voice, "-i", music, "-i", rise, "-filter_complex", f, "-map", "[o]", "-ac", "2", out]);
+// approved sounds: "samples": [["sounds/samples/E_Deep_Drum.mp3", ["one", 3], 0.7]] = file, when, volume
+for (const [file, when, vol] of cfg.samples || []) { execFileSync("ffmpeg", ["-v", "error", "-y", "-i", out, "-i", file, "-filter_complex", `[1:a]aresample=48000,aformat=channel_layouts=stereo,volume=${vol},adelay=${Math.round(sec(when) * 1000)}:all=1[s];[0:a][s]amix=inputs=2:normalize=0:duration=first[o]`, "-map", "[o]", "-ac", "2", out + ".s.wav"]); fs.renameSync(out + ".s.wav", out); }
 const lufs = p => parseFloat(spawnSync("ffmpeg", ["-hide_banner", "-i", p, "-af", "ebur128", "-f", "null", "-"]).stderr.toString().match(/I:\s+(-?[\d.]+) LUFS\s+Threshold/g).pop().split(/\s+/)[1]);
 execFileSync("ffmpeg", ["-v", "error", "-y", "-i", out, "-af", `volume=${(-14 - lufs(out)).toFixed(2)}dB,alimiter=limit=0.84:level=false`, "-ar", "48000", out + ".tmp.wav"]);
 fs.renameSync(out + ".tmp.wav", out);
