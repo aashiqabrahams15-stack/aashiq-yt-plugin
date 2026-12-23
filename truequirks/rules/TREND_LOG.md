@@ -57,11 +57,11 @@ Pattern: "impossible thing + ordinary person did it", "what happens if you...", 
 | # | Story | Who fights whom |
 |---|---|---|
 | 1 | Tetris kid, 13, breaks an "unbeatable" game | kid vs machine (views checked 20.4M, script 19/20) |
-| 2 | Nintendo betrayed Sony, so Sony made the PlayStation | betrayal and revenge |
-| 3 | Angry Birds: about 50 failed games, almost broke, one last try | failure then glory |
-| 4 | Mario was named after Nintendo's landlord, who wanted his rent | angry landlord vs broke company |
+| 2 (GO: 2.4M, script 18/20) | Nintendo betrayed Sony, so Sony made the PlayStation | betrayal and revenge |
+| 3 (likely GO: 89k in 9 days, script 18/20) | Angry Birds: 51 failed games, almost broke, one last try | failure then glory |
+| 4 (OUT: best Short 5k) | Mario was named after Nintendo's landlord, who wanted his rent | angry landlord vs broke company |
 | 5 | Atari would not credit its programmer, so he hid his name in the game (Adventure, first famous Easter egg) | worker vs boss |
-| 6 | Tetris inventor got almost no money for years | inventor vs a whole country |
+| 6 (OUT: best Short 2k) | Tetris inventor got almost no money for years | inventor vs a whole country |
 | 7 | Among Us: nobody played it for 2 years (facts and script already in scripts/NEXT_SCRIPTS) | 3 friends vs silence |
 | 8 | Mario and the space particle | player vs the universe (views checked 1.8M, script 18/20) |
 | 9 | Atari buried its worst game in the desert (E.T.) | company vs its own mistake |
