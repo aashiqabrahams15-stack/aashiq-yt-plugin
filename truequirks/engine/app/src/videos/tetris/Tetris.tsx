@@ -88,7 +88,7 @@ const BEATS: Beat[] = [
   [W("and", 3), "#3a9af0", cam([0.3, 1.4, 4.6], [0, 1.4, 0], -0.04), (t) => <><Room wall="#5ab8ff" floor="#ffd08a" /><Kid at={[0, 0, 0]} e="shock" p="hold" h={1.95} /><Piece k={4} at={[-0.8, 0.2, -0.6]} s={0.3} /><Piece k={1} at={[0.8, 0.2, -0.7]} s={0.3} /></>],
   [W("can't"), "#ffe04a", cam([0, 1.4, 4.2], [0, 1.4, 0], 0.05, 0.014), (t) => <><Back k="rl" d={rays("#ffe04a", "#ffee8a")} r={t * 0.02} /><C k={"hn" + (Math.floor(t / 3) % 2)} px={[800, 680]} d={hands(Math.floor(t / 3) % 2)} at={[0, 1.55, 0]} w={2.0} r={Math.sin(t * 1.3) * 0.02} /></>],
   // how long did YOU last?
-  [W("so"), "#b05af8", cam([-0.3, 1.5, 5.4], [0, 1.4, 0], -0.03), (t) => <><Back k="rp" d={rays("#b05af8", "#c880ff")} r={t * 0.012} /><Ground c="#8a3ae0" /><Box p={[0, 0.45, -0.2]} s={[0.8, 0.9, 0.8]} c="#ffd23a" /><Box p={[-0.75, 0.25, -0.1]} s={[0.7, 0.5, 0.8]} c="#d8dce8" /><Box p={[0.75, 0.18, -0.1]} s={[0.7, 0.36, 0.8]} c="#e8a05a" /><Kid at={[0, 0.9, 0]} e="grin" p="cheer" h={1.2} /><You at={[-0.75, 0.5, 0.1]} e="nervous" p="shrug" h={1.2} /><Q at={[0.75, 0.36, 0.1]} e="laugh" p="cheer" h={1.1} />{t > 10 && <C k="yq" px={[800, 250]} d={plate("YOU: ??:??", "#2f7de0", 130)} at={[0, 2.55, 0.1]} w={1.7 * pop(t - 10, 0.25)} r={0.02} />}</>],
+  [W("so", 2), "#b05af8", cam([-0.3, 1.5, 5.4], [0, 1.4, 0], -0.03), (t) => <><Back k="rp" d={rays("#b05af8", "#c880ff")} r={t * 0.012} /><Ground c="#8a3ae0" /><Box p={[0, 0.45, -0.2]} s={[0.8, 0.9, 0.8]} c="#ffd23a" /><Box p={[-0.75, 0.25, -0.1]} s={[0.7, 0.5, 0.8]} c="#d8dce8" /><Box p={[0.75, 0.18, -0.1]} s={[0.7, 0.36, 0.8]} c="#e8a05a" /><Kid at={[0, 0.9, 0]} e="grin" p="cheer" h={1.2} /><You at={[-0.75, 0.5, 0.1]} e="nervous" p="shrug" h={1.2} /><Q at={[0.75, 0.36, 0.1]} e="laugh" p="cheer" h={1.1} />{t > 10 && <C k="yq" px={[800, 250]} d={plate("YOU: ??:??", "#2f7de0", 130)} at={[0, 2.55, 0.1]} w={1.7 * pop(t - 10, 0.25)} r={0.02} />}</>],
   [LOOP, "#ffb01e", HOOKCAM, () => <Hook t={0} />],
 ];
 export const CUTS = BEATS.map((b) => b[0]).slice(1);
@@ -96,7 +96,7 @@ const HITS = [HIT, W("until") + 12, W("lost"), W("you", 2), W("froze"), W("no") 
 const L = (at: number, until: number, title: string, color: string): Label => ({ at, until, title, color });
 const LABELS: Label[] = [
   L(W("for"), W("blocks"), "SAME GAME", "#2a8a6a"), L(W("blocks"), W("faster"), "HELP!", "#e8423a"), L(W("faster"), W("lost"), "TOO FAST!", "#101a3a"), L(W("lost"), W("everybody"), "RAGE QUIT", "#8a5ae0"), L(W("everybody"), W("you", 2), "ALL OF US", "#2f5ae0"), L(W("you", 2), W("then"), "AND...", "#101828"),
-  L(W("then"), W("thirteenyearold"), "WHO IS THAT?", "#e87a10"), L(W("and"), W("ten"), "STILL PLAYING", "#2f7de0"), L(W("falling"), W("barely"), "MAX SPEED", "#e8423a"), L(W("no"), W("tetris", 2), "NOT THIS TIME", "#2f7de0"), L(W("tetris", 2), W("and", 3), "FIRST HUMAN EVER", "#8a5ae0"), L(W("and", 3), W("can't"), "HE WON!", "#e8423a"), L(W("can't"), W("so"), "WORTH IT", "#e8423a"),
+  L(W("then"), W("thirteenyearold"), "WHO IS THAT?", "#e87a10"), L(W("and"), W("ten"), "STILL PLAYING", "#2f7de0"), L(W("falling"), W("barely"), "MAX SPEED", "#e8423a"), L(W("no"), W("tetris", 2), "NOT THIS TIME", "#2f7de0"), L(W("tetris", 2), W("and", 3), "FIRST HUMAN EVER", "#8a5ae0"), L(W("and", 3), W("can't"), "HE WON!", "#e8423a"), L(W("can't"), W("so", 2), "WORTH IT", "#e8423a"),
 ];
 export const Tetris: React.FC = () => {
   const f = useCurrentFrame();
