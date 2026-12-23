@@ -10,6 +10,7 @@ import { Ut, UT_FRAMES } from "./videos/ut/Ut";
 import { Herobrine, HEROBRINE_FRAMES } from "./videos/herobrine/Herobrine";
 import { Fist, FIST_FRAMES } from "./videos/fist/Fist";
 import { CatVideo, CAT_FRAMES } from "./videos/cat/Cat";
+import { Birds, BIRDS_FRAMES } from "./videos/birds/Birds";
 import { Ps, PS_FRAMES } from "./videos/ps/Ps";
 import { Tetris, TETRIS_FRAMES } from "./videos/tetris/Tetris";
 import { Clyde, CLYDE_FRAMES } from "./videos/clyde/Clyde";
@@ -24,6 +25,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Ut" component={Ut} durationInFrames={UT_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Fist" component={Fist} durationInFrames={FIST_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Roblox2" component={Roblox2} durationInFrames={ROBLOX2_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Birds" component={Birds} durationInFrames={BIRDS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Ps" component={Ps} durationInFrames={PS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Tetris" component={Tetris} durationInFrames={TETRIS_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Clyde" component={Clyde} durationInFrames={CLYDE_FRAMES} fps={30} width={1080} height={1920} />

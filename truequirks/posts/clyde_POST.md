@@ -17,3 +17,4 @@ Coin: on the poker table, about 0:17. Mistakes (3): "GAME OEVR" on the tombstone
 
 ## Status
 vidIQ draft postId 34865b94-8462-412d-a58f-34ae11692c0d (rev 4b8afb4d), planned Fri 25 Dec 16:30 SAST, altered content = No (proposed). NOT approved: owner must see it. vidIQ upload limit resets 23 Dec 10:00 SAST.
+Owner approved 23 Dec ("Yup go ahead"). On YouTube: https://www.youtube.com/watch?v=3l0bt8k8r1g, private until Fri 25 Dec 16:30 SAST, altered content = No.
