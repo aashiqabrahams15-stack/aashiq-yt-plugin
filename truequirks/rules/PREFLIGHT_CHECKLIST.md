@@ -14,6 +14,7 @@ Score each line 0, 1 or 2 with a one-line reason, written in the scripts file, a
 8. Payoff: the answer is held back until the end and is worth the wait
 9. Comment: a question anyone can answer in 3 words
 10. Demand: the EXACT story has a Short with 100k+ views (checked, not guessed)
+STICKMAN FIT (owner, 23 Dec 2026), pass or drop, checked before scoring: can stickmen ACT this story? It needs (1) a person who wants something, (2) someone or something against them, (3) a big feeling on their face (shock, rage, betrayal, pride), (4) at least 8 different places or actions, (5) a famous game anyone knows. If the story is only code, numbers or history facts: drop it.
 Read it aloud: Liam, 3.8 words a second, 75-82 words, 20-22 s, short lines, no pause over 0.6 s except one beat before the payoff, changes of tone (fast, stop, fast), last word flows into line 1.
 
 ## 000. STAY, LOOP, BRIGHT (owner rule, 23 Dec 2026): run `python3 engine/loopcheck.py VIDEO.mp4` on every finished video. Any FAIL = not sent.
