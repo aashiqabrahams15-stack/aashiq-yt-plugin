@@ -61,3 +61,6 @@ Read it aloud: Liam, 3.8 words a second, 75-82 words, 20-22 s, short lines, no p
 26. Thumbnail: big face/object + 3-4 words, readable small
 27. Post kit: title, description with sources, tags, pinned comment (coin + vote + Gold Quirker), post time 16:30
 28. (OFF since 22 Dec 2026: add-on test failed, skip) Double payoff: a surprise picture in the last 1-2 s before the loop glide (owner rule 14 Dec, scaling brief)
+
+## LOOK BY EYE (23 Dec 2026)
+The automatic checks miss things. Before sending, look at out/<name>/qa/every10.jpg and the thumbnail for: people stuck inside props, signs or people cut off at the end of a zoom, scratchy black marks where two flat things touch, comment bar on two lines.
