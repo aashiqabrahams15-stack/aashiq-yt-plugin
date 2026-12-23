@@ -14,3 +14,6 @@ Which ghost got YOU the most: 🔴 🩷 🔵 or 🟠? 👇 There are 3 spelling 
 Coin: on the poker table, about 0:17. Mistakes (3): "GAME OEVR" on the tombstone, "ABUOT 8 TILES" on the chalkboard, "MY NAEM IS" on the name tag.
 ## Post time
 16:30 SAST
+
+## Status
+vidIQ draft postId 34865b94-8462-412d-a58f-34ae11692c0d (rev 4b8afb4d), planned Fri 25 Dec 16:30 SAST, altered content = No (proposed). NOT approved: owner must see it. vidIQ upload limit resets 23 Dec 10:00 SAST.
