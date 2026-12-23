@@ -206,3 +206,6 @@ Five videos is a small sample: re-check after every new batch.
 - FIFA (77% stayed): "What if <famous owner> lost <famous thing> over <huge number>?" / "And the crazy part? They chose to." Frame 1: the famous box, big, cracking.
 Reading a graph: many leave at 0-3 s = hook lands too late, start on the strongest line. Few leave, then a cliff = the video repeats the hook, show something new by second 3-5. Cliff at the end = the closing question + follow banner says "it is over".
 TESTING (owner OK 23 Dec 2026): Pac-Man (#19) has NO follow banner; Flappy (#18) and Creeper cat (#17) keep it. Compare the last 3 seconds of the graphs 3 days after each goes up, then keep or drop the banner.
+
+## NO GTA 6 VIDEOS (owner, 23 Dec 2026)
+Our own GTA 6 videos got 1.3k to about 4.5k at most. The topic is huge, but big GTA channels own it and our viewers come for Minecraft, Roblox, Mario and classic games. OUR results beat general trends: a trend only counts if our channel has done well with that kind of game, or it is a story about a classic everyone has played.

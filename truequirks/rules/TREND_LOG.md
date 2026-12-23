@@ -8,6 +8,6 @@
 | Pac-Man ghosts | 27M (owner's Studio) | done (#19) |
 | Endermen speak English backwards | 24k | NO |
 | GTA 1 police bug | 44k | NO |
-Hot this month: GTA 6 (out now): secret endings 0.4M-1.1M, "Mandy's Dark Truth" 5.9M; list Shorts "Games Where Keeping Your Family Alive Cost Millions" 3.2M from an 18.6k channel.
+Hot this month, but NOT for us (our GTA 6 videos got 1-4k): GTA 6: secret endings 0.4M-1.1M, "Mandy's Dark Truth" 5.9M; list Shorts "Games Where Keeping Your Family Alive Cost Millions" 3.2M from an 18.6k channel.
 Last 3 months: "What Happens If You Three-Star Every Level in Angry Birds?" 2.4M; useless facts about Fisch (Roblox) 1.2M; Forsaken (Roblox) characters 0.4-3.1M.
 Pattern: "impossible thing + ordinary person did it", "what happens if you...", secrets in games people play NOW.
