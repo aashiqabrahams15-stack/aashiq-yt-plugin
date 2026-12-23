@@ -14,3 +14,6 @@ What's your Flappy Bird high score? Be honest 🐤👇 There are 3 spelling mist
 Coin: floor left of the phone in the red auction room, about 0:12. Mistakes (3): "LAWSIUT" on the paper, "22 HUORS" under the clock, "HIGH SCROE" on the arcade sign.
 ## Post time
 16:30 SAST
+
+## Status
+vidIQ draft postId a3042758-3a96-4db6-b85d-03f3f4bf1072 (rev a448bebb), planned Thu 24 Dec 16:30 SAST, altered content = No (proposed). NOT approved yet.
