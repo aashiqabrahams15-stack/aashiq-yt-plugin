@@ -12,3 +12,6 @@ angry birds, angry birds history, how angry birds was made, rovio, angry birds p
 Which Angry Bird was your favourite? 🔴🟡🔵⚫ 👇 There are 3 spelling mistakes and 1 hidden TQ coin in this video. Can you find all 4? 🪙
 ## Answers (do NOT post)
 Coin: on the empty blue safe between the two makers, about 0:08. Mistakes (3): "UNPIAD" on the bills, "51 GAEMS", "NUMBER OEN!".
+
+## Status
+vidIQ draft postId 7fd2877a-7e95-4ee3-8d17-5596b5b03ed4 (rev a9dbc8b4), planned Mon 28 Dec 16:30 SAST. 4K. Waiting for owner approval. Only 1 vidIQ upload left 23 Dec; resets 24 Dec 10:00 SAST.
