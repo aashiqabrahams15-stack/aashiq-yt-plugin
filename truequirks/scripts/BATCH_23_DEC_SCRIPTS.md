@@ -66,3 +66,14 @@ Score: hook 2, snap 1, sec 4-6 1, relate 2 (everyone picks a side), feeling 2, n
 What if Angry Birds was the last game its makers could ever afford? They had already made fifty-one games, and you've never heard of a single one. Now there was only enough money left for one more. One! Then a designer drew a furious little bird with giant eyebrows. But why was it so angry? Nobody knew. So they gave it an enemy. Pigs, who stole its eggs! Six months later, it was number one. Game number fifty-two saved everything. So, would you have quit at fifty-one? Because...
 Facts: Wikipedia Angry Birds (video game) and Rovio (51 games made for other publishers; by 2009 "only had the funds to make one game"; developers later realised the birds needed an enemy; 52nd game; No. 1 in the App Store after six months). Do not say "bankrupt".
 Score: hook 2, snap 2, sec 4-6 2, relate 2, feeling 2, no filler 2, twist 1, payoff 2, comment 2, demand 1 (exact story 89k in 9 days on a 9k channel, still climbing; "Went Bankrupt" 1.08M is a different story) = 18/20 PASS, but recheck the view count first.
+
+# v2 DRAFTS of #21 and #22 (23 Dec; replace v1 if the owner likes them; not recorded)
+Why: brief from the "YouTube retention analysis" session on youtu.be/twPFzwcJNhY (one creator, 16 videos, self-reported, not proven): trouble visible in frame 1, viewer's own experience in line 2, no explain-only lines.
+## PlayStation v2
+What if PlayStation only exists because Nintendo stabbed Sony in the back? Long before the one you played, there was a PlayStation that ran Nintendo games! Sony walked on stage and showed it to the whole world. The very next morning, Nintendo walked out at the same show... and picked Sony's rival instead! In front of everybody. Sony's boss was furious. So Sony built its own. And it sold over a hundred million! Nintendo made its own worst enemy. So, whose side are you on? Because...
+Frame 1: a grey console on a stage, already cracked in two, a red-capped boss sneaking off, the Sony boss screaming.
+Fact: the 1991 PlayStation was SNES-compatible, cartridges and CDs (Wikipedia, Super NES CD-ROM). Only prototypes, never sold: do not say it was.
+## Angry Birds v2
+What if Angry Birds was the last game its makers could ever afford? You've launched hundreds of those birds. But before them came fifty-one other games, and you've probably never heard of one. Now there was only enough money left for one more. One! Then a designer drew a furious little bird with giant eyebrows. But why was it so angry? Nobody knew. So they gave it an enemy. Pigs, who stole its eggs! Six months later, it was number one. So, would you have quit at fifty-one? Because...
+Frame 1: the angry red bird already smashing through a tower, blocks flying, an empty money jar with one coin in front.
+LATER TEST (needs the owner's yes): one video with no spoken question at the end, only in the pinned comment. Not at the same time as another test.
