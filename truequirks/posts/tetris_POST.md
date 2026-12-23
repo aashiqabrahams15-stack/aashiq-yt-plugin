@@ -13,3 +13,6 @@ How long did YOU last in Tetris? Be honest 🧱👇 There are 3 spelling mistake
 ## Answers (do NOT post)
 Coin: on the floor in front of the red couch, about 0:09. Mistakes (3): "IMPOSSIBEL" on the wall, "HAPPY BRITHDAY" on the banner, "WROLD RECORD?" on the scoreboard.
 Do not name the boy: he is a minor.
+
+## Status
+vidIQ draft postId e5e62ce3-aa5c-4954-8bb2-93f7e318017b (rev 457f944d), planned Sat 26 Dec 16:30 SAST, altered content = No (proposed). NOT approved yet.
