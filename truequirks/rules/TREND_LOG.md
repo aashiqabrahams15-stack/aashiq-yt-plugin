@@ -1,4 +1,45 @@
 # Trend log (newest first). A story needs a Short with 100k+ views before we write or record it
+## 23 Dec 2026, YouTube search (Shorts, searched signed out from South Africa)
+Top 3 on-topic results found by view count. Search does not return every video, so treat "top" as the highest found. "Short" = from the Shorts filter, or 3 minutes or less. Channel = subscribers on 23 Dec.
+
+### All time
+| Search | Title | Views | Channel (subs) | Date | Verdict |
+|---|---|---|---|---|---|
+| nintendo betrayed sony playstation | Nintendo Betrayed Sony & The PlayStation... | 2,367,643 | EmSwizzle (2.61M) | 2023-11-03 | GO (old; newer copies are small) |
+| | Nintendo BETRAYED Sony... So Sony Built the PLAYSTATION #shorts | 53,490 | VESTIGIA / HUMAN HISTORI4 (4.71K) | 2026-08-31 | |
+| | Nintendo Betrayed Sony. So Sony Built the PlayStation. | 3,440 | Tiny Histories (23) | 2026-12-17 | |
+| angry birds almost bankrupt | Why Angry Birds Went Bankrupt | 1,082,312 | Louaista (1.76M) | 2023-03-05 | GO |
+| | Angry Birds was game #52 from a studio almost out of money. | 88,948 | Histgist (8.98K) | 2026-12-14 | |
+| | Rovio Failed 51 Times Before Angry Birds Saved Everything. | 35,662 | One Step Deeper (84.8K) | 2026-07-09 | |
+| mario named after landlord | Mario Was Named After Nintendo's Landlord 😳 | 5,075 | loreminute (210) | 2026-11-09 | NO |
+| | Why is Mario called Mario? He's named after Nintendo's landlord | 3,402 | AI Page Daily (8) | 2026-11-29 | |
+| | Mario Was Named After An Angry Landlord #shorts | 2,503 | The Aduza (94) | 2026-11-13 | |
+| among us flopped | What Happened to Among Us | 303,341 | UFD Tech (1.53M) | 2025-02-18 | Unclear: the "flopped at first" angle topped at 18,851 |
+| | Among Us didn't die 6 years ago | 31,908 | Chippy Wrong (21.8K) | 2026-12-20 | |
+| | Among Us flopped on Steam in 2018, then hit 3.8 million players | 18,851 | Type Ten Games (1.04K) | 2026-11-14 | |
+| tetris inventor no money | The man who made Tetris wasn't paid for 12 years 🧱 #shorts | 2,316 | Memory Card Lore (42) | 2026-11-16 | NO |
+| | You've Played Tetris. Its Creator Got $0 | 1,575 | Old World Tech (35) | 2026-11-28 | |
+| | The Tetris Inventor Got No Royalties For Years | 1,493 | spudz0 (50) | 2026-11-12 | |
+
+### December 2026 only
+| Search | Title | Views | Channel (subs) | Date |
+|---|---|---|---|---|
+| minecraft secret | Minecraft Easiest Secret Base....🤔 (Heat Waves) | 233,005 | MineLand (5.25M) | 2026-12-15 |
+| | Secret Underground House | 63,561 | spongbob (1.78K) | 2026-12-20 |
+| | Opening This Secret RED Door Was A Mistake 💀 | 45,568 | SharusCraft (1.03K) | 2026-12-21 |
+| roblox facts | Facts That Could Save Your Life 🤯 | 101,740 | XCO (12.2K) | 2026-12-16 |
+| | Facts that could SAVE your Life 😨 | 97,692 | Waffle (95.3K) | 2026-12-20 |
+| | 1% Of Roblox Players have done these things... | 68,524 | SnowyAxolotl (9.22K) | 2026-12-19 |
+| mario secret | "We're Gonna Rebuild The Best Castle Ever" Super Mario Galaxy | 2,116,581 | JSD EDIT (30.5K) | 2026-12-17 |
+| | el SECRETO más FAMOSO de Super Mario Bros (Spanish) | 2,023,932 | alejoRet (20.4K) | 2026-12-01 |
+| | Mario Catfished Bowser… Animation Meme | 1,872,596 | Mirror Magic (35K) | 2026-12-08 |
+| game facts | The Dark Secret Behind GTA 6's Meteorites | 2,656,976 | Epixio (45.6K) | 2026-12-19 |
+| | GUESS WHICH COUNTRY CREATED YOUR FAVOURITE GAME…😱 | 274,562 | IFACT Updates (8.27K) | 2026-12-21 |
+| | USELESS OVERWATCH FACTS ABOUT ROUTE 66 | 152,148 | Niandra (138K) | 2026-12-19 |
+
+Of the three "mario secret" rows only the Spanish one is a secret. Two Minecraft videos that ranked higher were left out as off-topic.
+Not yet added: Studio "Trends / Inspiration" (needs sign-in).
+
 ## 23 Dec 2026, vidIQ (Shorts, English)
 | Exact story | Best Short | Verdict |
 |---|---|---|
