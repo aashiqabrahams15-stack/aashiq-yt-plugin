@@ -114,7 +114,7 @@ export const Ps: React.FC = () => {
         <React.Fragment key={i}>{draw(t, d)}</React.Fragment>
       </Scene3D>}
       {!getInputProps().clean && <Overlay words={words} labels={LABELS} hook={["WHAT IF", "NINTENDO MADE", "PLAYSTATION?!"]} hookUntil={W("long")} series={21} captionTop={1180}
-        cta={{ at: W("nintendo", 4), until: W("so", 2), text: "TEAM NINTENDO OR TEAM SONY? 👇" }} highlight={["PLAYSTATION", "NINTENDO", "SONY", "STABBED", "BACK", "RIVAL", "FURIOUS", "MILLION", "WORST", "ENEMY", "MORNING", "SIDE"]} />}
+        cta={{ at: W("nintendo", 4), until: W("so", 2), text: "NINTENDO OR SONY? 👇" }} highlight={["PLAYSTATION", "NINTENDO", "SONY", "STABBED", "BACK", "RIVAL", "FURIOUS", "MILLION", "WORST", "ENEMY", "MORNING", "SIDE"]} />}
       {!getInputProps().silent && <Audio src={staticFile("ps/mix.wav")} />}
     </AbsoluteFill>
   );
