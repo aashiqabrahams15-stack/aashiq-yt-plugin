@@ -3,6 +3,7 @@
 import { useFrame, useThree } from "@react-three/fiber";
 import { useMemo } from "react";
 import * as THREE from "three";
+import { Q3D } from "./quality";
 
 const quadVS = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const inkFS = `
@@ -46,7 +47,7 @@ export const Ink: React.FC<{ thick?: number; focus?: number; blur?: number; vig?
   const k = gl.getPixelRatio();
   const t = useMemo(() => {
     const w = Math.round(size.width * k), h = Math.round(size.height * k);
-    const color = new THREE.WebGLRenderTarget(w, h, { samples: 0, colorSpace: THREE.SRGBColorSpace });
+    const color = new THREE.WebGLRenderTarget(w, h, { samples: Q3D > 1 ? 4 : 0, colorSpace: THREE.SRGBColorSpace });
     const normal = new THREE.WebGLRenderTarget(w, h); normal.depthTexture = new THREE.DepthTexture(w, h);
     const chars = new THREE.WebGLRenderTarget(w, h); chars.depthTexture = new THREE.DepthTexture(w, h);
     const mat = new THREE.ShaderMaterial({ vertexShader: quadVS, fragmentShader: inkFS, depthTest: false, depthWrite: false,

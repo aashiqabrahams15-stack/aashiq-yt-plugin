@@ -209,3 +209,10 @@ TESTING (owner OK 23 Dec 2026): Pac-Man (#19) has NO follow banner; Flappy (#18)
 
 ## NO GTA 6 VIDEOS (owner, 23 Dec 2026)
 Our own GTA 6 videos got 1.3k to about 4.5k at most. The topic is huge, but big GTA channels own it and our viewers come for Minecraft, Roblox, Mario and classic games. OUR results beat general trends: a trend only counts if our channel has done well with that kind of game, or it is a story about a classic everyone has played.
+
+## 4K + WIDE + REAL PHOTOS (owner rules, 23 Dec 2026)
+- Every final video is true 4K (2160x3840): `engine/render4k.sh <Comp> <name> <frames>` then `engine/finish.sh <name>4k`. Never send a 1080 render as final. Reason: until 23 Dec the 3D was drawn at 723x1286 and stretched (dpr 0.67) and saved as quality-80 JPEG frames, so it looked soft.
+- Backgrounds bigger and wider: engine/quality.ts WIDE = 1.18, hills outside, window + picture + wallpaper inside (cat/Cat.tsx Ground, Room).
+- Use REAL PHOTOS of real objects (consoles, cartridges) when a free licence exists: public domain, CC0 or CC BY (credit in the description). Check the licence on Wikimedia Commons. Never game screenshots or promo art without a licence. People stay stickmen.
+- PlayStation photo: File:PSX-Console-wController.png, public domain, Evan-Amos. 1991 prototype: "Nintendo Playstation Prototype", Mats Lindh, CC BY 2.0 (credit needed).
+- Sounds approved 23 Dec: D_Shout, E_Deep_Drum (sounds/samples). 1 or 2 per Short.

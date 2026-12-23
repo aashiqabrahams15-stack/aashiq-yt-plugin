@@ -59,7 +59,7 @@ export const drawToon = (g: CanvasRenderingContext2D, L: Look, e: Expr, pose: Po
   if (L.beard) { g.beginPath(); g.moveTo(cx - 22, hy + 100); g.lineTo(cx + 22, hy + 100); g.lineTo(cx, hy + 146); g.closePath(); g.fillStyle = L.beard; g.fill(); g.lineWidth = 5; g.strokeStyle = INK; g.stroke();
     curve(g, [cx - 40, hy + 66], [cx, hy + 54], [cx + 40, hy + 66], 10, L.beard); }
   face(g, cx, hy + 30, e, blink);
-  if (L.glasses) for (const s of [-1, 1]) ell(g, cx + s * 42, hy + 26, 30, 26, null, 6);
+  if (L.glasses) for (const s of [-1, 1]) ell(g, cx + s * 42, hy + 26, 37, 35, null, 7);
 };
 
 const capOn = (g: CanvasRenderingContext2D, cap: string | undefined, cx: number, hy: number, R: number) => {

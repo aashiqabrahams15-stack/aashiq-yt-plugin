@@ -3,6 +3,7 @@ import React, { useMemo } from "react";
 import * as THREE from "three";
 import { useThree } from "@react-three/fiber";
 import { useCurrentFrame } from "remotion";
+import { TEX } from "./quality";
 import { drawToon, Expr, Look, Pose, W, H } from "./toon";
 
 const shadowTex = (() => { let t: THREE.Texture | null = null; return () => {
@@ -14,7 +15,7 @@ export const Toon3D: React.FC<{ look: Look; expr?: Expr; pose?: Pose; at: [numbe
   const f = useCurrentFrame(); const { camera } = useThree();
   const blink = ((f + seed * 17) % 70) < 4;
   const key = `${JSON.stringify(look)}|${expr}|${pose}|${Math.round(phase * 8) / 8}|${blink}`;
-  const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = W; c.height = H; drawToon(c.getContext("2d")!, look, expr, pose, phase, blink);
+  const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = W * TEX; c.height = H * TEX; const g = c.getContext("2d")!; g.scale(TEX, TEX); drawToon(g, look, expr, pose, phase, blink);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }, [key]); // eslint-disable-line react-hooks/exhaustive-deps
   const w = height * W / 990, h = height * H / 990;
   const yaw = Math.atan2(camera.position.x - at[0], camera.position.z - at[2]);
