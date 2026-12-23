@@ -1,9 +1,9 @@
 // The 3D stage: realistic renderer settings (ACES tone mapping, soft sun shadows, HDRI sky + reflections) and the shot camera.
-import React, { useLayoutEffect } from "react";
+import React, { useLayoutEffect, useMemo } from "react";
 import { ThreeCanvas } from "@remotion/three";
 import { useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { useCurrentFrame, useVideoConfig } from "remotion";
+import { continueRender, delayRender, useCurrentFrame, useVideoConfig } from "remotion";
 import { Cam, shake } from "./cam";
 import { Q3D, widen } from "./quality";
 
@@ -23,16 +23,24 @@ const Rig: React.FC<{ cam: Cam; hits: number[]; env?: THREE.Texture; bg?: THREE.
   c.up.set(Math.sin(cam.roll ?? 0), Math.cos(cam.roll ?? 0), 0); c.lookAt(...cam.look); c.updateProjectionMatrix();
   return null;
 };
+// Draw each video frame exactly once, after everything in it has moved (the default loop redrew every frame ~11 times). Must be the last child.
+const DrawOnce: React.FC<{ hold: number; width: number }> = ({ hold, width }) => {
+  const advance = useThree((s) => s.advance), size = useThree((s) => s.size);
+  useLayoutEffect(() => { if (size.width !== width) return; advance(performance.now()); continueRender(hold); });
+  return null;
+};
 export const Scene3D: React.FC<{ cam: Cam; hits?: number[]; env?: THREE.Texture; bg?: THREE.Texture | string; exposure?: number; sun?: [number, number, number]; children: React.ReactNode }> =
   ({ cam, hits = [], env, bg, exposure = 1, sun = [40, 60, 25], children }) => {
-  const { width, height } = useVideoConfig();
+  const { width, height } = useVideoConfig(), f = useCurrentFrame();
+  const hold = useMemo(() => delayRender("draw 3D frame " + f), [f]);
   return (
-    <ThreeCanvas width={width} height={height} dpr={Q3D} gl={{ antialias: true, preserveDrawingBuffer: true }} shadows>
+    <ThreeCanvas frameloop="never" width={width} height={height} dpr={Q3D} gl={{ antialias: Q3D <= 1, preserveDrawingBuffer: true }} shadows>
       <Rig cam={cam} hits={hits} env={env} bg={bg} exposure={exposure} />
       <directionalLight position={sun} intensity={2.6} color="#fff4e2" castShadow shadow-mapSize={[2048, 2048]} shadow-bias={-0.0004} shadow-normalBias={0.03}
         shadow-camera-left={-60} shadow-camera-right={60} shadow-camera-top={60} shadow-camera-bottom={-60} shadow-camera-far={300} />
       <hemisphereLight args={["#cfe3ff", "#5a6a3a", 0.35]} />
       {children}
+      <DrawOnce hold={hold} width={width} />
     </ThreeCanvas>
   );
 };

@@ -1,4 +1,5 @@
 // The True Quirks look, as one post pass: ink lines on the world (depth/normal jumps), lens blur by depth, warm grade + vignette.
+// In 4K finals: no lens blur and no faint glow (sharp everywhere, and many times faster to draw).
 // Characters (layer 1) carry their own drawn ink, so the world ink skips them but the blur still sees their depth.
 import { useFrame, useThree } from "@react-three/fiber";
 import { useMemo } from "react";
@@ -47,7 +48,7 @@ export const Ink: React.FC<{ thick?: number; focus?: number; blur?: number; vig?
   const k = gl.getPixelRatio();
   const t = useMemo(() => {
     const w = Math.round(size.width * k), h = Math.round(size.height * k);
-    const color = new THREE.WebGLRenderTarget(w, h, { samples: Q3D > 1 ? 4 : 0, colorSpace: THREE.SRGBColorSpace });
+    const color = new THREE.WebGLRenderTarget(w, h, { samples: 0, colorSpace: THREE.SRGBColorSpace });
     const normal = new THREE.WebGLRenderTarget(w, h); normal.depthTexture = new THREE.DepthTexture(w, h);
     const chars = new THREE.WebGLRenderTarget(w, h); chars.depthTexture = new THREE.DepthTexture(w, h);
     const mat = new THREE.ShaderMaterial({ vertexShader: quadVS, fragmentShader: inkFS, depthTest: false, depthWrite: false,
@@ -58,7 +59,7 @@ export const Ink: React.FC<{ thick?: number; focus?: number; blur?: number; vig?
   }, [size.width, size.height, k]);
   useFrame(() => {
     const cam = camera as THREE.PerspectiveCamera, u = t.mat.uniforms;
-    u.cn.value = cam.near; u.cf.value = cam.far; u.thick.value = thick * t.h / 1920; u.focus.value = focus; u.blur.value = blur * t.h / 1920; u.vig.value = vig; u.glow.value = glow; u.gr.value = t.h / 1920;
+    u.cn.value = cam.near; u.cf.value = cam.far; u.thick.value = thick * t.h / 1920; u.focus.value = focus; u.blur.value = Q3D > 1 ? 0 : blur * t.h / 1920; u.vig.value = vig; u.glow.value = Q3D > 1 && glow < 0.3 ? 0 : glow; u.gr.value = t.h / 1920;
     gl.setRenderTarget(t.color); gl.render(scene, camera);
     const bg = scene.background; scene.background = null;
     cam.layers.set(0); scene.overrideMaterial = t.nm; gl.setRenderTarget(t.normal); gl.clear(); gl.render(scene, camera);

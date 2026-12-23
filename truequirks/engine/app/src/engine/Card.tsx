@@ -8,7 +8,7 @@ import { TEX } from "./quality";
 const cache = new Map<string, THREE.CanvasTexture>();
 export const canvasTex = (key: string, w: number, h: number, draw: (g: CanvasRenderingContext2D) => void) => {
   let t = cache.get(key);
-  if (!t) { const c = document.createElement("canvas"); c.width = w * TEX; c.height = h * TEX; const g = c.getContext("2d")!; g.scale(TEX, TEX); draw(g); t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; cache.set(key, t); }
+  if (!t) { const c = document.createElement("canvas"); c.width = w * TEX; c.height = h * TEX; const g = c.getContext("2d")!; g.scale(TEX, TEX); draw(g); t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1; cache.set(key, t); }
   return t;
 };
 /** w metres wide; face = "cam" turns to the camera (yaw only), "full" fully faces it, or a fixed [rx, ry, rz] */

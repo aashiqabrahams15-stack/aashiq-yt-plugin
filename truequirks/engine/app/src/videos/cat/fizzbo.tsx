@@ -40,7 +40,7 @@ export const drawFizzbo = (g: G, pose: FPose, e: FExpr, phase = 0, lit = false) 
 /** height = metres from the feet to the horn tips; flip faces it to the right */
 export const Fizzbo: React.FC<{ at: [number, number, number]; pose?: FPose; expr?: FExpr; height?: number; phase?: number; lit?: boolean; flip?: boolean; tilt?: number }> = ({ at, pose = "stand", expr = "sly", height = 1.5, phase = 0, lit = false, flip = false, tilt = 0 }) => {
   const { camera } = useThree(), ph = Math.round((((phase % 1) + 1) % 1) * 8) / 8;
-  const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = FW; c.height = FH; const g = c.getContext("2d")!; if (flip) { g.translate(FW, 0); g.scale(-1, 1); } drawFizzbo(g, pose, expr, ph, lit); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }, [pose, expr, ph, lit, flip]);
+  const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = FW; c.height = FH; const g = c.getContext("2d")!; if (flip) { g.translate(FW, 0); g.scale(-1, 1); } drawFizzbo(g, pose, expr, ph, lit); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1; return t; }, [pose, expr, ph, lit, flip]);
   const k = height / 860, yaw = Math.atan2(camera.position.x - at[0], camera.position.z - at[2]);
   return <group position={at} rotation={[0, yaw, tilt]}><mesh layers={1} position={[0, (FFOOT - FH / 2) * k, 0]}><planeGeometry args={[FW * k, FH * k]} /><meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} side={THREE.DoubleSide} /></mesh></group>;
 };
@@ -61,7 +61,7 @@ export const drawCat = (g: G, m: CMood, phase = 0) => {
 };
 export const Cat: React.FC<{ at: [number, number, number]; mood?: CMood; height?: number; phase?: number }> = ({ at, mood = "calm", height = 0.7, phase = 0 }) => {
   const { camera } = useThree(), ph = Math.round((((phase % 1) + 1) % 1) * 8) / 8;
-  const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = 640; c.height = 620; drawCat(c.getContext("2d")!, mood, ph); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }, [mood, ph]);
+  const tex = useMemo(() => { const c = document.createElement("canvas"); c.width = 640; c.height = 620; drawCat(c.getContext("2d")!, mood, ph); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 1; return t; }, [mood, ph]);
   const k = height / 600, yaw = Math.atan2(camera.position.x - at[0], camera.position.z - at[2]);
   return <group position={at} rotation={[0, yaw, 0]}><mesh layers={1} position={[0, 300 * k, 0]}><planeGeometry args={[640 * k, 620 * k]} /><meshBasicMaterial map={tex} transparent alphaTest={0.05} toneMapped={false} side={THREE.DoubleSide} /></mesh></group>;
 };
