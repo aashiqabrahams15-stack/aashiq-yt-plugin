@@ -14,4 +14,4 @@ Which Angry Bird was your favourite? 🔴🟡🔵⚫ 👇 There are 3 spelling m
 Coin: on the empty blue safe between the two makers, about 0:08. Mistakes (3): "UNPIAD" on the bills, "51 GAEMS", "NUMBER OEN!".
 
 ## Status
-vidIQ draft postId 7fd2877a-7e95-4ee3-8d17-5596b5b03ed4 (rev a9dbc8b4), planned Mon 28 Dec 16:30 SAST. 4K. Waiting for owner approval. Only 1 vidIQ upload left 23 Dec; resets 24 Dec 10:00 SAST.
+Owner approved. On YouTube 24 Dec as 83L3nQzmr5A (postId 7fd2877a-7e95-4ee3-8d17-5596b5b03ed4), private until Mon 28 Dec 16:30 SAST. 4K.

@@ -15,4 +15,4 @@ Team Nintendo 🔴 or Team Sony 🔵? Pick a side 👇 There are 3 spelling mist
 Coin: on the workbench where the Sony boss builds the console, about 0:16. Mistakes (3): "WORLD PREMEIRE", "NEW PRATNER!", "SOLD OTU".
 
 ## Status
-vidIQ draft postId cc6dd970-c9cd-4e0f-a1a3-63e7f2f11858 (rev 8825c2ed), planned Sun 27 Dec 16:30 SAST. 4K. Waiting for owner approval.
+Owner approved. On YouTube 24 Dec as l8unTyWii_g (postId cc6dd970-c9cd-4e0f-a1a3-63e7f2f11858), private until Sun 27 Dec 16:30 SAST. 4K.
