@@ -7,3 +7,4 @@
 ✅ Quirk ("YES, YOU" and the podium)   ✅ Sound -14.0 LUFS, chiptune, music stops for the freeze, no whoosh
 ✅ TQ coin about 0:09 (front of the couch)   ✅ 3 typos: IMPOSSIBEL, HAPPY BRITHDAY, WROLD RECORD?
 ✅ Follow banner on (Pac-Man is the only video without it)   ✅ Thumbnail   ✅ Post kit
+✅ 4K remake 24 Dec: engine/out/tetris4k/final.mp4, 2160x3840, wide backgrounds, LOOP 1.3, qa: only the planned freeze at 14.7 s, -14.0 LUFS, looked at by eye. NOT posted yet
