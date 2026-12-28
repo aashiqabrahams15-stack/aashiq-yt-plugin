@@ -15,7 +15,7 @@ Score each line 0, 1 or 2 with a one-line reason, written in the scripts file, a
 9. Comment: a question anyone can answer in 3 words
 10. Demand: the EXACT story has a Short with 100k+ views (checked, not guessed)
 STICKMAN FIT (owner, 23 Dec 2026), pass or drop, checked before scoring: can stickmen ACT this story? It needs (1) a person who wants something, (2) someone or something against them, (3) a big feeling on their face (shock, rage, betrayal, pride), (4) at least 8 different places or actions, (5) a famous game anyone knows. If the story is only code, numbers or history facts: drop it.
-Read it aloud: Liam, 3.8 words a second, 75-82 words, 20-22 s, short lines, no pause over 0.6 s except one beat before the payoff, changes of tone (fast, stop, fast), last word flows into line 1.
+Read it aloud: Liam, 3.8 words a second, 104-116 words, 28-31 s (changed 28 Dec 2026: every video over 10k is 29-32 s), full spoken lines of 7-10 words with only 1-2 short punches, no pause over 0.6 s except one beat before the payoff, changes of tone (fast, stop, fast). End on the "So be honest, ...?" question like the hits, not a cut-off "Because...".
 
 ## 000. STAY, LOOP, BRIGHT (owner rule, 23 Dec 2026): run `python3 engine/loopcheck.py VIDEO.mp4` on every finished video. Any FAIL = not sent.
 - STAY: the script is judged on "stayed to watch" (target 75%+): hook in second 0-1, new surprise at 4-6, no slow set-up.
@@ -64,3 +64,11 @@ Read it aloud: Liam, 3.8 words a second, 75-82 words, 20-22 s, short lines, no p
 
 ## LOOK BY EYE (23 Dec 2026)
 The automatic checks miss things. Before sending, look at out/<name>/qa/every10.jpg and the thumbnail for: people stuck inside props, signs or people cut off at the end of a zoom, scratchy black marks where two flat things touch, comment bar on two lines.
+
+## BACK TO THE HIT FORMULA (28 Dec 2026, owner: "fix all the stuff you're doing to my videos")
+- Topic: only Roblox, Minecraft, football or Mario for the next 5 videos (#23-#27).
+- Story: something the viewer HAD was taken, by a big company, over money. Then "But here's the twist".
+- Frame 1: one famous thing, big, whole, bright; smashed or taken at 1 s. "Stayed to watch" is the number that follows our views most closely (hits 76-80%, weak 55-66%). A stranger must name it in half a second.
+- No spelling mistakes in #23-#27 (none of the hits had them; test, owner can turn them back on).
+- Never upload a second copy of a video while the first is still up.
+- 4K, wide scenes, real photos, Liam, chiptune, no whoosh: stay.
