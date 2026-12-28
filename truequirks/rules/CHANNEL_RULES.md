@@ -216,3 +216,21 @@ Our own GTA 6 videos got 1.3k to about 4.5k at most. The topic is huge, but big 
 - Use REAL PHOTOS of real objects (consoles, cartridges) when a free licence exists: public domain, CC0 or CC BY (credit in the description). Check the licence on Wikimedia Commons. Never game screenshots or promo art without a licence. People stay stickmen.
 - PlayStation photo: File:PSX-Console-wController.png, public domain, Evan-Amos. 1991 prototype: "Nintendo Playstation Prototype", Mats Lindh, CC BY 2.0 (credit needed).
 - Sounds approved 23 Dec: D_Shout, E_Deep_Drum (sounds/samples). 1 or 2 per Short.
+
+## Stats review 28 Dec 2026 (YouTube Analytics through vidIQ, complete to 25 Dec)
+| Video | Length | Views | Avg % watched | Subs |
+|---|---|---|---|---|
+| Roblox oof | 29.5 s | 28.8k | 98% | 28 |
+| FIFA | 29 s | 27.6k | 87% | 1 |
+| Creeper pig | 32 s | 22.8k | 98% | 28 |
+| Mario mustache | 30 s | 13.8k | 107% | 18 |
+| Creeper + cat | 21 s | 5.2k | 92% | 8 |
+| Flappy | 21 s | 2.3k | 88% | 2 |
+| Pac-Man | 22 s | 1.6k | 111% | 1 |
+| Angry Birds (first 4 h) | 24 s | 1.2k | - | - |
+- Every video over 10k is 29-32 s. Nearly all since 14 Dec are 18-24 s and stay under 6k. Only a pattern: Ghast (26 s, 104%) and the GTA awards video (34 s, 84%) stayed small too. Test 28-32 s again.
+- Good % watched alone is not enough: Pac-Man 111% but 1.6k. Topic size matters more. The hits are Roblox, football, Minecraft, Mario.
+- 95% of views come from the Shorts feed.
+- 4K alone did not lift views on the first videos (too early to judge fully).
+- PROCESS MISTAKE: both Tetris uploads went public on 26 Dec. Never upload a second copy again until the old one is confirmed deleted or private.
+- 18-21 Dec: nothing posted, channel fell to 20-260 views a day.
