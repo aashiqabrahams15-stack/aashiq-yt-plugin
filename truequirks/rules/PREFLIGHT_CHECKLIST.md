@@ -72,3 +72,10 @@ The automatic checks miss things. Before sending, look at out/<name>/qa/every10.
 - No spelling mistakes in #23-#27 (none of the hits had them; test, owner can turn them back on).
 - Never upload a second copy of a video while the first is still up.
 - 4K, wide scenes, real photos, Liam, chiptune, no whoosh: stay.
+
+## CAMERA MOVES (owner, 31 Dec 2026, from the @karaki____ reel). In every new video
+- Ready-made in `engine/cam.ts`: tiltUp, follow, pan, slide, pushIn, craneUp. Sample: composition `Moves`.
+- One move per shot, picked for the story: tilt up = huge thing; follow = going somewhere; pan = two people, no cut; slide = something hides him, then he is back; push in = the line that suddenly matters; crane up = the big reveal.
+- At least 5 of the 6 in each video, never the same move twice in a row. Old `cam()` slow zoom only on shots under 1 second or where a sign must be read.
+- Frame 1 and the last shot keep the same camera, so the loop still works. Crane up goes on the twist, not on the last shot.
+- Nothing cut off at the start, middle and end of each move: check 3 stills per shot. No empty middle in a pan.
