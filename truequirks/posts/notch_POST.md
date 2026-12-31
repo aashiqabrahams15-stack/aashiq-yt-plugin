@@ -12,4 +12,4 @@ who made minecraft, notch minecraft, notch, minecraft creator, minecraft facts, 
 ## Pinned comment
 Should Minecraft put his name back? YES or NO 👇 There is 1 hidden TQ coin in this video. Find it to be a Gold Quirker 🪙
 ## Answers (do NOT post)
-Coin: on the grass block cake table at the party, about 0:20. No spelling mistakes in this one (test).
+Coin: on the cake table at the party, about 0:21. No spelling mistakes in this one (test).
