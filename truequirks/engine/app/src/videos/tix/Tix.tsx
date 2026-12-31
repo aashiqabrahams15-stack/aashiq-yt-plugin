@@ -55,7 +55,7 @@ const Shop: React.FC = () => <><Room wall="#7a5af0" floor="#ffb03a" bare /><Box 
   <C k="coin" px={[200, 200]} d={coinT} at={[1.76, 2.36, -2.4]} w={0.2} /></>;
 
 // the hook: the avatar holds up a giant ticket, a giant hand rips it away on "deleted"
-const Hook: React.FC<{ t: number }> = ({ t }) => { const u = t - HIT, up = u < 0 ? 0 : u * u * 0.0042, near = Math.max(0, 1 - Math.max(0, t) / HIT); return <><Obby t={0} sign="START" />
+const Hook: React.FC<{ t: number }> = ({ t }) => { const u = t - HIT, up = u < 0 ? 0 : u * u * 0.0042, near = Math.max(0, 1 - t / HIT); return <><Obby t={0} sign="START" />
   <Tk at={[0, 2.95 + up, 0.35]} w={2.9} r={u < 0 ? 0 : Math.sin(u) * 0.06} /><C k="hand" px={[700, 780]} d={hand} at={[0.2, 4.15 + near * 0.9 + up, 0.5]} w={1.7} r={0.06} />
   <Av at={[0, u > 0 ? Math.max(0, Math.min(0.5, u * 0.09) - Math.max(0, u - 9) * 0.07) : 0, 0]} pose="cheer" ph={0} mood={u < 0 ? "smile" : "shock"} s={1.08} />
   {u >= 0 && u < 8 && <C k="st" px={[500, 500]} d={star("#ff3a4a", "#ffe81a")} at={[0, 3.0, 0.2]} w={3.4 * pop(u, 0.4)} r={u} />}</>; };
