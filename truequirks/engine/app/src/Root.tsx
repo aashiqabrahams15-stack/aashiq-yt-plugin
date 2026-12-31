@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition } from "remotion";
 import { Test } from "./videos/test/Test";
+import { Tix, TIX_FRAMES } from "./videos/tix/Tix";
 import { Moves, MOVES_FRAMES } from "./videos/test/Moves";
 import { Office } from "./videos/test/Office";
 import { Fifa, FIFA_FRAMES } from "./videos/fifa/Fifa";
@@ -20,6 +21,7 @@ export const Root: React.FC = () => (<>
   <Composition id="Test" component={Test} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="Office" component={Office} durationInFrames={90} fps={30} width={1080} height={1920} />
   <Composition id="Moves" component={Moves} durationInFrames={MOVES_FRAMES} fps={30} width={1080} height={1920} />
+  <Composition id="Tix" component={Tix} durationInFrames={TIX_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Fifa" component={Fifa} durationInFrames={FIFA_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Roblox" component={Roblox} durationInFrames={ROBLOX_FRAMES} fps={30} width={1080} height={1920} />
   <Composition id="Ghast" component={Ghast} durationInFrames={GHAST_FRAMES} fps={30} width={1080} height={1920} />
