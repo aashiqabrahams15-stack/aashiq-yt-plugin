@@ -234,3 +234,6 @@ Our own GTA 6 videos got 1.3k to about 4.5k at most. The topic is huge, but big 
 - 4K alone did not lift views on the first videos (too early to judge fully).
 - PROCESS MISTAKE: both Tetris uploads went public on 26 Dec. Never upload a second copy again until the old one is confirmed deleted or private.
 - 18-21 Dec: nothing posted, channel fell to 20-260 views a day.
+
+## OUR OWN CHARACTERS (31 Dec 2026)
+Do not draw a game's own characters, worlds or props (no Creeper, Mario, etc). Use our own: Bloop, Pip and the toy world in engine/app/src/videos/notch/toyworld.tsx, stickmen, Quirk. Saying the game's name is fine.
