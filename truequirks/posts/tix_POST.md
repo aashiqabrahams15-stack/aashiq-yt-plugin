@@ -1,4 +1,4 @@
-# Roblox deleted your free money: post kit (myth #23). Not posted yet
+# Roblox deleted your free money: post kit (myth #23). Scheduled
 ## Title
 Roblox DELETED Your Free Money?! 🎟️💔
 ## Description
@@ -13,3 +13,6 @@ roblox tix, why roblox removed tix, tix wings, old roblox, roblox facts, roblox 
 Should Roblox bring back Tix? YES or NO 👇 There is 1 hidden TQ coin in this video. Find it to be a Gold Quirker 🪙
 ## Answers (do NOT post)
 Coin: on the right shelf in the shop, about 0:23-0:25. No spelling mistakes in this one (test).
+
+## Status
+Owner approved. On YouTube 31 Dec as npBo7y8V-JM (postId 74152eb6-105c-4b55-92b6-7431fa7f51f1), private until Fri 1 Jan 2027 16:30 SAST. 4K. Thumbnail 1 attached; owner asked for a second one (Roblox_Tix_THUMBNAIL_2.png, sent in chat).
