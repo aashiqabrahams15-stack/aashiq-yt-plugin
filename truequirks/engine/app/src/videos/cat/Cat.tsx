@@ -69,7 +69,7 @@ export const You: React.FC<{ at: V3; e?: React.ComponentProps<typeof Toon3D>["ex
 export const Q: React.FC<{ at: V3; e?: React.ComponentProps<typeof Toon3D>["expr"]; p?: React.ComponentProps<typeof Toon3D>["pose"]; h?: number }> = ({ at, e = "neutral", p = "stand", h = 1.2 }) => <Toon3D look={QUIRK} expr={e} pose={p} at={at} height={h} seed={11} />;
 
 export const cam = (pos: V3, look: V3, roll = 0, rate = 0.006, fov = 46) => (t: number): Cam => push({ pos, look, fov, roll }, t, 0, rate);
-const Meadow: React.FC<{ t: number }> = ({ t }) => <><PixelGround /><Clouds t={t} />{Array.from({ length: 22 }, (_, i) => { const x = (i % 11) * 1.6 - 8, h = 1 + ((i * 7) % 3) + (i > 10 ? 1 : 0); return <Block key={i} p={[x, h / 2, -9 - Math.floor(i / 11) * 1.6]} s={[1.6, h, 1.6]} />; })}
+export const Meadow: React.FC<{ t: number }> = ({ t }) => <><PixelGround /><Clouds t={t} />{Array.from({ length: 22 }, (_, i) => { const x = (i % 11) * 1.6 - 8, h = 1 + ((i * 7) % 3) + (i > 10 ? 1 : 0); return <Block key={i} p={[x, h / 2, -9 - Math.floor(i / 11) * 1.6]} s={[1.6, h, 1.6]} />; })}
   <House at={[-1.5, 0, -3.4]} s={0.95} /><Tree x={2.2} z={-3.6} /><Tree x={-4} z={-5} /><Tree x={4.2} z={-6} />{Array.from({ length: 9 }, (_, i) => <Block key={"f" + i} p={[((i * 37) % 60) / 10 - 3, 0.12, -((i * 23) % 30) / 12 - 0.4]} s={[0.1, 0.24, 0.1]} t="leaf" />)}</>;
 // the hook: the monster stomps in, sees the cat at HIT and shoots into the air
 const Hook: React.FC<{ t: number }> = ({ t }) => { const u = t - HIT, up = u < 0 ? 0 : 0.55 * Math.max(0, 1 - ((u - 9) / 9) ** 2); return <><Meadow t={t} />

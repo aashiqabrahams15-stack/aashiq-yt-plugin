@@ -1,7 +1,7 @@
 // The True Quirks character: big round head, bean-shaped body with buttons, thin ink limbs (matches the Mario/Creeper videos).
 export type Expr = "neutral" | "smile" | "happy" | "grin" | "shock" | "angry" | "sad" | "laugh" | "smug" | "nervous" | "bored";
 export type Pose = "stand" | "point" | "armsUp" | "hold" | "shrug" | "walk" | "cheer" | "sit" | "fistUp";
-export type Look = { animal?: "fox" | "raccoon" | "cat"; cap?: string; shirt: string; skin?: string; hair?: string; tie?: string; glasses?: boolean; number?: string; beard?: string; buttons?: boolean; pants?: string };
+export type Look = { animal?: "fox" | "raccoon" | "cat"; cap?: string; fedora?: string; erase?: number; shirt: string; skin?: string; hair?: string; tie?: string; glasses?: boolean; number?: string; beard?: string; buttons?: boolean; pants?: string };
 export const W = 512, H = 1024; // design canvas; feet at y = 990
 const INK = "#221c38"; // dark navy-plum, like the old videos
 type P = [number, number];
@@ -60,6 +60,9 @@ export const drawToon = (g: CanvasRenderingContext2D, L: Look, e: Expr, pose: Po
     curve(g, [cx - 40, hy + 66], [cx, hy + 54], [cx + 40, hy + 66], 10, L.beard); }
   face(g, cx, hy + 30, e, blink);
   if (L.glasses) for (const s of [-1, 1]) ell(g, cx + s * 42, hy + 26, 37, 35, null, 7);
+  if (L.fedora) { g.lineWidth = 11; g.strokeStyle = INK; g.fillStyle = L.fedora; g.lineJoin = "round"; g.beginPath(); g.moveTo(cx - 118, hy - 78); g.quadraticCurveTo(cx - 112, 14, cx - 62, 12); g.quadraticCurveTo(cx, 40, cx + 62, 12); g.quadraticCurveTo(cx + 112, 14, cx + 118, hy - 78); g.closePath(); g.fill(); g.stroke(); g.fillStyle = "#e8323a"; g.fillRect(cx - 114, hy - 112, 228, 34); ell(g, cx, hy - 72, R * 1.28, 30, L.fedora, 11); }
+  // rubbed out from the feet up: 0 = whole, 1 = gone
+  if (L.erase) { const y = 1000 - L.erase * 1000; g.save(); g.globalCompositeOperation = "destination-out"; g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W; x += 32) g.lineTo(x, y + ((x / 32) % 2 ? 26 : -14)); g.lineTo(W, H); g.closePath(); g.fill(); g.restore(); }
 };
 
 const capOn = (g: CanvasRenderingContext2D, cap: string | undefined, cx: number, hy: number, R: number) => {
