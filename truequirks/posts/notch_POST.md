@@ -1,4 +1,4 @@
-# Minecraft erased its own creator: post kit (myth #24). Not posted yet
+# Minecraft erased its own creator: post kit (myth #24)
 ## Title
 Minecraft ERASED The Man Who Made It?! ⛏️💔
 ## Description
@@ -13,3 +13,6 @@ who made minecraft, notch minecraft, notch, minecraft creator, minecraft facts, 
 Should Minecraft put his name back? YES or NO 👇 There is 1 hidden TQ coin in this video. Find it to be a Gold Quirker 🪙
 ## Answers (do NOT post)
 Coin: on the cake table at the party, about 0:21. No spelling mistakes in this one (test).
+
+## Status
+Owner approved 2 Jan 2027. vidIQ postId 99fd4cd2-5aa7-4c38-beec-52642c096515, YouTube MtLwKiDpq1o, public Sat 2 Jan 2027 16:30 SAST. Altered content = No.
